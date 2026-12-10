@@ -18,21 +18,33 @@ const h = (type, style, ...children) => {
   return { type, props: { style, children: c.length === 0 ? undefined : c.length === 1 ? c[0] : c } };
 };
 
-function orb() {
-  const blob = (c1, c2, x, y) => h('div', {
-    position: 'absolute', left: x, top: y, width: 230, height: 230, borderRadius: 999,
-    backgroundImage: `radial-gradient(circle at 40% 40%, ${c1} 0%, ${c2} 55%, rgba(0,0,0,0) 72%)`, opacity: 0.92,
-  });
-  return h('div', { position: 'relative', display: 'flex', width: 340, height: 340, flexShrink: 0 },
-    h('div', { position: 'absolute', left: -60, top: -60, width: 460, height: 460, borderRadius: 999,
-      backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 65%)' }),
-    blob('#c8e6c9', '#4CAF50', 30, 10),
-    blob('#ffe0b2', '#FF9800', 95, 60),
-    blob('#bbdefb', '#2196F3', 25, 100),
-    h('div', { position: 'absolute', left: 110, top: 110, width: 120, height: 120, borderRadius: 999,
-      backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.5) 35%, rgba(255,255,255,0) 70%)' }),
-  );
-}
+// --- Diseño naif: cápsula dibujada a mano, papel crema, hojitas ---
+const INK = '#4e342e';
+const svgURI = svg => 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+
+const CAPSULE = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" width="440" height="300" viewBox="0 0 440 300">
+ <g transform="rotate(-20 220 150)">
+  <ellipse cx="226" cy="186" rx="190" ry="26" fill="${INK}" opacity=".12"/>
+  <defs><clipPath id="k"><path d="M118 72 C60 74 36 112 38 150 C40 190 70 226 122 226 L318 228 C372 228 402 192 402 150 C402 108 372 74 316 72 Z"/></clipPath></defs>
+  <g clip-path="url(#k)">
+   <rect x="0" y="0" width="222" height="300" fill="#a5d6a7"/><rect x="220" y="0" width="240" height="300" fill="#ffcc80"/>
+   <path d="M90 140 q30 -36 62 0 q-32 34 -62 0z" fill="#66bb6a" stroke="${INK}" stroke-width="3"/><path d="M121 140 l26 0" stroke="${INK}" stroke-width="2"/>
+   <path d="M280 165 q30 -36 62 0 q-32 34 -62 0z" fill="#fb8c00" stroke="${INK}" stroke-width="3"/><path d="M311 165 l26 0" stroke="${INK}" stroke-width="2"/>
+   <circle cx="170" cy="190" r="7" fill="#fff" opacity=".8"/><circle cx="350" cy="110" r="6" fill="#fff" opacity=".8"/>
+   <path d="M80 100 Q130 84 180 92" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".75"/>
+  </g>
+  <path d="M118 72 C60 74 36 112 38 150 C40 190 70 226 122 226 L318 228 C372 228 402 192 402 150 C402 108 372 74 316 72 Z" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M222 74 C216 120 228 180 220 226" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>
+ </g></svg>`);
+
+const DECO = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+ <path d="M1040 40 q40 30 20 80 q-50 -10 -20 -80z" fill="#a5d6a7" stroke="${INK}" stroke-width="3"/>
+ <path d="M1110 520 q50 10 50 60 q-50 0 -50 -60z" fill="#ffcc80" stroke="${INK}" stroke-width="3"/>
+ <path d="M70 540 q30 -40 70 -10 q-40 35 -70 10z" fill="#90caf9" stroke="${INK}" stroke-width="3"/>
+ <circle cx="980" cy="560" r="6" fill="#f4a43b"/><circle cx="140" cy="80" r="7" fill="#7cb342"/><circle cx="560" cy="60" r="5" fill="#4fa3c7"/>
+</svg>`);
+
+const CHIP_BG = { Inhala: '#c5e1a5', 'Mantén': '#ffe0b2', Exhala: '#bbdefb', 'Sostén': '#ffe0b2', Pausa: '#ffe0b2' };
 
 function render(searchParams) {
   const p = searchParams.get('p') || '';
@@ -40,29 +52,33 @@ function render(searchParams) {
   const phases = isValidPattern(p) ? parsePattern(p) : [];
 
   const title = name ? `Para ${name}` : 'Una pausa para ti';
-  const titleSize = title.length > 18 ? 76 : title.length > 12 ? 96 : 118;
+  // Caveat ≈ 0,42 em por carácter: el título cabe en una línea dentro de ~640 px
+  const titleSize = Math.max(60, Math.min(124, Math.floor(640 / (title.length * 0.42))));
+  const chipSize = phases.length > 3 ? 22 : 26;
 
   const chips = phases.map(ph => h('div', {
-    display: 'flex', alignItems: 'baseline', padding: '12px 26px', borderRadius: 999, backgroundColor: ph.c,
-    color: '#fff', fontFamily: 'Manrope', fontWeight: 800, fontSize: 32, marginRight: 14, marginBottom: 14,
-  }, `${ph.t} ${ph.b}`, ph.mouth ? h('span', { fontWeight: 600, fontSize: 22, marginLeft: 8, opacity: 0.85 }, 'boca') : []));
+    display: 'flex', alignItems: 'baseline', padding: '6px 18px', borderRadius: 999, backgroundColor: CHIP_BG[ph.t] || '#ffe0b2',
+    border: `4px solid ${INK}`, boxShadow: `4px 5px 0 ${INK}`, color: INK,
+    fontFamily: 'Manrope', fontWeight: 800, fontSize: chipSize, marginRight: 12, marginBottom: 12,
+  }, `${ph.t} ${ph.b}`, ph.mouth ? h('span', { fontWeight: 600, fontSize: 20, marginLeft: 8 }, 'boca') : []));
 
   const tree = h('div', {
-      width: '100%', height: '100%', display: 'flex', alignItems: 'center', padding: '0 70px',
-      backgroundColor: '#0d1520',
-      backgroundImage: 'radial-gradient(circle at 22% 50%, #22364a 0%, #0d1520 55%), radial-gradient(circle at 90% 10%, rgba(76,175,80,0.25) 0%, rgba(0,0,0,0) 40%)',
+      width: '100%', height: '100%', display: 'flex', alignItems: 'center', padding: '0 70px 0 60px', position: 'relative',
+      backgroundColor: '#fdf3e1',
+      backgroundImage: 'radial-gradient(circle at 20% 30%, #fffaf0 0%, #fdf3e1 55%, #f8e9cf 100%)',
     },
-    orb(),
-    h('div', { display: 'flex', flexDirection: 'column', marginLeft: 50, flex: 1 },
-      h('div', { fontFamily: 'Manrope', fontWeight: 600, fontSize: 24, letterSpacing: 6, color: 'rgba(255,255,255,0.6)' },
-        'PÍLDORA DE RESPIRACIÓN'),
-      h('div', { fontFamily: 'Caveat', fontWeight: 700, fontSize: titleSize, color: '#fff', lineHeight: 1.05, marginTop: 6, marginBottom: 22 },
-        title),
+    h('img', { position: 'absolute', left: 0, top: 0, width: 1200, height: 630 }),
+    h('img', { width: 380, height: 259, flexShrink: 0 }),
+    h('div', { display: 'flex', flexDirection: 'column', marginLeft: 40, flex: 1 },
+      h('div', { fontFamily: 'Caveat', fontWeight: 700, fontSize: 40, color: '#b5651d', marginBottom: -6 }, 'píldora de respiración'),
+      h('div', { fontFamily: 'Caveat', fontWeight: 700, fontSize: titleSize, color: INK, lineHeight: 1, marginBottom: 24, whiteSpace: 'nowrap' }, title),
       h('div', { display: 'flex', flexWrap: 'wrap' }, chips),
-      h('div', { fontFamily: 'Manrope', fontWeight: 600, fontSize: 24, color: 'rgba(255,255,255,0.72)', marginTop: 16 },
-        'Toca para abrirla y respirar'),
+      h('div', { fontFamily: 'Caveat', fontWeight: 700, fontSize: 40, color: '#8d6e63', marginTop: 14 }, 'toca para abrirla y respirar ~'),
     ),
   );
+  // los <img> necesitan src en props (no en style)
+  tree.props.children[0].props.src = DECO;
+  tree.props.children[1].props.src = CAPSULE;
 
   return new ImageResponse(tree, {
     width: 1200, height: 630,

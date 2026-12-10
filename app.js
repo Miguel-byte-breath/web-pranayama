@@ -757,7 +757,7 @@
             return;
         }
         const n = els.pillNameInput.value.trim() || 'Amigo';
-        const m = els.pillMessageInput.value.trim() || 'Respira conmigo...';
+        const m = els.pillMessageInput.value.trim();   // opcional: solo va si se escribe
         els.shareConfigOverlay.style.display = 'none';
         // Enlace directo a nuestro propio dominio — sin shorteners de terceros
         // (cleanuri.com empezó a redirigir a paginas de parking de GoDaddy sin aviso).
@@ -766,19 +766,12 @@
         const safeName = n.replace(/[\/?#&]/g, '').trim();
         let finalUrl = `${location.origin}/p/${encodeURIComponent(pString)}`;
         if (safeName && safeName !== 'Amigo') finalUrl += `/${encodeURIComponent(safeName)}`;
-        // Patrón traducido a palabras ("Inhala 4 · Mantén 7 · Exhala 8 por la boca").
-        // Solo símbolos BMP (◦ · ↓): los emojis de 4 bytes se rompen vía wa.me en WhatsApp Web/escritorio.
-        const pasos = testP.map(ph => {
-            const verbo = ph.t.charAt(0) + ph.t.slice(1).toLowerCase();
-            const boca = (ph.m === 'mouth' && (ph.y === 'rise' || ph.y === 'fall')) ? ' por la boca' : '';
-            return `${verbo} ${ph.b}${boca}`;
-        }).join(' · ');
-        const para = (n && n !== 'Amigo') ? ` para ${n}` : '';
+        // Mensaje mínimo: la funda (imagen naif con nombre y patrón) hace el trabajo visual.
+        // Sin emojis: los de 4 bytes se rompen vía wa.me en WhatsApp Web/escritorio.
+        const conNombre = (n && n !== 'Amigo');
         els.shareText.value =
-            `◦ *Píldora de Respiración*${para} ◦\n` +
-            `_"${m}"_\n\n` +
-            `${pasos}\n\n` +
-            `Ábrela y respira conmigo ↓\n` +
+            `${conNombre ? n + ', tienes' : 'Tienes'} una píldora para respirar\n` +
+            (m ? `_"${m}"_\n` : '') +
             `${finalUrl}`;
         els.shareModal.style.display = 'flex';
     }
