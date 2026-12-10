@@ -2583,3 +2583,13 @@
             .pill-gift.opened .pill-reveal > * { animation: pillFade 0.6s ease forwards !important; animation-delay: 0s !important; }
             @keyframes pillFade { to { opacity: 1; transform: none; } }
         }
+
+        /* Respuesta de crisis en Transforma tus pensamientos */
+        .rf-crisis { display: flex; flex-direction: column; gap: 12px; }
+        .rf-crisis-text { font-family: 'Manrope', sans-serif; color: #37474f; margin: 0; line-height: 1.5; }
+        .rf-crisis-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none;
+            font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1.15rem; color: #fff; background: var(--accent);
+            padding: 14px 18px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,131,143,0.25); }
+        .rf-crisis-btn small { font-weight: 400; font-size: 0.78rem; opacity: 0.9; }
+        .rf-crisis-btn--urgent { background: #c62828; box-shadow: 0 6px 18px rgba(198,40,40,0.25); }
+        .rf-crisis-note { font-family: 'Manrope', sans-serif; font-size: 0.85rem; color: #607d8b; margin: 4px 0 0; line-height: 1.5; }

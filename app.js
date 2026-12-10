@@ -1098,6 +1098,18 @@ function renderStructuredReframe(data) {
     return html;
 }
 
+// Respuesta ante riesgo: mensaje cálido + recursos de ayuda (España), sin respiración ni compartir
+function renderCrisis(data) {
+    return `
+    <div class="rf-crisis">
+        <p class="rf-opening">${escapeHtml(data.opening || '')}</p>
+        <p class="rf-crisis-text">Si estás pensando en hacerte daño o en quitarte la vida, por favor habla ahora con alguien:</p>
+        <a class="rf-crisis-btn" href="tel:024">Llamar al 024 <small>Línea de atención a la conducta suicida · 24 h · gratuita</small></a>
+        <a class="rf-crisis-btn rf-crisis-btn--urgent" href="tel:112">Llamar al 112 <small>Si estás en peligro inmediato</small></a>
+        <p class="rf-crisis-note">También puedes escribir o llamar a alguien de confianza ahora mismo. Si no estás en España, contacta con los servicios de emergencia de tu país.</p>
+    </div>`;
+}
+
 function escapeHtml(str) {
     return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
@@ -1164,10 +1176,19 @@ async function reframeThought() {
 
         const data = await response.json();
 
-        if (!response.ok) throw new Error(data.error || 'Error desconocido');
+        if (!response.ok) {
+            const e = new Error(data.error || 'Error desconocido');
+            e.userMessage = (response.status === 429 || response.status === 413) ? data.error : null;
+            throw e;
+        }
 
-        // Mostrar resultado — estructurado (JSON) o fallback texto plano
-        if (data.structured) {
+        // Mostrar resultado — crisis, estructurado (JSON) o fallback texto plano
+        const rfLabel = document.querySelector('#reframeResult .reframe-label');
+        if (rfLabel) rfLabel.textContent = data.crisis ? '✦ Aquí contigo' : '✦ Nueva perspectiva';
+        if (data.crisis) {
+            _lastReframeData = null;
+            textEl.innerHTML = renderCrisis(data);
+        } else if (data.structured) {
             _lastReframeData = data;
             textEl.innerHTML = renderStructuredReframe(data);
         } else {
@@ -1178,11 +1199,13 @@ async function reframeThought() {
         input.style.display = 'none';
         btn.style.display = 'none';
         newBtn.style.display = 'block';
-        document.getElementById('reframeShareBtn').style.display = 'block';
-        document.getElementById('reframeShareHint').style.display = 'block';
+        // En crisis no se ofrece compartir: el foco es pedir ayuda
+        document.getElementById('reframeShareBtn').style.display = data.crisis ? 'none' : 'block';
+        document.getElementById('reframeShareHint').style.display = data.crisis ? 'none' : 'block';
 
     } catch (err) {
         console.error('Reframe error:', err);
+        errorEl.textContent = err.userMessage || 'Algo ha ido mal. Comprueba tu conexión e inténtalo de nuevo.';
         errorEl.classList.add('visible');
         btn.disabled = false;
         btn.textContent = 'Transformar';

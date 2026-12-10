@@ -1,4 +1,4 @@
-const CACHE_NAME = 'respira-v3.0.12';
+const CACHE_NAME = 'respira-v3.0.13';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -54,6 +54,8 @@ self.addEventListener('message', (e) => {
 //    - HTML, JS, CSS -> red primero (codigo fresco con conexion, cache offline)
 //    - imagenes, audio, iconos -> cache primero (cambian poco, pesan mucho)
 self.addEventListener('fetch', (e) => {
+  // Solo GET: las llamadas a la IA (POST) van directas a la red, sin pasar por la caché
+  if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   // Enlaces de píldora /p/... son redirecciones de Vercel: dejar pasar sin cachear
   if (url.pathname.startsWith('/p/')) return;
