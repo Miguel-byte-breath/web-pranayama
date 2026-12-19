@@ -844,6 +844,27 @@
         }
     }
 
+    // --- PANTALLA COMPLETA para la píldora abierta en el navegador (oculta la barra). Requiere un toque. ---
+    function isStandaloneApp() {
+        return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+    function enterPillFullscreen() {
+        try {
+            if (isStandaloneApp() || document.fullscreenElement || document.webkitFullscreenElement) return;
+            const el = document.documentElement;
+            const req = el.requestFullscreen || el.webkitRequestFullscreen;
+            if (!req) return;                                   // iPhone: Safari no lo permite
+            const r = req.call(el, { navigationUI: 'hide' });
+            if (r && r.catch) r.catch(() => {});
+        } catch (e) {}
+    }
+    function exitPillFullscreen() {
+        try {
+            if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+            else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } catch (e) {}
+    }
+
     // --- PÍLDORA REGALO: sobre -> explosión de color -> revelación con esfera ---
     const pillGift = (() => {
         const COLORS = ['#4CAF50', '#81c784', '#FF9800', '#ffb74d', '#2196F3', '#64b5f6', '#00acc1', '#ffffff'];
@@ -955,6 +976,7 @@
             if (opened) return;
             opened = true;
             const ov = document.getElementById('pillOverlay');
+            enterPillFullscreen();                               // en el mismo toque que abre la cápsula
             if (reduce) { ov.classList.add('opened'); setTimeout(breatheOrb, 600); return; }
             ov.classList.add('inhaling');                        // 1. inhala: la esfera se hincha
             setTimeout(() => {
@@ -1054,10 +1076,11 @@
         try { installed = isAppInstalled(); } catch (e) {}
         document.getElementById('pillEndInstall').style.display = installed ? 'none' : '';
         els.menu.style.display = 'none';
+        exitPillFullscreen();                                    // al cerrar, la persona vuelve a su navegador
         document.getElementById('pillEndOverlay').style.display = 'flex';
     }
     function closePillEnd() { document.getElementById('pillEndOverlay').style.display = 'none'; }
-    function pillEndAgain() { closePillEnd(); start('pill'); }
+    function pillEndAgain() { enterPillFullscreen(); closePillEnd(); start('pill'); }
     function pillEndSend() {
         closePillEnd();
         els.menu.style.display = 'flex'; els.menu.style.opacity = '1';
