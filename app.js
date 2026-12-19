@@ -86,6 +86,7 @@
         shareConfigOverlay: document.getElementById('shareConfigOverlay'),
         pillPatternInput: document.getElementById('pillPatternInput'),
         pillNameInput: document.getElementById('pillNameInput'),
+        btnWa: document.getElementById('btnWa'),
         pillMessageInput: document.getElementById('pillMessageInput'),
         modeIcon: document.getElementById('modeIcon')
     };
@@ -112,6 +113,8 @@
 
     if(els.pillPatternInput) {
         els.pillPatternInput.addEventListener('input', e => formatPatternInput(e.target));
+        els.pillPatternInput.addEventListener('input', () => scheduleCoverWarm());
+        if (els.pillNameInput) els.pillNameInput.addEventListener('input', () => scheduleCoverWarm());
     }
 
     window.toggleTooltip = function(el) {
@@ -778,6 +781,7 @@
         }
         els.shareConfigOverlay.style.display = 'flex';
         els.pillPatternInput.focus();
+        scheduleCoverWarm();   // con el patrón ya propuesto, empieza a calentar la funda
     }
 
     function generateShareLink() {
@@ -794,6 +798,28 @@
         const n = els.pillNameInput.value.trim() || 'Amigo';
         const m = els.pillMessageInput.value.trim();   // opcional: solo va si se escribe
         els.shareConfigOverlay.style.display = 'none';
+        const { finalUrl } = pillShareInfo(pString, n);
+        // Mensaje mínimo: la funda (imagen naif con nombre y patrón) hace el trabajo visual.
+        // Solo símbolos de 3 bytes (☘️ = U+2618 + FE0F): los emojis de 4 bytes se rompen vía wa.me en WhatsApp Web/escritorio.
+        const conNombre = (n && n !== 'Amigo');
+        els.shareText.value =
+            `${conNombre ? n + ', tienes' : 'Tienes'} una píldora ☘️\n` +
+            (m ? `_"${m}"_\n` : '') +
+            `${finalUrl}`;
+        els.shareModal.style.display = 'flex';
+        // FUNDA CALIENTE: el botón de WhatsApp espera a que la funda esté generada (máx. 6 s),
+        // para que WhatsApp la encuentre al instante y no envíe la tarjeta sin imagen.
+        const btn = els.btnWa;
+        const token = ++coverWarm.token;
+        if (btn) { btn.disabled = true; btn.textContent = 'Preparando la funda…'; }
+        Promise.race([warmCover(pString, n), new Promise(r => setTimeout(r, 6000))]).then(() => {
+            if (btn && token === coverWarm.token) { btn.disabled = false; btn.textContent = '📱 WhatsApp'; }
+        });
+    }
+
+    // --- FUNDA CALIENTE: datos del enlace y precarga de la funda ---
+    const coverWarm = { key: '', promise: null, token: 0, timer: null };
+    function pillShareInfo(pString, n) {
         // Enlace directo a nuestro propio dominio — sin shorteners de terceros
         // (cleanuri.com empezó a redirigir a paginas de parking de GoDaddy sin aviso).
         // Enlace corto: /p/<patrón>[/<nombre>] — vercel.json lo redirige a /?p=...&to=...
@@ -811,22 +837,31 @@
         const path = `/p/${pString}${conSlug ? '/' + slug : ''}`;
         // Texto visible: CON https:// (sin él WhatsApp enlaza pero no genera la funda) y sin %-códigos
         const finalUrl = `${shareOrigin}${path}`;
-        // Precarga de la funda: calienta la caché de Vercel para que WhatsApp la tenga al instante.
-        // Debe coincidir con la URL de og:image que genera api/pill.js (nombre con espacios).
+        // URL de la funda: debe coincidir con la og:image que genera api/pill.js (nombre con espacios).
+        const nombreReal = conSlug ? slug.replace(/-/g, ' ') : '';
+        const qs = `p=${encodeURIComponent(pString)}${nombreReal ? '&to=' + encodeURIComponent(nombreReal) : ''}`;
+        return { shareOrigin, path, finalUrl, ogUrl: `${shareOrigin}/api/og?${qs}`, key: shareOrigin + path };
+    }
+    // Pide la página de la píldora y su funda para que Vercel las genere y las guarde en caché.
+    // Devuelve una promesa que se resuelve cuando ambas han respondido (o fallado).
+    function warmCover(pString, n) {
         try {
-            const nombreReal = conSlug ? slug.replace(/-/g, ' ') : '';
-            const qs = `p=${encodeURIComponent(pString)}${nombreReal ? '&to=' + encodeURIComponent(nombreReal) : ''}`;
-            fetch(shareOrigin + encodeURI(path), { mode: 'no-cors' }).catch(() => {});
-            fetch(`${shareOrigin}/api/og?${qs}`, { mode: 'no-cors' }).catch(() => {});
-        } catch (e) {}
-        // Mensaje mínimo: la funda (imagen naif con nombre y patrón) hace el trabajo visual.
-        // Sin emojis: los de 4 bytes se rompen vía wa.me en WhatsApp Web/escritorio.
-        const conNombre = (n && n !== 'Amigo');
-        els.shareText.value =
-            `${conNombre ? n + ', tienes' : 'Tienes'} una píldora para respirar\n` +
-            (m ? `_"${m}"_\n` : '') +
-            `${finalUrl}`;
-        els.shareModal.style.display = 'flex';
+            const info = pillShareInfo(pString, n);
+            if (coverWarm.key === info.key && coverWarm.promise) return coverWarm.promise;
+            const req = u => fetch(u, { mode: 'no-cors' }).catch(() => {});
+            coverWarm.key = info.key;
+            coverWarm.promise = Promise.all([req(info.shareOrigin + encodeURI(info.path)), req(info.ogUrl)]);
+            return coverWarm.promise;
+        } catch (e) { return Promise.resolve(); }
+    }
+    // Mientras se escribe: cuando patrón y nombre llevan 0,6 s sin cambiar, se precalienta la funda.
+    function scheduleCoverWarm() {
+        clearTimeout(coverWarm.timer);
+        coverWarm.timer = setTimeout(() => {
+            const p = els.pillPatternInput.value.trim();
+            if (!p || parsePatternString(p).length < 2) return;
+            warmCover(p, els.pillNameInput.value.trim() || 'Amigo');
+        }, 600);
     }
 
     function sendWhatsapp() {

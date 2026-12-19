@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.20">
+    <link rel="stylesheet" href="style.css?v=3.0.21">
 </head>
 <body>
 
@@ -175,7 +175,7 @@
     <h2 style="font-family:'Caveat',cursive; font-weight:700; color:#37474f; font-size:1.9rem;">¡Píldora Lista!</h2>
     <textarea id="shareText" readonly></textarea>
     <div class="share-actions">
-        <button class="btn-wa" onclick="sendWhatsapp()">📱 WhatsApp</button>
+        <button class="btn-wa" id="btnWa" onclick="sendWhatsapp()">📱 WhatsApp</button>
         <button class="btn-copy" onclick="copyToClipboard()">📋 Copiar</button>
     </div>
     <button class="btn-text" style="margin-top:30px; background:transparent; border:none;" onclick="document.getElementById('shareModal').style.display='none'">Cerrar</button>
@@ -830,5 +830,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.20" defer></script>
+<script src="app.js?v=3.0.21" defer></script>
 

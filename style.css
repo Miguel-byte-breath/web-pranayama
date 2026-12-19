@@ -1447,6 +1447,11 @@
             background: #25D366;
         }
 
+        .btn-wa:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
         .btn-copy {
             background: #546e7a;
         }
