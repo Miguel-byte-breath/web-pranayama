@@ -111,6 +111,10 @@
       font-size: 0.85rem;
     }
 
+    section ul { margin: 0 0 0.75rem 1.25rem; }
+    section li { margin-bottom: 0.35rem; }
+    .btn-retirar { background: none; border: 1px solid var(--accent-light); color: var(--accent-light); border-radius: 20px; padding: 6px 14px; font-family: inherit; font-size: 0.9rem; cursor: pointer; }
+
     footer a {
       color: var(--accent-light);
     }
@@ -122,42 +126,86 @@
     <header>
       <h1>Respira</h1>
       <h2>Política de Privacidad</h2>
-      <p class="fecha">Última actualización: 29 de junio de 2026</p>
+      <p class="fecha">Última actualización: 19 de diciembre de 2026</p>
     </header>
 
     <section>
-      <h3>Quiénes somos</h3>
-      <p>Respira es una aplicación de bienestar para la práctica de la respiración consciente. No pertenece a ninguna empresa ni organización — es un proyecto personal desarrollado con cuidado y sin ánimo de lucro.</p>
+      <h3>Quién es responsable</h3>
+      <p>Respira es un proyecto personal, gratuito y sin ánimo de lucro de <strong>Miguel Ángel Moreno Cegarra</strong>. Para cualquier cuestión sobre privacidad, escribe a <a href="mailto:miguel.meki@gmail.com">miguel.meki@gmail.com</a>.</p>
     </section>
 
     <section>
-      <h3>Qué datos recogemos</h3>
-      <p>Respira no requiere registro, no crea cuentas de usuario y no almacena ningún dato personal en servidores propios. No usamos cookies de seguimiento ni herramientas de analítica.</p>
-      <p>La app guarda en tu propio dispositivo los recursos necesarios para funcionar sin conexión (imágenes, audio, estilos). Estos datos nunca salen de tu dispositivo.</p>
+      <h3>En pocas palabras</h3>
+      <ul>
+        <li>No hay registro ni cuentas.</li>
+        <li>No usamos analítica ni cookies de seguimiento.</li>
+        <li>No guardamos en ningún servidor lo que escribes.</li>
+        <li>Solo hay dos momentos en que algo sale de tu móvil: cuando usas <strong>Transforma tus pensamientos</strong> y cuando <strong>envías una píldora</strong>.</li>
+      </ul>
     </section>
 
     <section>
-      <h3>Transforma tus Pensamientos</h3>
-      <p>Esta función permite escribir un pensamiento y recibir un reencuadre cognitivo generado por inteligencia artificial. Para ello, el texto que introduces se envía a la API de Anthropic (los creadores de Claude).</p>
+      <h3>Transforma tus pensamientos</h3>
+      <ul>
+        <li><strong>Qué se trata:</strong> el texto que escribes, que puede revelar cómo te sientes (información relativa a la salud).</li>
+        <li><strong>Para qué:</strong> generar una respuesta de acompañamiento y proponerte una respiración.</li>
+        <li><strong>Cómo:</strong> el texto pasa por nuestro servidor (Vercel) sin guardarse y se envía a <strong>Anthropic, PBC</strong> (EE.&nbsp;UU.), que genera la respuesta con su modelo Claude.</li>
+        <li><strong>Base legal:</strong> tu <strong>consentimiento explícito</strong>, que te pedimos antes del primer uso.</li>
+      </ul>
       <div class="highlight">
-        El texto que escribes en esta sección se transmite a Anthropic para generar la respuesta. No lo almacenamos en ningún servidor propio. Puedes consultar la política de privacidad de Anthropic en <a href="https://www.anthropic.com/privacy" target="_blank">anthropic.com/privacy</a>.
+        Según su política para la API, Anthropic <strong>borra las entradas y respuestas en 30 días</strong> (salvo que necesite conservarlas más para investigar un uso indebido o por obligación legal) y <strong>no las usa para entrenar</strong> sus modelos. Más información en <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">anthropic.com/privacy</a>.
       </div>
-      <p>Te recomendamos no incluir datos personales sensibles en esta sección.</p>
+      <p>Te recomendamos no incluir nombres, direcciones ni otros datos que te identifiquen a ti o a otras personas.</p>
+      <p>No es atención sanitaria: si detectamos señales de riesgo, la app te mostrará recursos de ayuda (024, 112). No sustituye a un profesional.</p>
+      <p>Puedes retirar tu permiso cuando quieras, desde la propia sección (<em>Permiso activo · Retirar</em>) o aquí: <button class="btn-retirar" onclick="retirarPermiso()">Retirar permiso</button> <span id="retirado" style="display:none;">Hecho. Te lo volveremos a pedir si vuelves a usar la sección.</span></p>
     </section>
 
     <section>
-      <h3>Compartir píldoras</h3>
-      <p>Cuando usas la función "Enviar Píldora", la URL de la sesión se envía a <a href="https://cleanuri.com" target="_blank">cleanuri.com</a> para generar un enlace corto. No se transmite ningún dato personal, solo la URL de la app.</p>
+      <h3>Enviar una píldora</h3>
+      <ul>
+        <li>Al crear una píldora, el <strong>nombre del destinatario</strong> y el <strong>patrón de respiración</strong> forman parte del enlace (por ejemplo, <code>respirabien.app/p/4-7-8/María</code>).</li>
+        <li>Nuestro servidor usa ese nombre para dibujar la imagen de vista previa que muestra WhatsApp. Esa imagen puede quedar unos días en la caché de Vercel para que cargue rápido.</li>
+        <li>El <strong>mensaje personal</strong> que añadas no pasa por nuestro servidor: viaja solo dentro del texto que envías por WhatsApp.</li>
+        <li><strong>Base legal:</strong> prestarte el servicio que pides al compartir la píldora. Si lo prefieres, puedes no poner nombre.</li>
+      </ul>
     </section>
 
     <section>
-      <h3>Terceros</h3>
-      <p>La app puede cargar contenido de servicios externos como Google Fonts (tipografías) y Spotify (reproductor de música). Estos servicios tienen sus propias políticas de privacidad, ajenas a Respira.</p>
+      <h3>Seguridad y abuso</h3>
+      <p>Para evitar usos abusivos de la IA, nuestro servidor consulta tu dirección IP y cuenta las peticiones durante unos minutos, en memoria, sin guardarla de forma permanente. Vercel, que aloja la app, puede registrar datos técnicos de las conexiones (como la IP) según su propia política. <strong>Base legal:</strong> interés legítimo en proteger el servicio.</p>
     </section>
 
     <section>
-      <h3>Contacto</h3>
-      <p>Si tienes cualquier pregunta sobre esta política de privacidad, puedes escribirnos a <a href="mailto:miguel.meki@gmail.com">miguel.meki@gmail.com</a>.</p>
+      <h3>Lo que se guarda en tu móvil</h3>
+      <p>La app guarda en tu dispositivo los recursos para funcionar sin conexión (imágenes, audio, estilos) y unas pocas preferencias (por ejemplo, si ya instalaste la app o si aceptaste el aviso de Transforma). Nada de eso sale de tu móvil y puedes borrarlo limpiando los datos del navegador o desinstalando la app.</p>
+    </section>
+
+    <section>
+      <h3>Servicios de terceros</h3>
+      <ul>
+        <li><strong>Anthropic</strong> (generación de respuestas): <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">anthropic.com/privacy</a></li>
+        <li><strong>Vercel</strong> (alojamiento): <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">vercel.com/legal/privacy-policy</a></li>
+        <li><strong>Google Fonts</strong> (tipografías): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+        <li><strong>Google Play</strong>, si instalas la app desde la tienda: se rige por la política de Google.</li>
+        <li><strong>Spotify</strong> y <strong>Substack</strong>, solo si pulsas sus enlaces.</li>
+      </ul>
+      <p>Algunos de estos servicios están en EE.&nbsp;UU.; las transferencias se realizan con las garantías previstas en el RGPD.</p>
+    </section>
+
+    <section>
+      <h3>Edad</h3>
+      <p>Respira no está dirigida a menores de 14 años. Si tienes menos de 14, no uses Transforma tus pensamientos.</p>
+    </section>
+
+    <section>
+      <h3>Tus derechos</h3>
+      <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, y retirar tu consentimiento, escribiendo a <a href="mailto:miguel.meki@gmail.com">miguel.meki@gmail.com</a>. Como no guardamos lo que escribes, normalmente no tendremos datos tuyos que devolver ni borrar.</p>
+      <p>Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+    </section>
+
+    <section>
+      <h3>Cambios</h3>
+      <p>Si cambiamos algo importante, actualizaremos esta página y, cuando afecte a Transforma tus pensamientos, te volveremos a pedir permiso.</p>
     </section>
 
     <footer>
@@ -165,5 +213,11 @@
     </footer>
 
   </div>
+  <script>
+    function retirarPermiso() {
+      try { localStorage.removeItem('respira_transforma_ok'); } catch (e) {}
+      document.getElementById('retirado').style.display = 'inline';
+    }
+  </script>
 </body>
 </html>

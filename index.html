@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.21">
+    <link rel="stylesheet" href="style.css?v=3.0.22">
 </head>
 <body>
 
@@ -779,13 +779,40 @@
     <h2 class="overlay-title">Transforma tus Pensamientos</h2>
     <p class="overlay-subtitle">Escribe lo que sientas — nuestra IA es una brisa ligera 🪁</p>
 
-    <div style="width:100%; max-width:480px; display:flex; flex-direction:column; gap:16px; align-items:center;">
+    <!-- Consentimiento explícito (RGPD art. 9): se pide una vez y se recuerda en el dispositivo -->
+    <div class="reframe-consent" id="reframeConsent" style="display:none;">
+        <h3>Antes de empezar</h3>
+        <p>Para darte una respuesta, lo que escribas aquí se envía a <b>Anthropic</b> (la empresa que crea Claude, en EE.&nbsp;UU.).</p>
+        <ul>
+            <li><b>Respira no guarda</b> lo que escribes.</li>
+            <li><b>Anthropic lo borra en 30 días</b> y <b>no lo usa para entrenar</b> sus modelos.</li>
+            <li>Puede tratarse de información sobre cómo te sientes; por eso te pedimos permiso.</li>
+            <li><b>No escribas nombres ni datos</b> que te identifiquen a ti o a otras personas.</li>
+            <li>Es un acompañamiento ligero: <b>no sustituye la ayuda profesional</b>. Si estás en peligro, llama al <b>024</b> o al <b>112</b>.</li>
+        </ul>
+        <label class="reframe-consent-check">
+            <input type="checkbox" id="reframeConsentCheck" onchange="document.getElementById('reframeConsentBtn').disabled = !this.checked">
+            <span>Acepto que el texto que escriba se envíe a Anthropic para generar la respuesta.</span>
+        </label>
+        <button id="reframeConsentBtn" class="reframe-consent-btn" disabled onclick="acceptReframeConsent()">Acepto y continúo</button>
+        <button class="reframe-consent-no" onclick="closeReframeOverlay()">Ahora no</button>
+        <a class="reframe-consent-link" href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>
+    </div>
+
+    <div id="reframeMain" style="width:100%; max-width:480px; display:flex; flex-direction:column; gap:16px; align-items:center;">
         <textarea
             id="reframeInput"
             class="reframe-textarea"
             placeholder="Hoy me siento… / Estoy pensando que… / Me preocupa…"
             maxlength="500"
         ></textarea>
+
+        <div class="reframe-chips" id="reframeChips">
+            <button type="button" class="reframe-chip" data-text="No paro de darle vueltas a " onclick="useReframeChip(this)">No paro de darle vueltas a…</button>
+            <button type="button" class="reframe-chip" data-text="Me agobia lo que viene: " onclick="useReframeChip(this)">Me agobia lo que viene…</button>
+            <button type="button" class="reframe-chip" data-text="Estoy siendo muy duro/a conmigo porque " onclick="useReframeChip(this)">Estoy siendo muy duro/a conmigo…</button>
+            <button type="button" class="reframe-chip" data-text="Me cuesta dormir porque " onclick="useReframeChip(this)">Me cuesta dormir…</button>
+        </div>
 
         <button
             id="reframeBtn"
@@ -795,6 +822,11 @@
         >
             Transformar
         </button>
+
+        <p class="reframe-trust" id="reframeTrust">
+            Respira no guarda lo que escribes · No sustituye la ayuda profesional<br>
+            <span>Permiso activo · <a href="#" onclick="revokeReframeConsent(event)">Retirar</a> · <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></span>
+        </p>
 
         <div class="reframe-spinner" id="reframeSpinner"></div>
         <div class="reframe-error" id="reframeError">Algo ha ido mal. Comprueba tu conexión e inténtalo de nuevo.</div>
@@ -830,5 +862,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.21" defer></script>
+<script src="app.js?v=3.0.22" defer></script>
 

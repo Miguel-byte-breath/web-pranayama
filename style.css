@@ -971,6 +971,40 @@
             border-color: var(--accent);
         }
 
+        /* Chips para empezar a escribir */
+        .reframe-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; margin-top: -4px; }
+        .reframe-chip {
+            font-family: 'Manrope', sans-serif; font-size: 0.8rem; font-weight: 600; color: var(--accent);
+            background: rgba(224,247,250,0.7); border: 1px solid rgba(0,131,143,0.25); border-radius: 18px;
+            padding: 7px 12px; cursor: pointer; transition: background 0.2s ease;
+        }
+        .reframe-chip:hover, .reframe-chip:active { background: rgba(178,235,242,0.9); }
+
+        /* Línea de confianza bajo el botón */
+        .reframe-trust { font-family: 'Manrope', sans-serif; font-size: 0.72rem; color: #90a4ae; line-height: 1.6; margin: -4px 0 0; }
+        .reframe-trust a { color: #78909c; text-decoration: underline; }
+
+        /* Aviso de consentimiento (primera vez) */
+        .reframe-consent {
+            width: calc(100% - 40px); max-width: 480px; margin: 0 20px 30px; text-align: left;
+            background: linear-gradient(135deg, rgba(232,245,233,0.95), rgba(224,247,250,0.95));
+            border: 1px solid rgba(0,131,143,0.2); border-radius: 18px; padding: 22px 22px 18px;
+            font-family: 'Manrope', sans-serif; color: #37474f; font-size: 0.9rem; line-height: 1.6;
+            animation: fadeInUp 0.4s ease;
+        }
+        .reframe-consent h3 { font-family: 'Caveat', cursive; font-size: 1.8rem; color: var(--accent); margin: 0 0 8px; text-align: center; }
+        .reframe-consent ul { margin: 10px 0 14px; padding-left: 20px; }
+        .reframe-consent li { margin-bottom: 5px; }
+        .reframe-consent-check { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.8);
+            border-radius: 12px; padding: 12px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+        .reframe-consent-check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+        .reframe-consent-btn { display: block; width: 100%; margin-top: 14px; padding: 14px; border: none; border-radius: 50px;
+            background: var(--accent); color: #fff; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; }
+        .reframe-consent-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .reframe-consent-no { display: block; margin: 8px auto 0; background: none; border: none; color: #78909c;
+            font-family: 'Manrope', sans-serif; font-size: 0.9rem; cursor: pointer; padding: 8px; }
+        .reframe-consent-link { display: block; text-align: center; font-size: 0.78rem; color: #78909c; text-decoration: underline; margin-top: 4px; }
+
         .reframe-textarea::placeholder {
             color: #b0bec5;
         }

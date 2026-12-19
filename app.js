@@ -1145,12 +1145,58 @@ function closeLecturaOverlay() {
     setTimeout(() => menu.style.opacity = '1', 10);
 }
 
+// --- CONSENTIMIENTO de Transforma (RGPD art. 9: lo que se escribe puede ser dato de salud) ---
+// Se pide una vez y se recuerda en el dispositivo. Si cambia el aviso, subir la versión y vuelve a pedirse.
+const REFRAME_CONSENT_KEY = 'respira_transforma_ok';
+const REFRAME_CONSENT_V = 'v1';
+let _reframeConsentSession = false;   // por si el navegador no deja guardar (incógnito estricto)
+function hasReframeConsent() {
+    if (_reframeConsentSession) return true;
+    try {
+        const v = JSON.parse(localStorage.getItem(REFRAME_CONSENT_KEY) || 'null');
+        return !!(v && v.v === REFRAME_CONSENT_V);
+    } catch (e) { return false; }
+}
+function showReframeConsent(show) {
+    document.getElementById('reframeConsent').style.display = show ? 'block' : 'none';
+    document.getElementById('reframeMain').style.display = show ? 'none' : 'flex';
+    if (show) {
+        document.getElementById('reframeConsentCheck').checked = false;
+        document.getElementById('reframeConsentBtn').disabled = true;
+    }
+}
+function acceptReframeConsent() {
+    if (!document.getElementById('reframeConsentCheck').checked) return;
+    _reframeConsentSession = true;
+    try {
+        localStorage.setItem(REFRAME_CONSENT_KEY, JSON.stringify({ v: REFRAME_CONSENT_V, fecha: new Date().toISOString() }));
+    } catch (e) {}
+    showReframeConsent(false);
+    setTimeout(() => document.getElementById('reframeInput').focus(), 100);
+}
+function revokeReframeConsent(ev) {
+    if (ev) ev.preventDefault();
+    _reframeConsentSession = false;
+    try { localStorage.removeItem(REFRAME_CONSENT_KEY); } catch (e) {}
+    resetReframe();
+    showReframeConsent(true);
+}
+function useReframeChip(el) {
+    const input = document.getElementById('reframeInput');
+    input.value = el.dataset.text || '';
+    input.focus();
+    const end = input.value.length;
+    try { input.setSelectionRange(end, end); } catch (e) {}
+}
+
 function openReframeOverlay() {
     const overlay = document.getElementById('reframeOverlay');
     if (overlay) {
         overlay.style.display = 'flex';
         resetReframe();
-        setTimeout(() => document.getElementById('reframeInput').focus(), 100);
+        const ok = hasReframeConsent();
+        showReframeConsent(!ok);
+        if (ok) setTimeout(() => document.getElementById('reframeInput').focus(), 100);
     }
 }
 
@@ -1171,6 +1217,8 @@ function resetReframe() {
     document.getElementById('reframeNewBtn').style.display = 'none';
     document.getElementById('reframeShareBtn').style.display = 'none';
     document.getElementById('reframeShareHint').style.display = 'none';
+    document.getElementById('reframeChips').style.display = '';
+    document.getElementById('reframeTrust').style.display = '';
     document.getElementById('reframeInput').focus();
 }
 
@@ -1307,6 +1355,8 @@ async function reframeThought() {
         input.focus();
         return;
     }
+    // Nunca se envía nada sin permiso
+    if (!hasReframeConsent()) { showReframeConsent(true); return; }
 
     const btn      = document.getElementById('reframeBtn');
     const spinner  = document.getElementById('reframeSpinner');
@@ -1353,6 +1403,8 @@ async function reframeThought() {
         result.classList.add('visible');
         input.style.display = 'none';
         btn.style.display = 'none';
+        document.getElementById('reframeChips').style.display = 'none';
+        document.getElementById('reframeTrust').style.display = 'none';
         newBtn.style.display = 'block';
         // En crisis no se ofrece compartir: el foco es pedir ayuda
         document.getElementById('reframeShareBtn').style.display = data.crisis ? 'none' : 'block';
