@@ -2597,3 +2597,24 @@
         /* Iconos de fase dibujados a mano (respiración general) */
         .breath-svg { width: 68px; height: 76px; display: block; fill: none; stroke: #607d8b;
             stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+
+        /* ===== CIERRE DE PÍLDORA (estilo naif) ===== */
+        .pill-end { position: fixed; inset: 0; z-index: 460; display: flex; align-items: center; justify-content: center;
+            padding: 24px 18px; overflow-y: auto;
+            background: radial-gradient(circle at 20% 20%, #fffaf0 0%, #fdf3e1 55%, #f8e9cf 100%); }
+        .pill-end-card { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; text-align: center;
+            animation: pillEndIn .6s cubic-bezier(.2,.9,.3,1.2) both; }
+        @keyframes pillEndIn { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+        .pill-end-capsule { width: 170px; height: auto; margin-bottom: 6px; }
+        .pill-end-summary { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.6rem; color: #b5651d; margin: 0 0 10px; }
+        .pill-end-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
+        .pill-end-step { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: .9rem; color: #4e342e;
+            padding: 5px 14px; border: 3px solid #4e342e; border-radius: 999px; box-shadow: 3px 3px 0 #4e342e; }
+        .pill-end-title { font-family: 'Caveat', cursive; font-weight: 700; font-size: 2.6rem; color: #4e342e; margin: 0 0 18px; line-height: 1; }
+        .pill-end-btn { width: 100%; max-width: 320px; margin-bottom: 12px; padding: 14px 20px; cursor: pointer;
+            font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1rem; color: #4e342e; background: #fffaf0;
+            border: 3px solid #4e342e; border-radius: 999px; box-shadow: 4px 4px 0 #4e342e; transition: transform .12s ease, box-shadow .12s ease; }
+        .pill-end-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #4e342e; }
+        .pill-end-btn--main { background: #c5e1a5; }
+        .pill-end-link { margin-top: 6px; background: none; border: none; cursor: pointer;
+            font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.4rem; color: #8d6e63; }

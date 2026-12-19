@@ -592,6 +592,9 @@
     }
 
     function start(k) {
+        state.fromPill = (k === 'pill');
+        const stopBtn = document.getElementById('stopBtn');
+        if (stopBtn) stopBtn.textContent = state.fromPill ? 'Terminar' : '← Volver';
         if(!prepareData(k)) {
             alert('Error: Patrón no encontrado');
             return;
@@ -654,6 +657,7 @@
         if(aud) { aud.pause(); aud.currentTime = 0; }
         // --------------------------------------
         ambientAudio.pause();
+        const pillCycles = state.cyc;
         state.run = false;
         clearTimeout(scheduleTimerID);
         els.sph.style.transform = 'scale(0.8)';
@@ -675,7 +679,12 @@
         state.winterMode = false;
 
         // Si veníamos del Paisaje Sonoro, volvemos a su pantalla intermedia
-        if (wasWinterMode) {
+        if (state.fromPill) {
+            state.fromPill = false;
+            const stopBtn = document.getElementById('stopBtn');
+            if (stopBtn) stopBtn.textContent = '← Volver';
+            openPillEnd(pillCycles);
+        } else if (wasWinterMode) {
             openSoundscapeSettings();
         } else if (_fromReframe) {
             _fromReframe = false;
@@ -764,7 +773,7 @@
 
     function openShareConfig() {
         let lastP = state.pk;
-        if(lastP && lastP !== 'custom') {
+        if(lastP && lastP !== 'custom' && lastP !== 'pill') {
             els.pillPatternInput.value = lastP;
         }
         els.shareConfigOverlay.style.display = 'flex';
@@ -1008,8 +1017,47 @@
                 // pillOverlay ya visible via CSS has-pill — solo rellenamos datos
             }
             pillGift.init(newPattern.length >= 2 ? newPattern : [], to);
+            window._pillInfo = { p: pString, phases: newPattern };
+            // Dirección limpia: al recargar no vuelve a salir el sobre (el enlace de WhatsApp sigue entero)
+            try { history.replaceState(null, '', location.pathname); } catch (e) {}
         }
     });
+
+    // --- CIERRE DE PÍLDORA ---
+    function isAppInstalled() {
+        return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
+            || localStorage.getItem('respira_installed') === '1';
+    }
+    function openPillEnd(cycles) {
+        const info = window._pillInfo || { phases: patterns['pill'] || [] };
+        const n = cycles || 0;
+        document.getElementById('pillEndSummary').textContent =
+            n > 0 ? `Has respirado ${n} ${n === 1 ? 'ciclo' : 'ciclos'}` : 'Tu píldora de respiración';
+        document.getElementById('pillEndSteps').innerHTML = (info.phases || []).map(ph => {
+            const verbo = ph.t.charAt(0) + ph.t.slice(1).toLowerCase();
+            const bg = ph.y === 'rise' ? '#c5e1a5' : ph.y === 'fall' ? '#bbdefb' : '#ffe0b2';
+            return `<span class="pill-end-step" style="background:${bg}">${verbo} ${ph.b}</span>`;
+        }).join('');
+        let installed = false;
+        try { installed = isAppInstalled(); } catch (e) {}
+        document.getElementById('pillEndInstall').style.display = installed ? 'none' : '';
+        els.menu.style.display = 'none';
+        document.getElementById('pillEndOverlay').style.display = 'flex';
+    }
+    function closePillEnd() { document.getElementById('pillEndOverlay').style.display = 'none'; }
+    function pillEndAgain() { closePillEnd(); start('pill'); }
+    function pillEndSend() {
+        closePillEnd();
+        els.menu.style.display = 'flex'; els.menu.style.opacity = '1';
+        openShareConfig();
+        const p = window._pillInfo && window._pillInfo.p;
+        if (p) els.pillPatternInput.value = p;   // propone el mismo patrón que acaba de respirar
+    }
+    function pillEndExplore() {
+        closePillEnd();
+        els.menu.style.display = 'flex'; els.menu.style.opacity = '1';
+    }
+    Object.assign(window, { pillEndAgain, pillEndSend, pillEndExplore });
 // --- LÓGICA TRANSFORMA TUS PENSAMIENTOS ---
 
 function openLecturaOverlay() {
