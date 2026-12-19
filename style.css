@@ -2664,3 +2664,14 @@
         @media (prefers-reduced-motion: reduce) {
             .pill-leaves svg, .pill-leaves i, .pill-gift .pill-seed { animation: none !important; }
         }
+
+        /* Aviso de mudanza a respirabien.app */
+        .move-notice { position: fixed; left: 16px; right: 16px; bottom: 18px; margin: 0 auto; z-index: 470; max-width: 420px; box-sizing: border-box;
+            background: #fffaf0; border: 3px solid #4e342e; border-radius: 18px; box-shadow: 4px 4px 0 #4e342e; padding: 14px 16px;
+            font-family: 'Manrope', sans-serif; color: #4e342e; animation: pillEndIn .5s ease both; }
+        .move-notice p { margin: 0 0 12px; font-size: .92rem; line-height: 1.45; }
+        .move-notice strong { font-family: 'Caveat', cursive; font-size: 1.45rem; }
+        .move-notice-actions { display: flex; gap: 10px; align-items: center; }
+        .move-notice-go { flex: 1; text-align: center; text-decoration: none; font-weight: 800; color: #4e342e; background: #c5e1a5;
+            border: 3px solid #4e342e; border-radius: 999px; padding: 9px 12px; }
+        .move-notice-later { background: none; border: none; font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.3rem; color: #8d6e63; cursor: pointer; }

@@ -1016,6 +1016,23 @@
         }
     });
 
+    // --- AVISO DE MUDANZA: app instalada desde web-pranayama.vercel.app (no la TWA de Play Store) ---
+    (function showMoveNotice() {
+        try {
+            if (location.hostname !== 'web-pranayama.vercel.app') return;
+            const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (!standalone || sessionStorage.getItem('respira_twa') === '1') return;
+            const until = parseInt(localStorage.getItem('respira_move_later') || '0', 10);
+            if (Date.now() < until) return;
+            setTimeout(() => { const n = document.getElementById('moveNotice'); if (n) n.style.display = 'block'; }, 1500);
+        } catch (e) {}
+    })();
+    function dismissMoveNotice() {
+        document.getElementById('moveNotice').style.display = 'none';
+        try { localStorage.setItem('respira_move_later', String(Date.now() + 3 * 24 * 3600 * 1000)); } catch (e) {}   // vuelve en 3 días
+    }
+    window.dismissMoveNotice = dismissMoveNotice;
+
     // --- CIERRE DE PÍLDORA ---
     function isAppInstalled() {
         return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true

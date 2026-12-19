@@ -2,7 +2,21 @@
 <html lang="es">
 <head>
     <!-- Ocultar menú inmediatamente si viene con parámetros de píldora -->
-    <script>if(window.location.search.includes('p='))document.documentElement.classList.add('has-pill');</script>
+    <script>
+    // Respira vive en respirabien.app. Quien entra por el dominio viejo desde el navegador va al nuevo
+    // (así instala la PWA allí y las píldoras se abren en la app en Android).
+    // No se redirige: la app instalada (standalone) ni la app de la Alpha de Play Store (TWA).
+    (function () {
+        try {
+            if (location.hostname !== 'web-pranayama.vercel.app') return;
+            if (document.referrer.indexOf('android-app://') === 0) sessionStorage.setItem('respira_twa', '1');
+            var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (standalone || sessionStorage.getItem('respira_twa') === '1') return;
+            location.replace('https://respirabien.app' + location.pathname + location.search + location.hash);
+        } catch (e) {}
+    })();
+    if(window.location.search.includes('p='))document.documentElement.classList.add('has-pill');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Respira • Tu Espacio de Calma</title>
@@ -16,17 +30,17 @@
     <meta property="og:site_name" content="Respira">
     <meta property="og:title" content="Te han enviado una píldora de respiración">
     <meta property="og:description" content="Un momento de calma guiada. Ábrela y respira.">
-    <meta property="og:image" content="https://web-pranayama.vercel.app/banner-play-store.png">
+    <meta property="og:image" content="https://respirabien.app/banner-play-store.png">
     <meta property="og:image:width" content="1024">
     <meta property="og:image:height" content="500">
-    <meta property="og:url" content="https://web-pranayama.vercel.app/">
+    <meta property="og:url" content="https://respirabien.app/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.18">
+    <link rel="stylesheet" href="style.css?v=3.0.19">
 </head>
 <body>
 
@@ -593,6 +607,15 @@
     </div>
 </div>
 
+<!-- AVISO DE MUDANZA (solo en la app instalada desde el dominio viejo) -->
+<div id="moveNotice" class="move-notice" style="display:none" role="status">
+    <p><strong>Respira se ha mudado a respirabien.app</strong><br>Instálala de nuevo desde allí y tus píldoras se abrirán directamente en la app.</p>
+    <div class="move-notice-actions">
+        <a class="move-notice-go" href="https://respirabien.app/" target="_blank" rel="noopener">Ir a respirabien.app</a>
+        <button class="move-notice-later" onclick="dismissMoveNotice()">Más tarde</button>
+    </div>
+</div>
+
 <!-- CIERRE DE PÍLDORA (al pulsar Terminar en una sesión que vino de una píldora) -->
 <div id="pillEndOverlay" class="pill-end" style="display:none">
     <div class="pill-end-card">
@@ -807,5 +830,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.18" defer></script>
+<script src="app.js?v=3.0.19" defer></script>
 
