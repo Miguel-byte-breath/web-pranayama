@@ -2593,3 +2593,7 @@
         .rf-crisis-btn small { font-weight: 400; font-size: 0.78rem; opacity: 0.9; }
         .rf-crisis-btn--urgent { background: #c62828; box-shadow: 0 6px 18px rgba(198,40,40,0.25); }
         .rf-crisis-note { font-family: 'Manrope', sans-serif; font-size: 0.85rem; color: #607d8b; margin: 4px 0 0; line-height: 1.5; }
+
+        /* Iconos de fase dibujados a mano (respiración general) */
+        .breath-svg { width: 68px; height: 76px; display: block; fill: none; stroke: #607d8b;
+            stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }

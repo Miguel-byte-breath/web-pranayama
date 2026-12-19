@@ -324,10 +324,12 @@
             els.ph.textContent = 'PAUSA';
             els.ph.style.color = '#78909c';
             els.modeIcon.style.opacity = 0.5;
+            if (state.pk !== 'nadi') setBreathIcon('pause');
             state.pauseStartTime = audioCtx.currentTime;
             // Pausar música junto con la sesión
             if(state.music && !state.winterMode) ambientAudio.pause();
         } else {
+            els.modeIcon.style.opacity = '';   // al reanudar, el icono vuelve a verse entero
             // Compensar el tiempo de pausa para que el visual no se desincronice
             state.startAudioTime += audioCtx.currentTime - state.pauseStartTime;
             // Recalcular currentBeatIndex y nextNoteTime desde posición visual
@@ -373,6 +375,31 @@
     }
 
     // --- NADI SHODHANA: mapeo de imagen por fase ---
+    // Iconos de fase con trazo a mano (mismo estilo que Nadi Shodhana). viewBox 0 0 100 112
+    const BREATH_ICONS = (() => {
+        const NOSE = '<path d="M37 6 C38 28 37 44 31 56 C25 68 21 74 23 80 C25 85 31 86 35 84"/>'
+                   + '<path d="M63 6 C62 28 64 44 70 56 C76 68 79 74 77 80 C75 86 68 87 64 83"/>'
+                   + '<path d="M35 84 C39 80 44 80 46 84 C48 88 52 88 54 84 C56 80 60 80 64 83"/>';
+        const MOUTH = '<path d="M16 50 C26 38 40 36 50 43 C60 36 74 38 84 50"/>'
+                    + '<path d="M16 50 C30 70 70 70 84 50"/><path d="M23 51 C38 55 62 55 77 51"/>';
+        const arrow = (d, tip) => '<path d="' + d + '"/><path d="' + tip + '"/>';
+        return {
+            noseIn:   NOSE + arrow('M4 104 C14 104 22 100 28 91', 'M19 92 L29 89 L31 99'),
+            noseOut:  NOSE + arrow('M28 92 C22 101 14 104 4 104', 'M13 98 L3 104 L12 110'),
+            mouthIn:  MOUTH + arrow('M50 102 C50 92 50 84 50 74', 'M43 81 L50 72 L57 81'),
+            mouthOut: MOUTH + arrow('M50 72 C50 82 50 92 50 102', 'M43 95 L50 104 L57 95')
+                    + '<path d="M36 76 C34 84 32 90 28 96" opacity=".45"/><path d="M64 76 C66 84 68 90 72 96" opacity=".45"/>',
+            hold:     NOSE + '<path d="M40 97 C46 95 54 95 60 97" opacity=".55"/><path d="M44 103 C48 102 52 102 56 103" opacity=".35"/>',
+            pause:    NOSE + '<path d="M44 94 L44 108"/><path d="M56 94 L56 108"/>',
+        };
+    })();
+    function setBreathIcon(key) {
+        if (els.modeIcon._iconKey === key) return;
+        els.modeIcon._iconKey = key;
+        els.modeIcon.innerHTML = '<svg class="breath-svg" viewBox="0 0 100 112" aria-hidden="true">' + BREATH_ICONS[key] + '</svg>';
+        els.modeIcon.classList.add('visible');
+    }
+
     function getNadiImg(nostril, t) {
         const map = {
             'left:INHALA':  'nadi-assets/mage_dertap_izqinh.png',
@@ -426,16 +453,10 @@
                 }
             } else {
                 const isHold = (p.y === 'holdhigh' || p.y === 'holdlow');
-                if(isHold) {
-                    els.modeIcon.textContent = '⏸';
-                    els.modeIcon.classList.add('visible');
-                } else if(p.m === 'mouth') {
-                    els.modeIcon.textContent = '💨';
-                    els.modeIcon.classList.add('visible');
-                } else {
-                    els.modeIcon.textContent = '👃';
-                    els.modeIcon.classList.add('visible');
-                }
+                const isIn = (p.y === 'rise');
+                if (isHold) setBreathIcon('hold');
+                else if (p.m === 'mouth') setBreathIcon(isIn ? 'mouthIn' : 'mouthOut');
+                else setBreathIcon(isIn ? 'noseIn' : 'noseOut');
             }
             els.sph.style.setProperty('--c-phase', p.c);
 
@@ -592,6 +613,7 @@
 
         // Reset indicador nadi al arrancar
         els.modeIcon._nadiKey = null;
+        els.modeIcon._iconKey = null;
         if (k !== 'nadi') els.modeIcon.innerHTML = '';
         // Clase nadi-session en stage-container para CSS específico de Nadi
         const stageEl = document.querySelector('.stage-container');
@@ -637,6 +659,7 @@
         els.modeIcon.classList.remove('visible');
         els.modeIcon.innerHTML = '';
         els.modeIcon._nadiKey = null;
+        els.modeIcon._iconKey = null;
         document.querySelector('.stage-container').classList.remove('nadi-session');
         const nadiBtnStop = document.getElementById('nadiInfoBtn');
         if (nadiBtnStop) nadiBtnStop.style.display = 'none';
@@ -773,9 +796,8 @@
         if (!KEEP_ACCENTS) slug = slug.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         const conSlug = slug && n !== 'Amigo';
         const path = `/p/${pString}${conSlug ? '/' + slug : ''}`;
-        // Texto visible: sin https:// (WhatsApp lo enlaza igual) y sin %-códigos
-        const shownHost = shareOrigin.replace(/^https?:\/\//, '');
-        const finalUrl = `${shownHost}${path}`;
+        // Texto visible: CON https:// (sin él WhatsApp enlaza pero no genera la funda) y sin %-códigos
+        const finalUrl = `${shareOrigin}${path}`;
         // Precarga de la funda: calienta la caché de Vercel para que WhatsApp la tenga al instante.
         // Debe coincidir con la URL de og:image que genera api/pill.js (nombre con espacios).
         try {
