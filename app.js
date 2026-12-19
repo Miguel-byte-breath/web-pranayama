@@ -1217,6 +1217,7 @@ function resetReframe() {
     document.getElementById('reframeNewBtn').style.display = 'none';
     document.getElementById('reframeShareBtn').style.display = 'none';
     document.getElementById('reframeShareHint').style.display = 'none';
+    document.getElementById('reframeDownloadBtn').style.display = 'none';
     document.getElementById('reframeChips').style.display = '';
     document.getElementById('reframeTrust').style.display = '';
     document.getElementById('reframeInput').focus();
@@ -1224,15 +1225,40 @@ function resetReframe() {
 
 let _lastReframeData = null;
 
-function shareReframe() {
-    if (!_lastReframeData) return;
-    const d = _lastReframeData;
+// Texto del reencuadre (sin lo que escribió la persona: eso solo va en su propia descarga)
+function reframeAsText(d) {
     const lines = [];
     if (d.opening) lines.push(d.opening);
     if (d.points && d.points.length) d.points.forEach(p => lines.push('• ' + p));
     if (d.closing) lines.push('\n' + d.closing);
     if (d.breath && d.breath.technique) lines.push('\n🌬 ' + d.breath.technique + ' · ' + d.breath.rhythm);
-    const text = lines.join('\n');
+    return lines.join('\n').replace(/\*([^*]+)\*/g, '$1');   // sin los asteriscos de la cursiva
+}
+
+// Descarga un .txt generado en el propio dispositivo (no pasa por ningún servidor).
+function downloadReframe() {
+    if (!_lastReframeData) return;
+    const d = _lastReframeData;
+    const now = new Date();
+    const fecha = now.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+    const parts = ['Respira · Mi reencuadre', fecha, ''];
+    if (d.thought) parts.push('Lo que escribí:', d.thought, '');
+    parts.push('Nueva perspectiva:', reframeAsText(d), '', '—', 'respirabien.app');
+    const text = parts.join('\r\n').replace(/\r?\n/g, '\r\n');   // saltos de línea que entiende también el Bloc de notas
+    const blob = new Blob(['\uFEFF' + text], { type: 'text/plain;charset=utf-8' });   // BOM: tildes bien en Windows
+    const pad = n => String(n).padStart(2, '0');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `respira-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function shareReframe() {
+    if (!_lastReframeData) return;
+    const text = reframeAsText(_lastReframeData);
 
     if (navigator.share) {
         navigator.clipboard.writeText(text).catch(() => {});
@@ -1394,7 +1420,7 @@ async function reframeThought() {
             _lastReframeData = null;
             textEl.innerHTML = renderCrisis(data);
         } else if (data.structured) {
-            _lastReframeData = data;
+            _lastReframeData = Object.assign({}, data, { thought });
             textEl.innerHTML = renderStructuredReframe(data);
         } else {
             _lastReframeData = null;
@@ -1409,6 +1435,7 @@ async function reframeThought() {
         // En crisis no se ofrece compartir: el foco es pedir ayuda
         document.getElementById('reframeShareBtn').style.display = data.crisis ? 'none' : 'block';
         document.getElementById('reframeShareHint').style.display = data.crisis ? 'none' : 'block';
+        document.getElementById('reframeDownloadBtn').style.display = (data.crisis || !data.structured) ? 'none' : 'block';
 
     } catch (err) {
         console.error('Reframe error:', err);
