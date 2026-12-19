@@ -855,8 +855,8 @@
             return `${verbo} ${ph.b}${boca}`;
         }
 
-        // Exhala: luces suaves en espiral (ángulo áureo) arrastradas por una corriente
-        // que se arremolinan y se recogen en la esfera de la revelación.
+        // Apertura naif: la cápsula se parte y suelta hojitas, burbujas y puntos que suben flotando
+        // sobre el papel crema (sin estelas ni modo 'lighter', que se pierden sobre fondo claro).
         function burst(onGather) {
             const cv = document.getElementById('pillFx');
             if (!cv || reduce) { onGather && onGather(); return; }
@@ -865,73 +865,66 @@
             cv.width = W * dpr; cv.height = H * dpr;
             const ctx = cv.getContext('2d');
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-            const ov = document.getElementById('pillOverlay');
             const seed = document.querySelector('.pill-seed').getBoundingClientRect();
-            const orb = document.getElementById('pillOrb').getBoundingClientRect();
             const sx = seed.left + seed.width / 2, sy = seed.top + seed.height / 2;
-            const tx = orb.left + orb.width / 2, ty = orb.top + orb.height / 2 - 18; // -18: la revelación entra subiendo
+            const ov = document.getElementById('pillOverlay');
             ov.style.setProperty('--seed-x', sx + 'px'); ov.style.setProperty('--seed-y', sy + 'px');
-            ov.style.setProperty('--burst-x', tx + 'px'); ov.style.setProperty('--burst-y', ty + 'px');
+            ov.style.setProperty('--burst-x', sx + 'px'); ov.style.setProperty('--burst-y', sy + 'px');
 
-            // Sprites de luz suave por color (más baratos que gradientes por partícula)
-            const sprites = {};
-            COLORS.forEach(c => {
-                const s = document.createElement('canvas'); s.width = s.height = 64;
-                const g = s.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-                gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.18, c); gr.addColorStop(0.5, c + '55'); gr.addColorStop(1, c + '00');
-                g.fillStyle = gr; g.fillRect(0, 0, 64, 64); sprites[c] = s;
-            });
+            const INK = '#4e342e';
+            const LEAF = ['#a5d6a7', '#81c784', '#ffcc80', '#ffb74d', '#90caf9'];
+            const DOTS = ['#7cb342', '#f4a43b', '#4fa3c7', '#ef9a9a'];
+            // Sprites dibujados una vez (hoja con trazo y nervio, burbuja)
+            const sprite = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2;
+                const g = c.getContext('2d'); g.scale(2, 2); draw(g); return c; };
+            const leaves = LEAF.map(col => sprite(40, 24, g => {
+                g.beginPath(); g.moveTo(3, 12); g.quadraticCurveTo(20, -4, 37, 12); g.quadraticCurveTo(20, 28, 3, 12); g.closePath();
+                g.fillStyle = col; g.fill(); g.lineWidth = 2; g.strokeStyle = INK; g.stroke();
+                g.beginPath(); g.moveTo(9, 12); g.lineTo(31, 12); g.lineWidth = 1.4; g.stroke(); }));
+            const bubble = sprite(30, 30, g => {
+                g.beginPath(); g.arc(15, 15, 12, 0, Math.PI * 2); g.fillStyle = 'rgba(187,222,251,.35)'; g.fill();
+                g.lineWidth = 2; g.strokeStyle = '#4fa3c7'; g.stroke();
+                g.beginPath(); g.arc(11, 11, 3.5, 0, Math.PI * 2); g.fillStyle = 'rgba(255,255,255,.9)'; g.fill(); });
 
-            const GOLDEN = Math.PI * (3 - Math.sqrt(5));
-            const N = 420, reach = Math.min(W, H) * 0.95;
             const parts = [];
-            for (let i = 0; i < N; i++) {
-                const a = i * GOLDEN, k = Math.sqrt((i + 1) / N);          // girasol: más densidad en el centro
-                const v = reach * (0.011 + k * 0.03) * (0.8 + Math.random() * 0.4);
-                const tang = 0.55;                                           // componente de giro
-                parts.push({ x: sx, y: sy,
-                    vx: Math.cos(a) * v - Math.sin(a) * v * tang, vy: Math.sin(a) * v + Math.cos(a) * v * tang,
-                    s: 6 + Math.random() * 16, c: COLORS[i % 7], ph: Math.random() * 6.28, delay: Math.random() * 0.12 });
+            const R = Math.min(W, H);
+            for (let i = 0; i < 90; i++) {
+                const kind = i < 42 ? 'leaf' : i < 66 ? 'bubble' : 'dot';
+                const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.7;   // abanico hacia arriba
+                const v = R * (0.012 + Math.random() * 0.022);
+                parts.push({ kind, x: sx + (Math.random() - .5) * 30, y: sy + (Math.random() - .5) * 16,
+                    vx: Math.cos(a) * v, vy: Math.sin(a) * v - R * 0.004,
+                    rot: Math.random() * 6.28, vr: (Math.random() - .5) * 0.12,
+                    s: kind === 'leaf' ? 0.7 + Math.random() * 0.8 : kind === 'bubble' ? 0.5 + Math.random() * 0.9 : 3 + Math.random() * 4,
+                    img: kind === 'leaf' ? leaves[i % leaves.length] : bubble, col: DOTS[i % DOTS.length],
+                    ph: Math.random() * 6.28, life: 2.2 + Math.random() * 1.4 });
             }
-
-            const T_OUT = 1.15, T_IN = 0.95; // segundos: exhala y recogida
+            const GATHER_AT = 0.85;   // s: la revelación aparece mientras las hojas siguen flotando
             let t0 = null, gathered = false;
-            const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-
             const tick = now => {
                 if (t0 === null) t0 = now;
                 const t = (now - t0) / 1000;
-                // estela: desvanecer lo pintado manteniendo el lienzo transparente
-                ctx.globalCompositeOperation = 'destination-out';
-                ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(0, 0, W, H);
-                ctx.globalCompositeOperation = 'lighter';
-
+                ctx.clearRect(0, 0, W, H);
+                let alive = 0;
                 for (const p of parts) {
-                    if (t < T_OUT) {                                         // EXHALA: espiral + corriente
-                        if (t < p.delay) continue;
-                        const fx = Math.sin(p.y * 0.012 + t * 2.2 + p.ph) * 0.35;
-                        const fy = Math.cos(p.x * 0.012 - t * 1.8 + p.ph) * 0.35;
-                        p.vx = p.vx * 0.972 + fx; p.vy = p.vy * 0.972 + fy;
-                        p.x += p.vx; p.y += p.vy;
-                        p.r0 = null;
-                    } else {                                                 // RECOGIDA: remolino hacia la esfera
-                        if (p.r0 == null) { p.r0 = Math.hypot(p.x - tx, p.y - ty); p.a0 = Math.atan2(p.y - ty, p.x - tx); }
-                        const u = Math.min((t - T_OUT) / T_IN, 1), e = ease(u);
-                        const r = p.r0 * (1 - e), a = p.a0 + e * 3.2;
-                        p.x = tx + Math.cos(a) * r; p.y = ty + Math.sin(a) * r;
+                    if (t > p.life) continue;
+                    alive++;
+                    p.vx *= 0.975; p.vy = p.vy * 0.975 - 0.035;                 // frenan y suben despacio (flotan)
+                    p.x += p.vx + Math.sin(t * 2.4 + p.ph) * 0.6;               // vaivén
+                    p.y += p.vy; p.rot += p.vr;
+                    const fade = Math.min(1, (p.life - t) / 0.6);
+                    ctx.globalAlpha = Math.max(0, fade);
+                    if (p.kind === 'dot') {
+                        ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 6.283); ctx.fill();
+                    } else {
+                        const w = p.img.width / 2 * p.s, h = p.img.height / 2 * p.s;
+                        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.kind === 'leaf' ? p.rot : 0);
+                        ctx.drawImage(p.img, -w / 2, -h / 2, w, h); ctx.restore();
                     }
-                    const fade = t < T_OUT ? 1 : 1 - Math.max(0, (t - T_OUT - T_IN * 0.75) / (T_IN * 0.25));
-                    const tw = 0.75 + 0.25 * Math.sin(t * 9 + p.ph);           // titileo
-                    const size = p.s * (t < T_OUT ? 1 : 1 - ease(Math.min((t - T_OUT) / T_IN, 1)) * 0.6);
-                    ctx.globalAlpha = Math.max(0, fade) * tw;
-                    ctx.drawImage(sprites[p.c], p.x - size / 2, p.y - size / 2, size, size);
                 }
-                ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-
-                if (!gathered && t >= T_OUT + T_IN * 0.82) { gathered = true; onGather && onGather(); }
-                if (t < T_OUT + T_IN + 0.5) raf = requestAnimationFrame(tick);
-                else { ctx.clearRect(0, 0, W, H); raf = null; }
+                ctx.globalAlpha = 1;
+                if (!gathered && t >= GATHER_AT) { gathered = true; onGather && onGather(); }
+                if (alive) raf = requestAnimationFrame(tick); else { ctx.clearRect(0, 0, W, H); raf = null; }
             };
             raf = requestAnimationFrame(tick);
         }
@@ -971,7 +964,7 @@
                     if (navigator.vibrate) { try { navigator.vibrate([15, 30, 15]); } catch (e) {} }
                     setTimeout(breatheOrb, 900);
                 });
-            }, 700);
+            }, 520);
         }
 
         function init(pat, to) {

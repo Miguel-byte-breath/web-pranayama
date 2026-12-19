@@ -2618,3 +2618,49 @@
         .pill-end-btn--main { background: #c5e1a5; }
         .pill-end-link { margin-top: 6px; background: none; border: none; cursor: pointer;
             font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.4rem; color: #8d6e63; }
+
+        /* ===== SOBRE NAIF (sustituye el sobre nocturno) ===== */
+        #pillOverlay.pill-gift { background: radial-gradient(circle at 25% 20%, #fffaf0 0%, #fdf3e1 55%, #f8e9cf 100%); }
+        #pillOverlay.pill-gift::before { display: none; }
+        #pillOverlay.pill-gift.opened { background: #fffdf8; }
+        .pill-gift .pill-aurora span { mix-blend-mode: normal; }
+        /* Hojitas flotando al fondo */
+        .pill-leaves { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .8s ease; }
+        .pill-gift.opened .pill-leaves { opacity: .5; }
+        .pill-leaves svg { position: absolute; width: 46px; height: 28px; fill: none; stroke: #4e342e; stroke-width: 2; stroke-linejoin: round;
+            animation: leafFloat 9s ease-in-out infinite; }
+        .pill-leaves svg path { fill: currentColor; }
+        .pill-leaves svg:nth-child(1) { left: 10%; top: 14%; color: #a5d6a7; transform: rotate(-30deg); animation-duration: 10s; }
+        .pill-leaves svg:nth-child(2) { right: 12%; top: 10%; color: #ffcc80; animation-delay: -3s; }
+        .pill-leaves svg:nth-child(3) { left: 8%; bottom: 18%; color: #90caf9; animation-delay: -6s; animation-duration: 11s; }
+        .pill-leaves svg:nth-child(4) { right: 9%; bottom: 24%; color: #a5d6a7; animation-delay: -1.5s; }
+        .pill-leaves svg:nth-child(5) { left: 46%; top: 6%; color: #ffcc80; width: 32px; height: 20px; animation-delay: -4.5s; }
+        .pill-leaves i { position: absolute; width: 9px; height: 9px; border-radius: 50%; animation: leafFloat 7s ease-in-out infinite; }
+        .pill-leaves i:nth-of-type(1) { left: 24%; top: 30%; background: #7cb342; }
+        .pill-leaves i:nth-of-type(2) { right: 26%; top: 24%; background: #4fa3c7; animation-delay: -2s; }
+        .pill-leaves i:nth-of-type(3) { left: 30%; bottom: 14%; background: #f4a43b; animation-delay: -4s; }
+        .pill-leaves i:nth-of-type(4) { right: 20%; bottom: 12%; background: #ef9a9a; animation-delay: -1s; }
+        @keyframes leafFloat { 0%,100% { translate: 0 0; rotate: 0deg; } 50% { translate: 6px -14px; rotate: 12deg; } }
+        /* La cápsula respira */
+        .pill-gift .pill-seed { width: 220px; height: 150px; margin-bottom: 26px; animation: capsuleBreath 3.2s ease-in-out infinite; }
+        .pill-gift .pill-seed svg { width: 100%; height: 100%; overflow: visible; }
+        @keyframes capsuleBreath { 0%,100% { transform: translateY(0) scale(.96); } 50% { transform: translateY(-8px) scale(1.04); } }
+        .pill-half { transform-box: fill-box; transition: transform .55s cubic-bezier(.2,.9,.3,1.3), opacity .5s ease .25s; }
+        .pill-half--l { transform-origin: 100% 50%; }
+        .pill-half--r { transform-origin: 0% 50%; }
+        .pill-gift .pill-env-to { color: #4e342e; font-size: 2.5rem; line-height: 1.1; }
+        .pill-gift .pill-env-hint { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.5rem; letter-spacing: 0; text-transform: none; color: #8d6e63; }
+        /* Toque: la cápsula tiembla, se parte y se abre */
+        .pill-gift.inhaling .pill-seed { animation: capsuleWiggle .52s ease-in-out forwards; }
+        @keyframes capsuleWiggle { 0% { transform: scale(1); } 25% { transform: scale(1.08) rotate(-6deg); } 50% { transform: scale(1.1) rotate(5deg); }
+            75% { transform: scale(1.12) rotate(-3deg); } 100% { transform: scale(1.14) rotate(0); } }
+        .pill-gift.bursting .pill-seed { opacity: 1; animation: none; transform: scale(1.14); }
+        .pill-gift.bursting .pill-half--l { transform: translate(-46px, 10px) rotate(-28deg); opacity: 0; }
+        .pill-gift.bursting .pill-half--r { transform: translate(46px, -10px) rotate(28deg); opacity: 0; }
+        .pill-shadow { transition: opacity .2s ease; }
+        .pill-gift.bursting .pill-shadow { opacity: 0; }
+        .pill-gift .pill-bloom { background: radial-gradient(circle, rgba(255,250,235,1) 0%, rgba(255,236,200,.85) 40%, rgba(255,236,200,0) 70%); }
+        .pill-gift .pill-ring { border: 3px dashed rgba(78,52,46,.45); }
+        @media (prefers-reduced-motion: reduce) {
+            .pill-leaves svg, .pill-leaves i, .pill-gift .pill-seed { animation: none !important; }
+        }
