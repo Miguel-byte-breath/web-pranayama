@@ -1216,7 +1216,6 @@ function resetReframe() {
     document.getElementById('reframeError').classList.remove('visible');
     document.getElementById('reframeNewBtn').style.display = 'none';
     document.getElementById('reframeShareBtn').style.display = 'none';
-    document.getElementById('reframeShareHint').style.display = 'none';
     document.getElementById('reframeDownloadBtn').style.display = 'none';
     document.getElementById('reframeChips').style.display = '';
     document.getElementById('reframeTrust').style.display = '';
@@ -1261,14 +1260,13 @@ function shareReframe() {
     const text = reframeAsText(_lastReframeData);
 
     if (navigator.share) {
-        navigator.clipboard.writeText(text).catch(() => {});
         navigator.share({ title: 'Mi reencuadre · Respira', text }).catch(() => {});
     } else {
+        // Sin compartir nativo: se copia y se confirma en el propio botón
         navigator.clipboard.writeText(text).then(() => {
             const btn = document.getElementById('reframeShareBtn');
-            const orig = btn.textContent;
             btn.textContent = '✓ Copiado';
-            setTimeout(() => btn.textContent = orig, 2000);
+            setTimeout(() => btn.textContent = '↑ Compartir', 2000);
         }).catch(() => {});
     }
 }
@@ -1434,7 +1432,6 @@ async function reframeThought() {
         newBtn.style.display = 'block';
         // En crisis no se ofrece compartir: el foco es pedir ayuda
         document.getElementById('reframeShareBtn').style.display = data.crisis ? 'none' : 'block';
-        document.getElementById('reframeShareHint').style.display = data.crisis ? 'none' : 'block';
         document.getElementById('reframeDownloadBtn').style.display = (data.crisis || !data.structured) ? 'none' : 'block';
 
     } catch (err) {

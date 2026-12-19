@@ -980,9 +980,9 @@
         }
         .reframe-chip:hover, .reframe-chip:active { background: rgba(178,235,242,0.9); }
 
-        /* Descarga del reencuadre en .txt (enlace discreto) */
-        .reframe-download-btn { background: none; border: none; color: var(--accent); font-family: 'Manrope', sans-serif;
-            font-size: 0.85rem; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 4px 8px; margin-top: -6px; }
+        /* Compartir y Guardar (.txt), juntos y del mismo tamaño */
+        .reframe-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .reframe-actions .reframe-share-btn { min-width: 140px; }
 
         /* Línea de confianza bajo el botón */
         .reframe-trust { font-family: 'Manrope', sans-serif; font-size: 0.72rem; color: #90a4ae; line-height: 1.6; margin: -4px 0 0; }

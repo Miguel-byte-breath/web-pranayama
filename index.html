@@ -839,11 +839,10 @@
         <button class="reframe-new-btn" id="reframeNewBtn" style="display:none;" onclick="resetReframe()">
             → Transformar otro pensamiento
         </button>
-        <button class="reframe-share-btn" id="reframeShareBtn" style="display:none;" onclick="shareReframe()">
-            ↑ Guardar / Compartir
-        </button>
-        <p id="reframeShareHint" style="display:none; font-family:'Manrope',sans-serif; font-size:0.75rem; color:#b0bec5; margin-top:-4px;">El texto también se ha copiado al portapapeles</p>
-        <button class="reframe-download-btn" id="reframeDownloadBtn" style="display:none;" onclick="downloadReframe()">⬇ Descargar como texto</button>
+        <div class="reframe-actions">
+            <button class="reframe-share-btn" id="reframeShareBtn" style="display:none;" onclick="shareReframe()">↑ Compartir</button>
+            <button class="reframe-share-btn" id="reframeDownloadBtn" style="display:none;" onclick="downloadReframe()">⬇ Guardar</button>
+        </div>
     </div>
 
     <div style="margin-top:40px;">
