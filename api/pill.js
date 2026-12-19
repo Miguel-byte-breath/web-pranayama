@@ -43,7 +43,8 @@ export default function handler(req, res) {
 <meta property="og:url" content="${esc(origin + req.url)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="refresh" content="0; url=${esc(appUrl)}">
-<style>body{margin:0;background:#0d1520;color:#fff;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}a{color:#81c784}</style>
+<meta name="theme-color" content="#fdf3e1">
+<style>html,body{margin:0;height:100%}body{background:radial-gradient(circle at 25% 20%,#fffaf0 0%,#fdf3e1 55%,#f8e9cf 100%);color:#6d4c41;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center}p{opacity:0;animation:aparece .4s 1.5s forwards}a{color:#4e342e}@keyframes aparece{to{opacity:1}}</style>
 </head><body>
 <p>Abriendo tu píldora… <a href="${esc(appUrl)}">toca aquí si no se abre</a></p>
 <script>location.replace(${JSON.stringify(appUrl)});</script>
