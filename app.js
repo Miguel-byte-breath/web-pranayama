@@ -691,7 +691,7 @@
             openSoundscapeSettings();
         } else if (_fromReframe) {
             _fromReframe = false;
-            reopenReframeOverlay();
+            reopenReframeOverlay(pillCycles);
         } else {
             // Volver al overlay de Respiración
             openBreathingOverlay();
@@ -1217,6 +1217,7 @@ function resetReframe() {
     document.getElementById('reframeNewBtn').style.display = 'none';
     document.getElementById('reframeShareBtn').style.display = 'none';
     document.getElementById('reframeDownloadBtn').style.display = 'none';
+    document.getElementById('reframeCheckin').style.display = 'none';
     document.getElementById('reframeChips').style.display = '';
     document.getElementById('reframeTrust').style.display = '';
     document.getElementById('reframeInput').focus();
@@ -1242,7 +1243,10 @@ function downloadReframe() {
     const fecha = now.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
     const parts = ['Respira · Mi reencuadre', fecha, ''];
     if (d.thought) parts.push('Lo que escribí:', d.thought, '');
-    parts.push('Nueva perspectiva:', reframeAsText(d), '', '—', 'respirabien.app');
+    parts.push('Nueva perspectiva:', reframeAsText(d));
+    const feelTxt = { mejor: 'mejor', igual: 'igual', peor: 'peor' }[d.checkin];
+    if (feelTxt) parts.push('', 'Después de respirar: me he quedado ' + feelTxt + '.');
+    parts.push('', '—', 'respirabien.app');
     const text = parts.join('\r\n').replace(/\r?\n/g, '\r\n');   // saltos de línea que entiende también el Bloc de notas
     const blob = new Blob(['\uFEFF' + text], { type: 'text/plain;charset=utf-8' });   // BOM: tildes bien en Windows
     const pad = n => String(n).padStart(2, '0');
@@ -1282,15 +1286,72 @@ const BREATH_PATTERN_MAP = {
 
 let _fromReframe = false;
 
+let _lastBreathKey = 'box';
+
 function launchBreath(patternKey) {
     _fromReframe = true;
+    _lastBreathKey = patternKey || 'box';
     closeReframeOverlay();
     if (typeof start === 'function') start(patternKey);
 }
 
-function reopenReframeOverlay() {
+function reopenReframeOverlay(cycles) {
     const overlay = document.getElementById('reframeOverlay');
-    if (overlay) overlay.style.display = 'flex';
+    if (!overlay) return;
+    overlay.style.display = 'flex';
+    // Solo se pregunta si ha respirado al menos un ciclo completo
+    const checkin = document.getElementById('reframeCheckin');
+    if (checkin && _lastReframeData && cycles >= 1) {
+        document.querySelectorAll('#reframeCheckin .rf-feel button').forEach(b => b.classList.remove('chosen'));
+        document.getElementById('reframeFeelAnswer').innerHTML = '';
+        checkin.style.display = 'block';
+        overlay.scrollTop = 0;
+    } else if (checkin) {
+        checkin.style.display = 'none';
+    }
+}
+
+// --- «¿Cómo te has quedado?»: respuestas escritas por nosotros (sin IA, sin enviar nada) ---
+function reframeCheckin(feel) {
+    document.querySelectorAll('#reframeCheckin .rf-feel button').forEach(b =>
+        b.classList.toggle('chosen', b.dataset.feel === feel));
+    if (_lastReframeData) _lastReframeData.checkin = feel;
+    const other = _lastBreathKey === '5-5' ? '4-4-6-2' : '5-5';
+    const html = {
+        mejor: `<p>Qué bien. Esa calma también es tuya: puedes volver a ella cuando quieras.</p>
+            <div class="rf-feel-actions">
+                <button onclick="downloadReframe()">⬇ Guardar</button>
+                <button onclick="giftReframeBreath()">🎁 Regalar esta respiración</button>
+            </div>`,
+        igual: `<p>A veces el cuerpo necesita un poco más de tiempo. No pasa nada.</p>
+            <div class="rf-feel-actions">
+                <button onclick="launchBreath('${_lastBreathKey}')">🔁 Repetir unos minutos más</button>
+                <button onclick="launchBreath('${other}')">🌬️ Probar otra respiración</button>
+                <button onclick="reframeWriteAgain('Sigo sintiendo ')">✍️ Escribir lo que queda</button>
+            </div>`,
+        peor: `<p>Gracias por decírmelo. No tienes que poder con todo tú solo/a.</p>
+            <div class="rf-feel-actions">
+                <button onclick="reframeWriteAgain('Ahora mismo ')">✍️ Contar qué está pasando</button>
+                <button onclick="launchBreath('5-5')">🌬️ Una respiración lenta y sencilla</button>
+            </div>
+            <p class="rf-help">Hablar con alguien de confianza o con tu centro de salud también ayuda.<br>
+            Si te sientes desbordado/a o tienes pensamientos de hacerte daño: <a href="tel:024">024</a> (gratuito, 24&nbsp;h) · emergencia: <a href="tel:112">112</a></p>`,
+    }[feel] || '';
+    document.getElementById('reframeFeelAnswer').innerHTML = html;
+}
+function reframeWriteAgain(prefix) {
+    resetReframe();
+    const input = document.getElementById('reframeInput');
+    input.value = prefix || '';
+    input.focus();
+    try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
+}
+function giftReframeBreath() {
+    const p = ({ box: '4-4-4-4' })[_lastBreathKey] || _lastBreathKey;
+    closeReframeOverlay();
+    openShareConfig();
+    els.pillPatternInput.value = p;
+    scheduleCoverWarm();
 }
 
 function renderStructuredReframe(data) {

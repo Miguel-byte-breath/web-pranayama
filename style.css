@@ -984,6 +984,24 @@
         .reframe-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
         .reframe-actions .reframe-share-btn { min-width: 140px; }
 
+        /* «¿Cómo te has quedado?» al volver de respirar */
+        .reframe-checkin { width: 100%; max-width: 480px; background: #fff; border: 1.5px solid rgba(0,131,143,0.25);
+            border-radius: 18px; padding: 18px 18px 16px; font-family: 'Manrope', sans-serif; color: #37474f; animation: fadeInUp 0.5s ease; }
+        .reframe-checkin h3 { font-family: 'Caveat', cursive; font-size: 1.9rem; color: var(--accent); margin: 0 0 12px; }
+        .rf-feel { display: flex; gap: 10px; justify-content: center; }
+        .rf-feel button { flex: 1; max-width: 120px; background: rgba(224,247,250,0.6); border: 1.5px solid rgba(0,131,143,0.25);
+            border-radius: 16px; padding: 10px 4px; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 0.9rem;
+            color: #37474f; cursor: pointer; transition: all 0.2s; }
+        .rf-feel button span { display: block; font-size: 1.6rem; margin-bottom: 2px; }
+        .rf-feel button.chosen { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .rf-feel-answer p { font-size: 0.92rem; line-height: 1.6; margin: 14px 0 10px; }
+        .rf-feel-actions { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+        .rf-feel-actions button { background: transparent; border: 1.5px solid rgba(0,131,143,0.35); color: var(--accent);
+            border-radius: 20px; padding: 8px 18px; font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 0.88rem; cursor: pointer; min-width: 230px; }
+        .rf-feel-actions button:hover { background: var(--accent); color: #fff; }
+        .rf-help { font-size: 0.8rem !important; color: #607d8b; margin-top: 14px !important; }
+        .rf-help a { color: var(--accent); font-weight: 700; }
+
         /* Línea de confianza bajo el botón */
         .reframe-trust { font-family: 'Manrope', sans-serif; font-size: 0.72rem; color: #90a4ae; line-height: 1.6; margin: -4px 0 0; }
         .reframe-trust a { color: #78909c; text-decoration: underline; }

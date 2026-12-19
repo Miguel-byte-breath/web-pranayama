@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.23">
+    <link rel="stylesheet" href="style.css?v=3.0.24">
 </head>
 <body>
 
@@ -831,6 +831,17 @@
         <div class="reframe-spinner" id="reframeSpinner"></div>
         <div class="reframe-error" id="reframeError">Algo ha ido mal. Comprueba tu conexión e inténtalo de nuevo.</div>
 
+        <!-- Al volver de respirar: «¿Cómo te has quedado?» (respuestas escritas, sin IA) -->
+        <div class="reframe-checkin" id="reframeCheckin" style="display:none;">
+            <h3>¿Cómo te has quedado?</h3>
+            <div class="rf-feel">
+                <button type="button" data-feel="mejor" onclick="reframeCheckin('mejor')"><span>☀️</span>Mejor</button>
+                <button type="button" data-feel="igual" onclick="reframeCheckin('igual')"><span>⛅</span>Igual</button>
+                <button type="button" data-feel="peor" onclick="reframeCheckin('peor')"><span>🌧️</span>Peor</button>
+            </div>
+            <div class="rf-feel-answer" id="reframeFeelAnswer"></div>
+        </div>
+
         <div class="reframe-result" id="reframeResult">
             <div class="reframe-label">✦ Nueva perspectiva</div>
             <div id="reframeText"></div>
@@ -862,5 +873,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.23" defer></script>
+<script src="app.js?v=3.0.24" defer></script>
 
