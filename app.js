@@ -798,8 +798,9 @@
         // (cleanuri.com empezó a redirigir a paginas de parking de GoDaddy sin aviso).
         // Enlace corto: /p/<patrón>[/<nombre>] — vercel.json lo redirige a /?p=...&to=...
         // El mensaje NO va en la URL: ya viaja en el texto de WhatsApp.
-        // Dominio corto para compartir. En los previews de Vercel se usa su propia URL para poder probar.
-        const isPreview = location.hostname.endsWith('.vercel.app') && location.hostname !== 'web-pranayama.vercel.app';
+        // Dominio corto para compartir. Solo las URL de prueba de una rama (web-pranayama-git-...) usan su propia
+        // dirección; las de despliegue con código (web-pranayama-a1b2c3-...) son protegidas → siempre respirabien.app.
+        const isPreview = location.hostname.startsWith('web-pranayama-git-') && location.hostname.endsWith('.vercel.app');
         const shareOrigin = isPreview ? location.origin : 'https://respirabien.app';
         // Nombre legible en el enlace: espacios → guiones, tildes tal cual (María-José).
         // Plan B si WhatsApp corta el enlace en la tilde: poner KEEP_ACCENTS = false (→ Maria-Jose).
@@ -1019,7 +1020,8 @@
     // --- AVISO DE MUDANZA: app instalada desde web-pranayama.vercel.app (no la TWA de Play Store) ---
     (function showMoveNotice() {
         try {
-            if (location.hostname !== 'web-pranayama.vercel.app') return;
+            // App instalada en cualquier dirección de Vercel (dominio viejo o URL de un despliegue concreto)
+            if (!location.hostname.endsWith('.vercel.app')) return;
             const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
             if (!standalone || sessionStorage.getItem('respira_twa') === '1') return;
             const until = parseInt(localStorage.getItem('respira_move_later') || '0', 10);
