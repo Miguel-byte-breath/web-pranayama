@@ -763,9 +763,27 @@
         // (cleanuri.com empezó a redirigir a paginas de parking de GoDaddy sin aviso).
         // Enlace corto: /p/<patrón>[/<nombre>] — vercel.json lo redirige a /?p=...&to=...
         // El mensaje NO va en la URL: ya viaja en el texto de WhatsApp.
-        const safeName = n.replace(/[\/?#&]/g, '').trim();
-        let finalUrl = `${location.origin}/p/${encodeURIComponent(pString)}`;
-        if (safeName && safeName !== 'Amigo') finalUrl += `/${encodeURIComponent(safeName)}`;
+        // Dominio corto para compartir. En los previews de Vercel se usa su propia URL para poder probar.
+        const isPreview = location.hostname.endsWith('.vercel.app') && location.hostname !== 'web-pranayama.vercel.app';
+        const shareOrigin = isPreview ? location.origin : 'https://respirabien.app';
+        // Nombre legible en el enlace: espacios → guiones, tildes tal cual (María-José).
+        // Plan B si WhatsApp corta el enlace en la tilde: poner KEEP_ACCENTS = false (→ Maria-Jose).
+        const KEEP_ACCENTS = true;
+        let slug = n.replace(/[\/?#&<>"'\\%]/g, '').trim().slice(0, 24).replace(/\s+/g, '-');
+        if (!KEEP_ACCENTS) slug = slug.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const conSlug = slug && n !== 'Amigo';
+        const path = `/p/${pString}${conSlug ? '/' + slug : ''}`;
+        // Texto visible: sin https:// (WhatsApp lo enlaza igual) y sin %-códigos
+        const shownHost = shareOrigin.replace(/^https?:\/\//, '');
+        const finalUrl = `${shownHost}${path}`;
+        // Precarga de la funda: calienta la caché de Vercel para que WhatsApp la tenga al instante.
+        // Debe coincidir con la URL de og:image que genera api/pill.js (nombre con espacios).
+        try {
+            const nombreReal = conSlug ? slug.replace(/-/g, ' ') : '';
+            const qs = `p=${encodeURIComponent(pString)}${nombreReal ? '&to=' + encodeURIComponent(nombreReal) : ''}`;
+            fetch(shareOrigin + encodeURI(path), { mode: 'no-cors' }).catch(() => {});
+            fetch(`${shareOrigin}/api/og?${qs}`, { mode: 'no-cors' }).catch(() => {});
+        } catch (e) {}
         // Mensaje mínimo: la funda (imagen naif con nombre y patrón) hace el trabajo visual.
         // Sin emojis: los de 4 bytes se rompen vía wa.me en WhatsApp Web/escritorio.
         const conNombre = (n && n !== 'Amigo');

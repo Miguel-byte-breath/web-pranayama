@@ -7,7 +7,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 export default function handler(req, res) {
   const p = String(req.query.p || '');
-  const name = cleanName(req.query.to);
+  // En el enlace los espacios van como guiones (/p/4-7-8/María-José)
+  const name = cleanName(String(req.query.to || '').replace(/-/g, ' '));
 
   if (!isValidPattern(p)) {
     res.setHeader('Cache-Control', 'no-store');
