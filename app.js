@@ -800,12 +800,13 @@
         els.shareConfigOverlay.style.display = 'none';
         const { finalUrl } = pillShareInfo(pString, n);
         // Mensaje mínimo: la funda (imagen naif con nombre y patrón) hace el trabajo visual.
-        // Solo símbolos de 3 bytes (☘️ = U+2618 + FE0F): los emojis de 4 bytes se rompen vía wa.me en WhatsApp Web/escritorio.
+        // Sin emojis ni símbolos: vía wa.me llegan rotos (�), incluso el trébol ☘️ (probado 19/12/2026).
         const conNombre = (n && n !== 'Amigo');
-        els.shareText.value =
-            `${conNombre ? n + ', tienes' : 'Tienes'} una píldora ☘️\n` +
-            (m ? `_"${m}"_\n` : '') +
-            `${finalUrl}`;
+        // Con mensaje personal, ese mensaje es el gancho (la funda ya dice «para ti»).
+        // Sin mensaje, una frase corta para que la notificación no sea solo un enlace.
+        els.shareText.value = m
+            ? `_"${m}"_\n${finalUrl}`
+            : `${conNombre ? n + ', dale' : 'Dale'} cuando quieras...\n${finalUrl}`;
         els.shareModal.style.display = 'flex';
         // FUNDA CALIENTE: el botón de WhatsApp espera a que la funda esté generada (máx. 6 s),
         // para que WhatsApp la encuentre al instante y no envíe la tarjeta sin imagen.
