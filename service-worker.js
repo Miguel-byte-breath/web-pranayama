@@ -1,4 +1,4 @@
-const CACHE_NAME = 'respira-v3.0.26';
+const CACHE_NAME = 'respira-v3.0.27';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -7,6 +7,8 @@ const ASSETS_TO_CACHE = [
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
+  '/maskable-192.png',
+  '/maskable-512.png',
   '/ambient.mp3',
   '/nadi-assets/mage_dertap_izqinh.png',
   '/nadi-assets/mage_dertap_izqexh.png',
