@@ -1257,6 +1257,32 @@
             .aj-tip { font-size: 17px; }
         }
 
+        /* ===================== MÚSICA · NAIF CÁLIDO (mundo lavanda; el verde Spotify solo como puntito) ===================== */
+        body #focusnautOverlay .focusnaut-card {
+            display: flex !important; gap: 14px; align-items: flex-start;
+            background: color-mix(in srgb, #c5b3e6 38%, #fff) !important;
+            border: 2px solid #4e342e !important; border-left: 2px solid #4e342e !important;
+            border-radius: 18px; box-shadow: 4px 4px 0 #4e342e !important; backdrop-filter: none;
+        }
+        body #focusnautOverlay .focusnaut-card:hover { transform: none; }
+        #focusnautOverlay .mu-icbox {
+            flex: 0 0 52px; height: 52px; border-radius: 16px; background: #fff;
+            border: 2px solid #4e342e; display: flex; align-items: center; justify-content: center; margin-top: 2px;
+        }
+        #focusnautOverlay .mu-ic { width: 36px; height: 36px; fill: none; stroke: #4e342e; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        #focusnautOverlay .mu-ic .mu-c { stroke: #8e6fc4; }
+        #focusnautOverlay .mu-ic .mu-fill { fill: #c5b3e6; stroke: #4e342e; }
+        #focusnautOverlay .mu-txt { display: block; min-width: 0; }
+        #focusnautOverlay .focusnaut-card h3 { font-weight: 800; font-size: 1rem; }
+        #focusnautOverlay .focusnaut-card p { color: #6d4c41 !important; font-size: 0.85rem; }
+        body #focusnautOverlay .focusnaut-badge {
+            gap: 7px; color: #4e342e; background: #fff; border: 2px solid #4e342e; box-shadow: 2px 2px 0 #4e342e;
+            font-weight: 800; font-size: 0.78rem; padding: 5px 12px; border-radius: 20px;
+        }
+        #focusnautOverlay .mu-dot { width: 9px; height: 9px; border-radius: 50%; background: #1ed760; display: inline-block; }
+        #focusnautOverlay .focusnaut-card:active .focusnaut-badge { box-shadow: 0 0 0 #4e342e; transform: translate(2px,2px); }
+        #focusnautOverlay .mu-foot { color: #8d6e63; }
+
         /* ===== LA NUBECITA ===== */
         .nube-fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 400;
             background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
