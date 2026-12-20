@@ -28,8 +28,8 @@ const RISK = /suicid|quitarme la vida|matarme|no quiero (seguir )?vivir|acabar c
 // Respiración según el patrón: SIEMPRE un ejercicio real de la app, con su nombre de la app
 const BREATHS = {
   'fusión':       { key: 'box',     technique: 'Cuadrada · Enfoque', rhythm: '4-4-4-4' },
-  'rumia':        { key: '4-7-8b',  technique: 'Relax profundo',     rhythm: '4-7-8' },
-  'anticipación': { key: '4-4-6-2', technique: 'Pausa relajante',    rhythm: '4-4-6-2' },
+  'rumia':        { key: '4-7-8b',  technique: 'Pausa relajante',    rhythm: '4-7-8' },
+  'anticipación': { key: '4-4-6-2', technique: 'Relax profundo',     rhythm: '4-4-6-2' },
   'evitación':    { key: '5-5',     technique: 'Coherencia',         rhythm: '5-5' },
   'autocrítica':  { key: 'nadi',    technique: 'Nadi Shodhana',      rhythm: '4-2-4' },
 };
@@ -102,8 +102,8 @@ Proceso interno (aplícalo sin explicarlo):
 
 2. ASIGNA la técnica respiratoria según el patrón:
    - fusión      → Cuadrada · Enfoque, ritmo 4-4-4-4
-   - rumia        → Relax profundo, 4-7-8 (inhala 4, retén 7, exhala 8 por la boca)
-   - anticipación → Pausa relajante, ritmo 4-4-6-2 (exhalación larga)
+   - rumia        → Pausa relajante, 4-7-8 (inhala 4, retén 7, exhala 8 por la boca)
+   - anticipación → Relax profundo, ritmo 4-4-6-2 (exhalación larga)
    - evitación    → Coherencia, ritmo 5-5
    - autocrítica  → Nadi Shodhana, respiración alterna 4-2-4
 

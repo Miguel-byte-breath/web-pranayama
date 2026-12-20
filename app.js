@@ -828,7 +828,9 @@
             openSoundscapeSettings();
         } else if (_fromReframe) {
             _fromReframe = false;
-            reopenReframeOverlay(pillCycles);
+            restoreReframeOrigin();                       // lo que había debajo (menú o la pantalla donde se abrió la nube)
+            // «Solo necesito calmarme» sin un ciclo completo: no hay nada que preguntar, volvemos sin más
+            if (!(_lastReframeData && _lastReframeData.calm && pillCycles < 1)) reopenReframeOverlay(pillCycles);
         } else if (typeof _fromNiyama !== 'undefined' && _fromNiyama) {
             _fromNiyama = false;
             openPildoraOverlay(currentNiyama);   // de vuelta a la lección
@@ -1377,6 +1379,7 @@ function openReframeOverlay(asSheet) {
     const overlay = document.getElementById('reframeOverlay');
     if (overlay) {
         overlay.classList.toggle('as-sheet', !!asSheet);
+        _reframeOrigin = null;
         document.getElementById('reframeTitle').textContent = asSheet ? nubeGreeting() : 'Transforma tus Pensamientos';
         overlay.style.display = 'flex';
         updateNube();
@@ -1493,7 +1496,20 @@ let _fromReframe = false;
 
 let _lastBreathKey = 'box';
 
+// Pantallas «de fondo» desde las que se puede abrir la nube: al respirar se cierran y al terminar se vuelve a ellas
+const REFRAME_BASES = ['breathingOverlay', 'lecturaSelectOverlay', 'focusSelectOverlay', 'focusnautOverlay'];
+let _reframeOrigin = null;
+function restoreReframeOrigin() {
+    const menu = document.getElementById('selectionMenu');
+    if (_reframeOrigin === 'breathingOverlay') { openBreathingOverlay(); return; }
+    menu.style.display = 'flex'; menu.style.opacity = '1';
+    if (_reframeOrigin) { const e = document.getElementById(_reframeOrigin); if (e) e.style.display = 'flex'; }
+}
+
 function launchBreath(patternKey) {
+    const o = REFRAME_BASES.find(id => { const e = document.getElementById(id); return e && getComputedStyle(e).display !== 'none'; });
+    if (o) _reframeOrigin = o;
+    REFRAME_BASES.forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
     _fromReframe = true;
     _lastBreathKey = patternKey || 'box';
     closeReframeOverlay();
