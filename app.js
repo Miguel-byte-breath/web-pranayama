@@ -2531,14 +2531,24 @@ if ('serviceWorker' in navigator) {
             })
             .catch(function(err) { console.error('[App] SW error:', err); });
 
+        // Nueva versión activa → recargar, pero nunca en la primera visita (no hay versión anterior)
+        // y nunca mientras la persona está a mitad de algo: se aplaza hasta que esté tranquila en el menú.
+        const hadController = !!navigator.serviceWorker.controller;
+        let reloadPending = false;
+        const BUSY_ON = ['reframeOverlay', 'pillOverlay', 'pillEndOverlay', 'shareConfigOverlay', 'shareModal', 'customOverlay', 'psOverlay'];
+        function appBusy() {
+            if (state.run) return true;
+            const ae = document.activeElement;
+            if (ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT')) return true;
+            return BUSY_ON.some(id => { const el = document.getElementById(id); return el && getComputedStyle(el).display !== 'none'; });
+        }
         navigator.serviceWorker.addEventListener('controllerchange', function() {
-            if (!state.run) {
-                console.log('[App] Nuevo SW activo -- recargando.');
-                window.location.reload();
-            } else {
-                console.log('[App] Nuevo SW activo -- recarga diferida (sesión en curso).');
-            }
+            if (!hadController) { console.log('[App] Primera visita: SW activo, sin recargar.'); return; }
+            if (!appBusy()) { console.log('[App] Nuevo SW activo -- recargando.'); window.location.reload(); return; }
+            console.log('[App] Nuevo SW activo -- recarga aplazada (la persona está ocupada).');
+            reloadPending = true;
         });
+        setInterval(function() { if (reloadPending && !appBusy()) window.location.reload(); }, 2000);
     });
 }
 
