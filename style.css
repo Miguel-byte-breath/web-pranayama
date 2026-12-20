@@ -1019,6 +1019,50 @@
         .rf-help { font-size: 0.8rem !important; color: #607d8b; margin-top: 14px !important; }
         .rf-help a { color: var(--accent); font-weight: 700; }
 
+        /* ===================== MENÚ · NAIF CÁLIDO ===================== */
+        #selectionMenu {
+            background:
+                radial-gradient(rgba(78,52,46,0.05) 1px, transparent 1px) 0 0 / 5px 5px,
+                radial-gradient(circle at 20% 8%, #fffdf8 0%, #fdf6ea 45%, #f8ecd6 100%);
+        }
+        #selectionMenu .menu-title {
+            background: none; -webkit-text-fill-color: #4e342e; color: #4e342e;
+            font-weight: 700; margin-bottom: 0; font-size: 3rem; position: relative; z-index: 2;
+        }
+        #selectionMenu .menu-sub { font-family: 'Manrope', sans-serif; font-size: 0.85rem; color: #6d4c41; opacity: 0.8;
+            margin: 0 0 18px; position: relative; z-index: 2; }
+        #selectionMenu .action-btn {
+            background: #fff; border: 2.5px solid #4e342e; color: #4e342e; font-weight: 800;
+            border-radius: 22px; box-shadow: 3px 3px 0 #4e342e; padding: 9px 16px; position: relative; z-index: 2;
+        }
+        #selectionMenu .action-btn svg { stroke: #4e342e; }
+        #selectionMenu .action-btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 #4e342e; }
+        #selectionMenu .action-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 #4e342e; }
+        #selectionMenu .menu-actions { margin-bottom: 20px; }
+        #selectionMenu .menu-grid { gap: 13px; padding: 4px 10px 14px 4px; max-height: 62vh; position: relative; z-index: 2; }
+        #selectionMenu .menu-card.naif {
+            display: flex; align-items: center; gap: 14px;
+            background: color-mix(in srgb, var(--tint) 14%, #fff) !important;
+            border: 2.5px solid #4e342e !important; border-radius: 20px;
+            box-shadow: 4px 4px 0 #4e342e; backdrop-filter: none; padding: 12px 14px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        #selectionMenu .menu-card.naif:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 #4e342e; background: color-mix(in srgb, var(--tint) 22%, #fff) !important; }
+        #selectionMenu .menu-card.naif:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 #4e342e; }
+        #selectionMenu .card-icon.naif {
+            flex: 0 0 54px; width: 54px; height: 54px; margin: 0;
+            border-radius: 50% 46% 52% 44%; border: 2px solid #4e342e;
+            background: color-mix(in srgb, var(--ic) 45%, #fff);
+            display: flex; align-items: center; justify-content: center;
+        }
+        #selectionMenu .card-icon.naif svg { width: 40px; height: 40px; }
+        #selectionMenu .menu-card.naif h3 { color: #4e342e; font-weight: 800; font-size: 1.02rem; margin: 0 0 2px; }
+        #selectionMenu .menu-card.naif p { color: #6d4c41; font-size: 0.82rem; line-height: 1.35; margin: 0; }
+        #selectionMenu .menu-card.naif .pildora-badge-menu {
+            top: 10px; right: 12px; background: #f4b6c2; color: #4e342e; border: 1.5px solid #4e342e; font-weight: 800;
+        }
+        #selectionMenu .menu-card.naif.pildora-menu-card .card-text { padding-right: 74px; }
+
         /* ===== LA NUBECITA ===== */
         .nube-fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 400;
             background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
