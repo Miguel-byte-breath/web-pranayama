@@ -72,6 +72,7 @@
     // Elige la frase según el momento de la sesión
     function getWuWeiQuote() {
         const c = state.cyc || 0, t = state.cycleTarget;
+        if (state.mantra && c > 0 && c % 3 === 0) return state.mantra;   // la frase de Transforma vuelve cada 3 ciclos
         let g;
         if (t !== Infinity && t - c <= 1) g = 'final';             // último ciclo del objetivo
         else if (c < 2) g = 'inicio';                               // los primeros ciclos: llegar
@@ -750,7 +751,9 @@
         const btn = document.getElementById('quoteToggleBtn');
         ajSet('quoteToggleBtn', true); // Botón encendido
         els.qt.style.opacity = '1'; // Frase visible
-        els.qt.innerHTML = pickFrase('inicio').replace('. ', '.<br>'); // Frase inicial (de llegada)
+        // Si venimos de Transforma, la frase elegida para esa reflexión abre la sesión (y vuelve cada 3 ciclos)
+        state.mantra = (typeof _fromReframe !== 'undefined' && _fromReframe && _lastReframeData && _lastReframeData.frase) ? _lastReframeData.frase : null;
+        els.qt.innerHTML = (state.mantra || pickFrase('inicio')).replace('. ', '.<br>'); // Frase inicial
         }
 
         // Reset indicador nadi al arrancar
@@ -1401,6 +1404,7 @@ function resetReframe() {
     document.getElementById('reframeNewBtn').style.display = 'none';
     document.getElementById('reframeShareBtn').style.display = 'none';
     document.getElementById('reframeDownloadBtn').style.display = 'none';
+    const _sh = document.getElementById('reframeSaveHint'); if (_sh) _sh.style.display = 'none';
     document.getElementById('reframeCheckin').style.display = 'none';
     document.getElementById('reframeTitle').style.display = '';
     document.getElementById('reframeChips').style.display = '';
@@ -1418,10 +1422,11 @@ function reframeAsText(d) {
     if (d.closing) lines.push('\n' + d.closing);
     if (d.breath && d.breath.technique) {
         lines.push('\n🌬 ' + d.breath.technique + ' · ' + d.breath.rhythm);
+        if (d.frase) lines.push('«' + d.frase + '»');
         // Enlace a la misma respiración (píldora sin nombre) para repetirla o regalarla
         try {
-            const key = BREATH_PATTERN_MAP[d.pattern] || 'box';
-            const p = ({ box: '4-4-4-4' })[key] || key;
+            const key = d.breath.key || BREATH_PATTERN_MAP[d.pattern] || 'box';
+            const p = ({ box: '4-4-4-4', nadi: '4-2-4' })[key] || key;
             lines.push('Respíralo aquí: ' + pillShareInfo(p, 'Amigo').finalUrl);
         } catch (e) {}
     }
@@ -1450,6 +1455,13 @@ function downloadReframe() {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    // Cómo encontrarlo después (la mayoría no sabe dónde va una descarga en el móvil)
+    const ua = navigator.userAgent || '';
+    const donde = /android/i.test(ua) ? 'En el móvil: app <b>Archivos</b> › <b>Descargas</b>.'
+        : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? 'En el iPhone: app <b>Archivos</b> › <b>Descargas</b> (o «En mi iPhone»).'
+        : 'Lo encontrarás en tu carpeta <b>Descargas</b>.';
+    const hint = document.getElementById('reframeSaveHint');
+    if (hint) { hint.innerHTML = '✓ Guardado como <b>' + a.download + '</b><br>' + donde; hint.style.display = 'block'; }
 }
 
 function shareReframe() {
@@ -1474,7 +1486,7 @@ const BREATH_PATTERN_MAP = {
     'rumia':        '4-7-8b',
     'anticipación': '4-4-6-2',
     'evitación':    '5-5',
-    'autocrítica':  'box',
+    'autocrítica':  'nadi',
 };
 
 let _fromReframe = false;
@@ -1547,7 +1559,7 @@ function reframeWriteAgain(prefix) {
     try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
 }
 function giftReframeBreath() {
-    const p = ({ box: '4-4-4-4' })[_lastBreathKey] || _lastBreathKey;
+    const p = ({ box: '4-4-4-4', nadi: '4-2-4' })[_lastBreathKey] || _lastBreathKey;
     closeReframeOverlay();
     openShareConfig();
     els.pillPatternInput.value = p;
@@ -1572,7 +1584,7 @@ function renderStructuredReframe(data) {
     }
     // Sugerencia respiratoria — al final, tras leer la respuesta completa
     if (data.breath && data.breath.technique) {
-        const patternKey = BREATH_PATTERN_MAP[data.pattern] || 'box';
+        const patternKey = (data.breath.key && patterns[data.breath.key]) ? data.breath.key : (BREATH_PATTERN_MAP[data.pattern] || 'box');
         html += `
         <div class="rf-breath">
             <div class="rf-breath-header">
@@ -1580,6 +1592,7 @@ function renderStructuredReframe(data) {
                 <span class="rf-breath-rhythm">${escapeHtml(data.breath.rhythm)}</span>
             </div>
             <p class="rf-breath-reason">${escapeHtml(data.breath.reason)}</p>
+            ${data.frase ? `<p class="rf-breath-frase">${escapeHtml(data.frase).replace('. ', '.<br>')}</p><p class="rf-breath-frase-note">Te acompañará mientras respiras</p>` : ''}
             <button class="rf-breath-btn" onclick="launchBreath('${patternKey}')">Respirar ahora →</button>
         </div>`;
     }

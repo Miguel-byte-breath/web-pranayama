@@ -1428,6 +1428,11 @@
         :is(#focusTimerPanel, #padTimerPanel) .ftp-subtitle, :is(#focusTimerPanel, #padTimerPanel) .ftp-notify-label { color: #6d4c41; }
         :is(#focusTimerPanel, #padTimerPanel) .ftp-confirm { background: #00838f !important; color: #fff !important; border: 2px solid #4e342e !important; box-shadow: 3px 3px 0 #4e342e !important; font-weight: 800; }
 
+        /* Transforma: frase que acompaña la respiración + aviso de dónde se guarda */
+        #reframeOverlay .rf-breath-frase { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.45rem; line-height: 1.25; color: #4e342e; text-align: center; margin: 12px 0 2px; }
+        #reframeOverlay .rf-breath-frase-note { font-family: 'Manrope', sans-serif; font-size: 0.72rem; color: #8d6e63; text-align: center; margin: 0 0 12px; }
+        #reframeOverlay .reframe-save-hint { font-family: 'Manrope', sans-serif; font-size: 0.82rem; line-height: 1.5; color: #4e342e; background: #fff; border: 2px dashed rgba(78,52,46,0.45); border-radius: 14px; padding: 10px 14px; margin: 12px auto 0; max-width: 340px; text-align: center; }
+
         /* ===== LA NUBECITA ===== */
         .nube-fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 400;
             background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
