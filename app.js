@@ -626,9 +626,11 @@
         if (portrait && !inStage) {
             stage.insertBefore(viz, stage.lastElementChild);   // entre la esfera y la frase
             viz.classList.add('in-stage');
+            stage.classList.add('train-in-stage');
         } else if (!portrait && inStage) {
             stage.parentElement.insertBefore(viz, stage.nextSibling);
             viz.classList.remove('in-stage');
+            stage.classList.remove('train-in-stage');
         } else return;
         initCanvas();
     }

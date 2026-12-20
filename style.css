@@ -393,7 +393,21 @@
         }
 
         /* Móvil en vertical: el tren va bajo la esfera (lo coloca placeTrain() en app.js) */
-        .bottom-viz.in-stage { height: 76px; margin: 10px auto 4px auto; }
+        .bottom-viz.in-stage { height: 76px; margin: 1.5vh auto 0 auto; }
+        /* Todo agrupado y centrado (fase, esfera, tren, frase): deja aire arriba y abajo para las barras del navegador */
+        .stage-container.train-in-stage { justify-content: center; padding: 0 0 7vh 0; }
+        .stage-container.train-in-stage > .panel-side { flex: 0 0 auto; min-height: 0; }
+        .stage-container.train-in-stage > .panel-side:first-child { margin-bottom: 2vh; }
+        .stage-container.train-in-stage > .panel-side:last-child { margin-top: 1.5vh; }
+        .stage-container.train-in-stage .sphere-wrapper { width: min(50vw, 260px, 30vh); height: min(50vw, 260px, 30vh); }
+        /* Pantallas bajas (o con barras del navegador ocupando sitio): todo un poco más compacto */
+        @media (max-height: 760px) {
+            .stage-container.train-in-stage { padding-bottom: 3vh; }
+            .stage-container.train-in-stage .sphere-wrapper { width: min(50vw, 25vh); height: min(50vw, 25vh); }
+            .stage-container.train-in-stage > .panel-side:first-child { margin-bottom: 0.5vh; }
+            .stage-container.train-in-stage .mode-indicator { transform: scale(0.8); margin: -6px 0; }
+            .bottom-viz.in-stage { height: 64px; margin-top: 0.5vh; }
+        }
 
         /* --- 5. MENÚ SELECCIÓN --- */
         #selectionMenu {
