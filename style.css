@@ -1045,6 +1045,12 @@
         .as-sheet .reframe-checkin { border: 2px solid #4e342e; background: #fffdf8; }
         .as-sheet #reframeMain { max-width: 100% !important; }
         .as-sheet .rf-sheet > div:last-child { display: none; }   /* espaciador de la pantalla normal */
+        /* Barra de desplazamiento fina y dentro de las esquinas redondeadas (PC) */
+        #reframeOverlay.as-sheet .rf-sheet { scrollbar-width: thin; scrollbar-color: rgba(78,52,46,0.3) transparent; }
+        .as-sheet .rf-sheet::-webkit-scrollbar { width: 8px; }
+        .as-sheet .rf-sheet::-webkit-scrollbar-track { background: transparent; margin: 28px 0; }
+        .as-sheet .rf-sheet::-webkit-scrollbar-thumb { background: rgba(78,52,46,0.3); border-radius: 8px; }
+        .as-sheet .rf-sheet::-webkit-scrollbar-button { display: none; height: 0; }
         .reframe-chip.calm { background: #e0f2f1; }
 
         /* Línea de confianza bajo el botón */
