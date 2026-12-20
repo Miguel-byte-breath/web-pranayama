@@ -1,7 +1,9 @@
     // --- VARIABLES Y CONFIGURACIÓN ---
-    const C_INHALE = '#4CAF50';
-    const C_HOLD = '#FF9800';
-    const C_EXHALE = '#2196F3';
+    // Paleta naif cálida: salvia (inhala), albaricoque (mantén), cielo (exhala), gris cálido (pausa vacía)
+    const C_INHALE = '#5e9e62';
+    const C_HOLD = '#e39a3b';
+    const C_EXHALE = '#4f8fcf';
+    const C_PAUSE = '#a8998c';
 
     // --- AUDIO AMBIENTAL ---
     const ambientAudio = new Audio('ambient.mp3');
@@ -13,7 +15,7 @@
             {t:'INHALA', b:4, y:'rise', c:C_INHALE, m:'nose'},
             {t:'MANTÉN', b:4, y:'holdhigh', c:C_HOLD, m:'nose'},
             {t:'EXHALA', b:6, y:'fall', c:C_EXHALE, m:'nose'},
-            {t:'SOSTÉN', b:2, y:'holdlow', c:C_HOLD, m:'nose'}
+            {t:'SOSTÉN', b:2, y:'holdlow', c:C_PAUSE, m:'nose'}
         ],
         '4-7-8b': [
             {t:'INHALA', b:4, y:'rise', c:C_INHALE, m:'nose'},
@@ -24,7 +26,7 @@
             {t:'INHALA', b:4, y:'rise', c:C_INHALE, m:'nose'},
             {t:'MANTÉN', b:4, y:'holdhigh', c:C_HOLD, m:'nose'},
             {t:'EXHALA', b:4, y:'fall', c:C_EXHALE, m:'nose'},
-            {t:'SOSTÉN', b:4, y:'holdlow', c:C_HOLD, m:'nose'}
+            {t:'SOSTÉN', b:4, y:'holdlow', c:C_PAUSE, m:'nose'}
         ],
         '5-5': [
             {t:'INHALA', b:5, y:'rise', c:C_INHALE, m:'nose'},
@@ -201,8 +203,8 @@
             {t:'INHALA', y:'rise', c:C_INHALE},
             {t:'MANTÉN', y:'holdhigh', c:C_HOLD},
             {t:'EXHALA', y:'fall', c:C_EXHALE},
-            {t:'SOSTÉN', y:'holdlow', c:C_HOLD},
-            {t:'PAUSA', y:'holdlow', c:C_HOLD}
+            {t:'SOSTÉN', y:'holdlow', c:C_PAUSE},
+            {t:'PAUSA', y:'holdlow', c:C_PAUSE}
         ];
         let newPattern = [];
         chunks.forEach((chunk, i) => {

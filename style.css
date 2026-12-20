@@ -1101,6 +1101,33 @@
         #breathingOverlay .br-phases span { border: 2px solid #4e342e; border-radius: 12px; padding: 2px 9px;
             font-family: 'Manrope', sans-serif; font-size: 0.74rem; font-weight: 800; color: #4e342e; }
 
+        /* ===================== SESIÓN · NAIF CÁLIDO (no afecta al Paisaje sonoro) ===================== */
+        body {
+            background:
+                radial-gradient(rgba(78,52,46,0.045) 1px, transparent 1px) 0 0 / 5px 5px,
+                radial-gradient(circle at 20% 8%, #fffdf8 0%, #fdf6ea 45%, #f8ecd6 100%);
+            animation: none;
+        }
+        .app-layout:not(.winter-mode) .sphere {
+            border: 3px solid rgba(78,52,46,0.8);
+            background: radial-gradient(circle at 35% 30%, #fffdf8 0%, color-mix(in srgb, var(--c-phase) 45%, #fff) 55%, color-mix(in srgb, var(--c-phase) 75%, #fff) 100%);
+            box-shadow: 5px 6px 0 rgba(78,52,46,0.15), 0 0 0 14px color-mix(in srgb, var(--c-phase) 16%, transparent), 0 0 0 30px color-mix(in srgb, var(--c-phase) 8%, transparent);
+        }
+        .app-layout:not(.winter-mode) .counter-big { font-family: 'Caveat', cursive; font-weight: 700; font-size: 5rem; color: #4e342e; text-shadow: none; }
+        .app-layout:not(.winter-mode) .p-num { color: rgba(78,52,46,0.45); }
+        .app-layout:not(.winter-mode) .p-sep { color: rgba(78,52,46,0.3); }
+        .app-layout:not(.winter-mode) .p-num.active { color: #4e342e; text-shadow: none; }
+        .app-layout:not(.winter-mode) .phase-text { text-shadow: none; font-weight: 700; }
+        .app-layout:not(.winter-mode) .quote { color: #4e342e; text-shadow: none; }
+        .app-layout:not(.winter-mode) .breath-svg { stroke: #4e342e; opacity: 0.8; }
+        .app-layout:not(.winter-mode) .top-bar .btn-text,
+        .app-layout:not(.winter-mode) .top-bar .btn-icon,
+        .app-layout:not(.winter-mode) .top-bar .badge {
+            background: #fff; backdrop-filter: none; border: 2px solid #4e342e; color: #4e342e;
+            box-shadow: 2px 2px 0 #4e342e; font-weight: 800;
+        }
+        .app-layout:not(.winter-mode) .top-bar .cycle-target-btn { background: #fff; border: 2px solid #4e342e; box-shadow: 2px 2px 0 #4e342e; }
+
         /* ===== LA NUBECITA ===== */
         .nube-fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 400;
             background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
