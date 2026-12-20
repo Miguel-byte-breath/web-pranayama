@@ -410,8 +410,8 @@
         const arrow = (d, tip) => '<path d="' + d + '"/><path d="' + tip + '"/>';
         return {
             // Respiración normal: el aire entra y sale por los dos orificios (flechas simétricas)
-            noseIn:   NOSE + arrow('M4 104 C14 104 22 100 28 91', 'M19 92 L29 89 L31 99')
-                           + arrow('M96 104 C86 104 78 100 72 91', 'M81 92 L71 89 L69 99'),
+            noseIn:   NOSE + arrow('M4 104 C12 104 18 102 23 98', 'M14 99 L24 96 L26 106')
+                           + arrow('M96 104 C88 104 82 102 77 98', 'M86 99 L76 96 L74 106'),   // punta con aire hasta la nariz
             noseOut:  NOSE + arrow('M28 92 C22 101 14 104 4 104', 'M13 98 L3 104 L12 110')
                            + arrow('M72 92 C78 101 86 104 96 104', 'M87 98 L97 104 L88 110'),
             mouthIn:  MOUTH + arrow('M50 102 C50 92 50 84 50 74', 'M43 81 L50 72 L57 81'),
