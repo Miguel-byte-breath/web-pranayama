@@ -1121,6 +1121,8 @@
             box-shadow: 5px 6px 0 rgba(78,52,46,0.15), 0 0 0 14px color-mix(in srgb, var(--c-phase) 16%, transparent), 0 0 0 30px color-mix(in srgb, var(--c-phase) 8%, transparent);
         }
         .app-layout:not(.winter-mode) .counter-big { font-family: 'Caveat', cursive; font-weight: 700; font-size: 5rem; color: #4e342e; text-shadow: none; }
+        /* Safari (iPad/iPhone) solo repinta dentro de la caja del texto y Caveat se sale por los lados: sin holgura quedaba el «fantasma» del número anterior */
+        .counter-big { display: inline-block; padding: 0.12em 0.35em; margin: -0.12em -0.35em; }
         .app-layout:not(.winter-mode) .p-num { color: rgba(78,52,46,0.45); }
         .app-layout:not(.winter-mode) .p-sep { color: rgba(78,52,46,0.3); }
         .app-layout:not(.winter-mode) .p-num.active { color: #4e342e; text-shadow: none; }
