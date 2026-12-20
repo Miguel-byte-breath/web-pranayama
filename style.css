@@ -1058,10 +1058,12 @@
         #selectionMenu .card-icon.naif svg { width: 40px; height: 40px; }
         #selectionMenu .menu-card.naif h3 { color: #4e342e; font-weight: 800; font-size: 1.02rem; margin: 0 0 2px; }
         #selectionMenu .menu-card.naif p { color: #6d4c41; font-size: 0.82rem; line-height: 1.35; margin: 0; }
+        /* Etiqueta como pegatina sobre el borde superior: no le quita sitio al título */
         #selectionMenu .menu-card.naif .pildora-badge-menu {
-            top: 10px; right: 12px; background: #f4b6c2; color: #4e342e; border: 1.5px solid #4e342e; font-weight: 800;
+            top: -12px; right: 18px; background: #f4b6c2; color: #4e342e; border: 2px solid #4e342e; font-weight: 800;
+            transform: rotate(3deg); box-shadow: 2px 2px 0 #4e342e; z-index: 3;
         }
-        #selectionMenu .menu-card.naif.pildora-menu-card .card-text { padding-right: 74px; }
+        #selectionMenu .menu-grid { padding-top: 14px; }   /* sitio para la pegatina */
 
         /* ===== LA NUBECITA ===== */
         .nube-fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 400;
