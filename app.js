@@ -475,10 +475,11 @@
         const elapsed = currentTime - state.startAudioTime;
         const totalCycleDur = state.dur;
         const cycleCountVisual = Math.floor(elapsed / totalCycleDur);
-        updateCycleBadge(cycleCountVisual);
+        const cycShown = cycleCountVisual + (state.cycBase || 0);
+        updateCycleBadge(cycShown);
 
         // Auto-pausa al alcanzar el objetivo de ciclos
-        if(state.cycleTarget !== Infinity && !state.goalReached && cycleCountVisual >= state.cycleTarget) {
+        if(state.cycleTarget !== Infinity && !state.goalReached && cycShown >= state.cycleTarget) {
             state.goalReached = true;
             if(!state.paused) togglePause();
         }
@@ -687,7 +688,9 @@
         });
     }
 
-    function start(k) {
+    function start(k, keep) {
+        // keep = true al cambiar el ritmo: se reajusta el reloj pero se conserva lo que la persona tenía
+        const prev = keep ? { music: state.music, quotes: state.quotesEnabled, target: state.cycleTarget, cyc: state.cyc } : null;
         state.fromPill = (k === 'pill');
         const stopBtn = document.getElementById('stopBtn');
         if (stopBtn) stopBtn.textContent = (state.fromPill || _fromReframe || (typeof _fromNiyama !== 'undefined' && _fromNiyama)) ? 'Terminar' : '← Volver';   // «Terminar» si al acabar hay algo más
@@ -696,13 +699,20 @@
             return;
         }
         // MÚSICA: Solo arranca ambient si NO estamos en modo Paisaje Sonoro
-        ambientAudio.pause();
-        ambientAudio.currentTime = 0;
+        if (!keep) {
+            ambientAudio.pause();
+            ambientAudio.currentTime = 0;
+        }
         initAudio();
         renderPattern(k);
         els.menu.style.opacity = '0';
         setTimeout(() => els.menu.style.display='none', 400);
 
+        if (keep) {
+            // Cambio de ritmo: música y frases se quedan como estaban
+            ajSet('musicBtn', prev.music);
+            ajSet('quoteToggleBtn', prev.quotes);
+        } else {
         // Reset música: siempre arranca en silencio, sin importar sesión anterior
         state.music = false;
         const musicBtnEl = document.getElementById('musicBtn');
@@ -712,6 +722,7 @@
         ajSet('quoteToggleBtn', true); // Botón encendido
         els.qt.style.opacity = '1'; // Frase visible
         els.qt.textContent = 'Sigue el ritmo, respira, nada más.'; // Frase inicial
+        }
 
         // Reset indicador nadi al arrancar
         els.modeIcon._nadiKey = null;
@@ -732,8 +743,9 @@
             state.startAudioTime = audioCtx ? audioCtx.currentTime : 0;
             nextNoteTime = state.startAudioTime;
             currentBeatIndex = 0;
-            state.cyc = 0;
-            state.cycleTarget = Infinity;
+            state.cyc = keep ? prev.cyc : 0;
+            state.cycBase = keep ? prev.cyc : 0;          // ciclos ya hechos antes de cambiar el ritmo
+            state.cycleTarget = keep ? prev.target : Infinity;
             state.goalReached = false;
             updateCycleBadge();
             if(audioCtx) scheduler();
@@ -803,7 +815,7 @@
         document.getElementById('tempoTxt').textContent = tName;
         document.querySelectorAll('#tempoBtn .aj-dots i').forEach((d,i)=>d.classList.toggle('f', i===(idx+1)%t.length));
         ajTip('tempoBtn', next===1.0 ? 'Ritmo normal' : 'Ritmo: ' + tName, 'toca para cambiar');
-        if(state.run) start(state.pk);
+        if(state.run) start(state.pk, true);   // conserva música, frases, ciclos y objetivo
     }
 
     function toggleHeart() {

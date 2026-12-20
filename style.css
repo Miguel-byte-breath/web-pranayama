@@ -1283,6 +1283,13 @@
         #focusnautOverlay .focusnaut-card:active .focusnaut-badge { box-shadow: 0 0 0 #4e342e; transform: translate(2px,2px); }
         #focusnautOverlay .mu-foot { color: #8d6e63; }
 
+        /* Botón «i» de Nadi, a juego con 🎯 y la cajita */
+        .app-layout:not(.winter-mode) .top-bar .nadi-info-btn {
+            background: #fff; border: 2px solid #4e342e; box-shadow: 2px 2px 0 #4e342e; color: #4e342e;
+            font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.3rem; line-height: 1;
+        }
+        .app-layout:not(.winter-mode) .top-bar .nadi-info-btn:active { transform: translate(2px,2px); box-shadow: 0 0 0 #4e342e; }
+
         /* ===== LA NUBECITA ===== */
         .nube-fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 400;
             background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
