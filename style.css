@@ -1037,7 +1037,7 @@
         .as-sheet #reframeBtn { border: 3px solid #4e342e !important; box-shadow: 3px 3px 0 #4e342e; }
         .as-sheet .reframe-trust { color: #8d6e63; }
         .as-sheet .reframe-trust a { color: #6d4c41; }
-        .as-sheet .reframe-consent { width: 100%; margin: 0 0 8px; background: #fffdf8; border: 2px solid #4e342e; }
+        .as-sheet .reframe-consent { width: 100%; margin: 0 0 8px; background: #fffdf8; border: 2px solid #4e342e; animation: none; }   /* sin doble movimiento con el panel */
         .as-sheet .reframe-consent-calm { display: block; margin: 6px auto 0; background: #e0f2f1; border: 2px solid #4e342e;
             border-radius: 18px; padding: 8px 14px; font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 0.85rem; color: #4e342e; cursor: pointer; }
         .as-sheet .reframe-checkin { border: 2px solid #4e342e; background: #fffdf8; }
