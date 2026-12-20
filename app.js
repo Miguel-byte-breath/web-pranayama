@@ -1209,10 +1209,50 @@ function useReframeChip(el) {
     try { input.setSelectionRange(end, end); } catch (e) {}
 }
 
-function openReframeOverlay() {
+// --- LA NUBECITA ---
+// Saludo según la hora (modo nube)
+function nubeGreeting() {
+    const h = new Date().getHours();
+    if (h >= 6 && h < 13) return '¿Qué te ronda hoy?';
+    if (h >= 13 && h < 20) return '¿Cómo va el día?';
+    return '¿Algo que no te deja descansar?';
+}
+function openNube() { openReframeOverlay(true); }
+// «Solo necesito calmarme»: respiración coherente 5-5, sin IA y sin enviar nada
+function nubeCalm() {
+    _lastReframeData = { structured: true, calm: true, pattern: 'evitación', thought: '',
+        opening: '', points: [], closing: '',
+        breath: { technique: 'Respiración coherente', rhythm: '5-5', reason: '' } };
+    launchBreath('5-5');
+}
+// La nube solo aparece cuando no hay una sesión ni una pantalla «de momento especial» encima
+const NUBE_HIDE_ON = ['reframeOverlay', 'pillOverlay', 'pillEndOverlay', 'psOverlay', 'loadingOverlay', 'guideOverlay',
+    'nadiInfoOverlay', 'cycleTargetOverlay', 'focusSessionOverlay', 'focusPadOverlay', 'shareModal',
+    'shareConfigOverlay', 'customOverlay', 'moveNotice'];
+function updateNube() {
+    const fab = document.getElementById('nubeFab');
+    if (!fab) return;
+    let show = !(typeof state !== 'undefined' && state.run);
+    if (show) for (const id of NUBE_HIDE_ON) {
+        const el = document.getElementById(id);
+        if (el && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden') { show = false; break; }
+    }
+    fab.style.display = show ? 'block' : 'none';
+}
+setInterval(updateNube, 600);
+document.addEventListener('DOMContentLoaded', () => {
+    const ov = document.getElementById('reframeOverlay');
+    // En modo nube, tocar fuera del panel lo cierra
+    if (ov) ov.addEventListener('click', e => { if (ov.classList.contains('as-sheet') && e.target === ov) closeReframeOverlay(); });
+});
+
+function openReframeOverlay(asSheet) {
     const overlay = document.getElementById('reframeOverlay');
     if (overlay) {
+        overlay.classList.toggle('as-sheet', !!asSheet);
+        document.getElementById('reframeTitle').textContent = asSheet ? nubeGreeting() : 'Transforma tus Pensamientos';
         overlay.style.display = 'flex';
+        updateNube();
         resetReframe();
         const ok = hasReframeConsent();
         showReframeConsent(!ok);
@@ -1238,6 +1278,7 @@ function resetReframe() {
     document.getElementById('reframeShareBtn').style.display = 'none';
     document.getElementById('reframeDownloadBtn').style.display = 'none';
     document.getElementById('reframeCheckin').style.display = 'none';
+    document.getElementById('reframeTitle').style.display = '';
     document.getElementById('reframeChips').style.display = '';
     document.getElementById('reframeTrust').style.display = '';
     document.getElementById('reframeInput').focus();
@@ -1333,7 +1374,11 @@ function reopenReframeOverlay(cycles) {
         document.querySelectorAll('#reframeCheckin .rf-feel button').forEach(b => b.classList.remove('chosen'));
         document.getElementById('reframeFeelAnswer').innerHTML = '';
         checkin.style.display = 'block';
+        // En la nube, al volver de respirar solo queda una pregunta: «¿Cómo te has quedado?»
+        if (overlay.classList.contains('as-sheet')) document.getElementById('reframeTitle').style.display = 'none';
         overlay.scrollTop = 0;
+        const sheet = document.getElementById('reframeSheet');
+        if (sheet) sheet.scrollTop = 0;
     } else if (checkin) {
         checkin.style.display = 'none';
     }

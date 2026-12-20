@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.25">
+    <link rel="stylesheet" href="style.css?v=3.0.26">
 </head>
 <body>
 
@@ -775,8 +775,15 @@
 </div>
 <!-- REFRAME OVERLAY -->
 <div id="reframeOverlay">
-    <button onclick="closeReframeOverlay()" style="position:absolute; top:25px; left:25px; background:none; border:none; color:var(--accent); font-family:'Manrope',sans-serif; font-size:0.95rem; font-weight:600; cursor:pointer; padding:6px 10px; z-index:10;">← Volver</button>
-    <h2 class="overlay-title">Transforma tus Pensamientos</h2>
+  <!-- En modo nube (.as-sheet) este envoltorio es el panel que sube desde abajo; en modo normal es transparente (display: contents) -->
+  <div class="rf-sheet" id="reframeSheet">
+    <div class="rf-sheet-top">
+        <span class="rf-grab"></span>
+        <svg class="rf-mini-cloud" width="60" viewBox="0 0 120 84" aria-hidden="true"><path d="M30 72 C12 72 6 58 12 48 C6 36 18 24 30 28 C34 12 56 8 66 20 C76 10 98 14 98 32 C112 34 116 50 108 60 C106 70 96 74 88 72 Z" fill="#fff" stroke="#4e342e" stroke-width="4" stroke-linejoin="round"/><path d="M44 46 q5 5 10 0 M68 46 q5 5 10 0" stroke="#4e342e" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M56 58 q5 4 10 0" stroke="#4e342e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="40" cy="56" r="4" fill="#ffab91" opacity=".7"/><circle cx="84" cy="56" r="4" fill="#ffab91" opacity=".7"/></svg>
+        <button class="rf-sheet-close" onclick="closeReframeOverlay()" aria-label="Cerrar">✕</button>
+    </div>
+    <button class="rf-back" onclick="closeReframeOverlay()" style="position:absolute; top:25px; left:25px; background:none; border:none; color:var(--accent); font-family:'Manrope',sans-serif; font-size:0.95rem; font-weight:600; cursor:pointer; padding:6px 10px; z-index:10;">← Volver</button>
+    <h2 class="overlay-title" id="reframeTitle">Transforma tus Pensamientos</h2>
     <p class="overlay-subtitle">Escribe lo que sientas — nuestra IA es una brisa ligera 🪁</p>
 
     <!-- Consentimiento explícito (RGPD art. 9): se pide una vez y se recuerda en el dispositivo -->
@@ -796,10 +803,22 @@
         </label>
         <button id="reframeConsentBtn" class="reframe-consent-btn" disabled onclick="acceptReframeConsent()">Acepto y continúo</button>
         <button class="reframe-consent-no" onclick="closeReframeOverlay()">Ahora no</button>
+        <button class="reframe-consent-calm" onclick="nubeCalm()">🌬️ Solo quiero respirar un momento (sin IA)</button>
         <a class="reframe-consent-link" href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>
     </div>
 
     <div id="reframeMain" style="width:100%; max-width:480px; display:flex; flex-direction:column; gap:16px; align-items:center;">
+        <!-- Al volver de respirar: «¿Cómo te has quedado?» (respuestas escritas, sin IA) -->
+        <div class="reframe-checkin" id="reframeCheckin" style="display:none;">
+            <h3>¿Cómo te has quedado?</h3>
+            <div class="rf-feel">
+                <button type="button" data-feel="mejor" onclick="reframeCheckin('mejor')"><span>☀️</span>Mejor</button>
+                <button type="button" data-feel="igual" onclick="reframeCheckin('igual')"><span>⛅</span>Igual</button>
+                <button type="button" data-feel="peor" onclick="reframeCheckin('peor')"><span>🌧️</span>Peor</button>
+            </div>
+            <div class="rf-feel-answer" id="reframeFeelAnswer"></div>
+        </div>
+
         <textarea
             id="reframeInput"
             class="reframe-textarea"
@@ -812,6 +831,7 @@
             <button type="button" class="reframe-chip" data-text="Me agobia lo que viene: " onclick="useReframeChip(this)">Me agobia lo que viene…</button>
             <button type="button" class="reframe-chip" data-text="Estoy siendo muy duro/a conmigo porque " onclick="useReframeChip(this)">Estoy siendo muy duro/a conmigo…</button>
             <button type="button" class="reframe-chip" data-text="Me cuesta dormir porque " onclick="useReframeChip(this)">Me cuesta dormir…</button>
+            <button type="button" class="reframe-chip calm" onclick="nubeCalm()">🌬️ Solo necesito calmarme</button>
         </div>
 
         <button
@@ -831,17 +851,6 @@
         <div class="reframe-spinner" id="reframeSpinner"></div>
         <div class="reframe-error" id="reframeError">Algo ha ido mal. Comprueba tu conexión e inténtalo de nuevo.</div>
 
-        <!-- Al volver de respirar: «¿Cómo te has quedado?» (respuestas escritas, sin IA) -->
-        <div class="reframe-checkin" id="reframeCheckin" style="display:none;">
-            <h3>¿Cómo te has quedado?</h3>
-            <div class="rf-feel">
-                <button type="button" data-feel="mejor" onclick="reframeCheckin('mejor')"><span>☀️</span>Mejor</button>
-                <button type="button" data-feel="igual" onclick="reframeCheckin('igual')"><span>⛅</span>Igual</button>
-                <button type="button" data-feel="peor" onclick="reframeCheckin('peor')"><span>🌧️</span>Peor</button>
-            </div>
-            <div class="rf-feel-answer" id="reframeFeelAnswer"></div>
-        </div>
-
         <div class="reframe-result" id="reframeResult">
             <div class="reframe-label">✦ Nueva perspectiva</div>
             <div id="reframeText"></div>
@@ -859,7 +868,13 @@
     <div style="margin-top:40px;">
 
     </div>
+  </div>
 </div>
+
+<!-- LA NUBECITA: acceso a Transforma desde cualquier pantalla (no en sesiones ni píldoras) -->
+<button id="nubeFab" class="nube-fab" style="display:none;" onclick="openNube()" aria-label="Soltar algo que te ronda">
+    <svg class="nube-svg" width="78" viewBox="0 0 120 84" aria-hidden="true"><path d="M30 72 C12 72 6 58 12 48 C6 36 18 24 30 28 C34 12 56 8 66 20 C76 10 98 14 98 32 C112 34 116 50 108 60 C106 70 96 74 88 72 Z" fill="#fff" stroke="#4e342e" stroke-width="4" stroke-linejoin="round"/><path d="M44 46 q5 5 10 0 M68 46 q5 5 10 0" stroke="#4e342e" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M56 58 q5 4 10 0" stroke="#4e342e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="40" cy="56" r="4" fill="#ffab91" opacity=".7"/><circle cx="84" cy="56" r="4" fill="#ffab91" opacity=".7"/></svg>
+</button>
 
 <div id="psOverlay"  style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: white; z-index: 999999; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
     <h2 style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 2.5rem; color: #37474f; margin-bottom: 10px;">Diseña tu Paisaje</h2>
@@ -873,5 +888,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.25" defer></script>
+<script src="app.js?v=3.0.26" defer></script>
 
