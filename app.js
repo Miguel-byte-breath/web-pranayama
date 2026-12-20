@@ -347,7 +347,7 @@
         state.paused = !state.paused;
         if(state.paused) {
             els.ph.textContent = 'PAUSA';
-            els.ph.style.color = '#78909c';
+            els.ph.style.color = 'rgba(78,52,46,0.55)';   // «PAUSA» en tinta suave
             els.modeIcon.style.opacity = 0.5;
             if (state.pk !== 'nadi') setBreathIcon('pause');
             state.pauseStartTime = audioCtx.currentTime;
