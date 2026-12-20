@@ -1039,7 +1039,7 @@
         #selectionMenu .action-btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 #4e342e; }
         #selectionMenu .action-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 #4e342e; }
         #selectionMenu .menu-actions { margin-bottom: 20px; }
-        #selectionMenu .menu-grid { gap: 13px; padding: 4px 10px 14px 4px; max-height: 62vh; position: relative; z-index: 2; }
+        #selectionMenu .menu-grid { gap: 13px; padding: 4px 10px 96px 4px; max-height: 62vh; position: relative; z-index: 2; }   /* al final, sitio para la nube */
         #selectionMenu .menu-card.naif {
             display: flex; align-items: center; gap: 14px;
             background: color-mix(in srgb, var(--tint) 14%, #fff) !important;
@@ -1083,7 +1083,7 @@
         #breathingOverlay .br-ilus { display: block; width: 100%; height: clamp(96px, 16vh, 140px); }
         #breathingOverlay .breathing-hero h2 { color: #4e342e; font-size: clamp(2rem, 6vw, 2.5rem); margin: 10px 0 0; }
         #breathingOverlay .breathing-hero p { color: #6d4c41; opacity: 0.85; }
-        #breathingOverlay .breathing-cards { gap: 12px; padding: 8px 18px 40px; }
+        #breathingOverlay .breathing-cards { gap: 12px; padding: 8px 18px 110px; }   /* al final, sitio para la nube */
         #breathingOverlay .br-specials { display: flex; gap: 10px; }
         #breathingOverlay .breathing-card {
             background: #fff !important; backdrop-filter: none; border: 2.5px solid #4e342e !important; border-radius: 18px;
