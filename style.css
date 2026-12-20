@@ -1129,6 +1129,54 @@
         }
         .app-layout:not(.winter-mode) .top-bar .cycle-target-btn { background: #fff; border: 2px solid #4e342e; box-shadow: 2px 2px 0 #4e342e; }
 
+        /* ===================== TRANSFORMA · NAIF CÁLIDO (pantalla y panel de la nube) ===================== */
+        body #reframeOverlay:not(.as-sheet) {
+            background:
+                radial-gradient(rgba(78,52,46,0.05) 1px, transparent 1px) 0 0 / 5px 5px,
+                radial-gradient(circle at 20% 8%, #fffdf8 0%, #fdf6ea 45%, #f8ecd6 100%);
+            backdrop-filter: none;
+        }
+        #reframeOverlay .overlay-title { color: #4e342e; }
+        #reframeOverlay .overlay-subtitle { color: #6d4c41; }
+        #reframeOverlay .rf-back { color: #4e342e !important; font-weight: 800 !important; }
+        #reframeOverlay .reframe-textarea { background: #fff; border: 3px solid #4e342e; border-radius: 18px; color: #4e342e; }
+        #reframeOverlay .reframe-textarea::placeholder { color: #a1887f; }
+        #reframeOverlay .reframe-chip { background: #fffaf0; border: 2px solid #4e342e; color: #4e342e; }
+        #reframeOverlay .reframe-chip.calm { background: #e0f2f1; }
+        #reframeOverlay #reframeBtn { border: 3px solid #4e342e !important; box-shadow: 3px 3px 0 #4e342e; border-radius: 26px !important; font-weight: 800; }
+        #reframeOverlay #reframeBtn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 #4e342e; }
+        #reframeOverlay .reframe-trust { color: #8d6e63; }
+        #reframeOverlay .reframe-trust a { color: #6d4c41; }
+        #reframeOverlay .reframe-consent { background: #fffdf8; border: 2.5px solid #4e342e; box-shadow: 4px 4px 0 #4e342e; color: #4e342e; }
+        #reframeOverlay .reframe-consent h3 { color: #4e342e; }
+        #reframeOverlay .reframe-consent-btn { border: 2.5px solid #4e342e; box-shadow: 3px 3px 0 #4e342e; font-weight: 800; }
+        #reframeOverlay .reframe-consent-btn:disabled { box-shadow: none; }
+        #reframeOverlay .reframe-consent-check { border: 1.5px dashed rgba(78,52,46,0.35); }
+        /* Respuesta de la IA */
+        #reframeOverlay .reframe-result { background: #fff; border: 2.5px solid #4e342e; border-radius: 20px; box-shadow: 4px 4px 0 #4e342e; color: #4e342e; }
+        #reframeOverlay .reframe-label { color: #6d4c41; opacity: 0.8; }
+        #reframeOverlay .reframe-result .rf-opening { color: #4e342e; font-size: 1.4rem; line-height: 1.35; }
+        #reframeOverlay .reframe-result strong { color: #4e342e; }
+        #reframeOverlay .reframe-result .rf-bullet-dot { color: #5e9e62; }
+        #reframeOverlay .reframe-result .rf-closing { color: #6d4c41; border-top: 2px dashed rgba(78,52,46,0.2); }
+        #reframeOverlay .rf-breath { background: color-mix(in srgb, #90caf9 22%, #fff); border: 2px solid #4e342e; border-radius: 16px; }
+        #reframeOverlay .rf-breath-title { color: #4e342e; font-weight: 700; font-size: 1.15rem; }
+        #reframeOverlay .rf-breath-rhythm { color: #4e342e; background: #fff; border: 2px solid #4e342e; }
+        #reframeOverlay .rf-breath-reason { color: #6d4c41; }
+        #reframeOverlay .rf-breath-btn { border: 2.5px solid #4e342e; box-shadow: 2px 2px 0 #4e342e; font-weight: 800; }
+        #reframeOverlay .rf-breath-btn:active { transform: translate(2px,2px); box-shadow: none; }
+        #reframeOverlay .reframe-new-btn { color: #6d4c41; }
+        #reframeOverlay .reframe-share-btn { background: #fff; border: 2px solid #4e342e; color: #4e342e; box-shadow: 2px 2px 0 #4e342e; font-weight: 800; }
+        #reframeOverlay .reframe-share-btn:hover { background: #fff; color: #4e342e; transform: translate(-1px,-1px); box-shadow: 3px 3px 0 #4e342e; }
+        #reframeOverlay .reframe-spinner { border-color: rgba(78,52,46,0.15); border-top-color: #4e342e; }
+        /* ¿Cómo te has quedado? */
+        #reframeOverlay .reframe-checkin { background: #fffdf8; border: 2.5px solid #4e342e; box-shadow: 4px 4px 0 #4e342e; color: #4e342e; }
+        #reframeOverlay .reframe-checkin h3 { color: #4e342e; }
+        #reframeOverlay .rf-feel button { background: #fff; border: 2px solid #4e342e; color: #4e342e; box-shadow: 2px 2px 0 #4e342e; }
+        #reframeOverlay .rf-feel button.chosen { background: #00838f; color: #fff; border-color: #4e342e; }
+        #reframeOverlay .rf-feel-actions button { border: 2px solid #4e342e; color: #4e342e; background: #fff; }
+        #reframeOverlay .rf-feel-actions button:hover { background: #fffaf0; color: #4e342e; }
+
         /* ===== LA NUBECITA ===== */
         .nube-fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 400;
             background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
