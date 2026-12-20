@@ -383,6 +383,25 @@
         }
     }
 
+    // --- CAJITA DE AJUSTES: estado claro + etiqueta que explica el toque ---
+    function ajSet(id, on) {
+        const b = document.getElementById(id); if (!b) return;
+        b.classList.toggle('active', !!on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    let _ajTipT = null;
+    function ajTip(btnId, txt, hint) {
+        const tip = document.getElementById('ajTip'), btn = document.getElementById(btnId);
+        if (!tip || !btn) return;
+        let n = 0; try { n = +localStorage.getItem('respira_aj_tips') || 0; } catch (e) {}
+        const larga = n < 3;   // las 3 primeras veces explica cómo se usa
+        try { localStorage.setItem('respira_aj_tips', String(n + 1)); } catch (e) {}
+        tip.textContent = larga && hint ? txt + ' · ' + hint : txt;
+        const r = btn.getBoundingClientRect(), pr = tip.parentElement.getBoundingClientRect();
+        tip.style.setProperty('--ax', Math.max(10, Math.round(pr.right - (r.left + r.width / 2) - 6)) + 'px');
+        tip.classList.add('show');
+        clearTimeout(_ajTipT); _ajTipT = setTimeout(() => tip.classList.remove('show'), larga ? 2200 : 1500);
+    }
+
     // --- V1.3.0 LOGICA TOGGLE FRASES ---
     function toggleQuotes() {
         state.quotesEnabled = !state.quotesEnabled;
@@ -397,6 +416,9 @@
             btn.classList.remove('active');
             els.qt.style.opacity = '0';
         }
+        ajSet('quoteToggleBtn', state.quotesEnabled);
+        ajTip('quoteToggleBtn', state.quotesEnabled ? 'Frases activadas' : 'Frases apagadas',
+              state.quotesEnabled ? 'toca otra vez para quitarlas' : 'toca para activarlas');
     }
 
     // --- NADI SHODHANA: mapeo de imagen por fase ---
@@ -684,10 +706,10 @@
         // Reset música: siempre arranca en silencio, sin importar sesión anterior
         state.music = false;
         const musicBtnEl = document.getElementById('musicBtn');
-        if (musicBtnEl) musicBtnEl.style.opacity = '0.35';
+        if (musicBtnEl) ajSet('musicBtn', false);
         state.quotesEnabled = true;
         const btn = document.getElementById('quoteToggleBtn');
-        btn.classList.add('active'); // Botón iluminado
+        ajSet('quoteToggleBtn', true); // Botón encendido
         els.qt.style.opacity = '1'; // Frase visible
         els.qt.textContent = 'Sigue el ritmo, respira, nada más.'; // Frase inicial
 
@@ -777,13 +799,18 @@
         const idx = t.indexOf(state.tempo);
         const next = t[(idx+1)%t.length];
         state.tempo = next;
-        document.getElementById('tempoBtn').innerText = next===1.0?'1x':next===1.5?'Lento':'Zen';
+        const tName = next===1.0?'1x':next===1.5?'Lento':'Zen';
+        document.getElementById('tempoTxt').textContent = tName;
+        document.querySelectorAll('#tempoBtn .aj-dots i').forEach((d,i)=>d.classList.toggle('f', i===(idx+1)%t.length));
+        ajTip('tempoBtn', next===1.0 ? 'Ritmo normal' : 'Ritmo: ' + tName, 'toca para cambiar');
         if(state.run) start(state.pk);
     }
 
     function toggleHeart() {
         state.met = !state.met;
-        document.getElementById('heartBtn').classList.toggle('active', state.met);
+        ajSet('heartBtn', state.met);
+        ajTip('heartBtn', state.met ? 'Metrónomo activado' : 'Metrónomo apagado',
+              state.met ? 'toca otra vez para quitarlo' : 'toca para activarlo');
     }
 
     // --- CONTADOR DE CICLOS CON OBJETIVO ---
@@ -831,7 +858,9 @@
     const musicBtn = document.getElementById('musicBtn');
 
     // Feedback visual en el botón
-    if (musicBtn) musicBtn.style.opacity = state.music ? '1' : '0.35';
+    ajSet('musicBtn', state.music);
+    ajTip('musicBtn', state.music ? 'Música activada' : 'Música apagada',
+          state.music ? 'toca otra vez para quitarla' : 'toca para activarla');
 
     if (state.music) {
         if (state.winterMode) {
