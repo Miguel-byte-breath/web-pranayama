@@ -1347,6 +1347,87 @@
         #pildoraOverlay .pildora-dot { width: 10px; height: 10px; background: #fff; border: 2px solid #4e342e; box-sizing: border-box; }
         #pildoraOverlay .pildora-dot.active { background: #f4b6c2; transform: scale(1.3); }
 
+        /* ===================== PAISAJE SONORO + HAZ FOCO (interior) · NAIF CÁLIDO ===================== */
+        :is(#psOverlay, #focusPadOverlay, #focusSessionOverlay) {
+            background:
+                radial-gradient(rgba(78,52,46,0.05) 1px, transparent 1px) 0 0 / 5px 5px,
+                radial-gradient(circle at 20% 8%, #fffdf8 0%, #fdf6ea 45%, #f8ecd6 100%) !important;
+            backdrop-filter: none !important;
+        }
+        /* Paisaje sonoro */
+        #psOverlay { padding: 24px; box-sizing: border-box; }
+        #psOverlay .ps-tag { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+            color: #4e342e; background: #90caf9; border: 2px solid #4e342e; box-shadow: 2px 2px 0 #4e342e; border-radius: 20px; padding: 5px 14px; transform: rotate(-2deg); margin-bottom: 14px; }
+        #psOverlay .ps-title { font-family: 'Caveat', cursive; font-weight: 700; font-size: 2.7rem; color: #4e342e; margin: 0 0 8px; }
+        #psOverlay .ps-help { font-family: 'Manrope', sans-serif; color: #6d4c41; font-size: 0.92rem; line-height: 1.6; margin: 0 0 26px; max-width: 320px; }
+        #psOverlay .ps-help span { color: #8d6e63; white-space: nowrap; }
+        #psOverlay .ps-input { font-family: 'Caveat', cursive; font-weight: 700; font-size: 2.4rem; text-align: center; color: #4e342e;
+            width: 80%; max-width: 300px; padding: 6px 10px; background: #fff; border: 2px solid #4e342e; border-radius: 16px; box-shadow: 3px 3px 0 #4e342e; outline: none; margin-bottom: 34px; box-sizing: border-box; }
+        #psOverlay .ps-input::placeholder { color: rgba(78,52,46,0.3); }
+        #psOverlay .ps-input:focus { box-shadow: 3px 3px 0 #4e342e, 0 0 0 4px rgba(144,202,249,0.5); }
+        #psOverlay .ps-actions { display: flex; flex-direction: column; gap: 12px; width: 80%; max-width: 300px; }
+        #psOverlay .ps-go { background: #00838f; color: #fff; border: 2px solid #4e342e; box-shadow: 3px 3px 0 #4e342e; border-radius: 30px; padding: 14px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1.1rem; cursor: pointer; }
+        #psOverlay .ps-go:active { transform: translate(3px,3px); box-shadow: 0 0 0 #4e342e; }
+        #psOverlay .ps-cancel { background: transparent; border: 0; color: #6d4c41; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 0.95rem; padding: 10px; cursor: pointer; }
+
+        /* Haz foco: botón «i» de la selección y etiquetas */
+        #focusSelectOverlay > button[onclick*="focusInfoPanel"] { background: #fff !important; border: 2px solid #4e342e !important; box-shadow: 2px 2px 0 #4e342e; color: #4e342e !important; font-family: 'Caveat', cursive !important; font-size: 1.3rem !important; }
+        #focusSelectOverlay .focus-freq { background: #fff !important; color: #4e342e !important; border: 1.5px solid #4e342e; font-weight: 700; }
+
+        /* Entorno personalizado (pad) */
+        #focusPadOverlay > button[onclick*="closeNoisePad"] { color: #4e342e !important; font-weight: 800 !important; }
+        #focusPadOverlay .pad-title { color: #4e342e; font-size: 2.1rem; }
+        #focusPadOverlay .pad-subtitle { color: #6d4c41; }
+        #focusPadOverlay .pad-wrap { border: 2.5px solid #4e342e; box-shadow: 5px 5px 0 #4e342e; border-radius: 22px; }
+        #focusPadOverlay .pad-cursor { border-color: #fff; box-shadow: 0 0 0 2.5px #4e342e, 2px 3px 0 2.5px #4e342e; }
+        #focusPadOverlay .pad-axis-label { color: #6d4c41; font-weight: 700; }
+        #focusPadOverlay .pad-freq-label { color: #4e342e; font-weight: 800; }
+        #focusPadOverlay .pad-freq-btn { background: #fff; color: #4e342e; border: 2px solid #4e342e; box-shadow: 2px 2px 0 #4e342e; font-weight: 700; }
+        #focusPadOverlay .pad-freq-btn.active { background: #90caf9; color: #4e342e; border-color: #4e342e; box-shadow: inset 0 2px 0 rgba(78,52,46,0.2); }
+        #focusPadOverlay .pad-freq-desc { color: #6d4c41; }
+
+        /* Sesión de foco */
+        #focusSessionOverlay .focus-session-type { color: #4e342e; opacity: 1; background: #90caf9; border: 2px solid #4e342e; box-shadow: 2px 2px 0 #4e342e;
+            border-radius: 20px; padding: 5px 14px; letter-spacing: 0.08em; font-weight: 800; transform: rotate(-2deg); margin-bottom: 14px; }
+        #focusSessionOverlay .focus-session-name { color: #4e342e; }
+        #focusSessionOverlay .focus-session-freq { color: #6d4c41; }
+        #focusSessionOverlay .focus-orb { border: 3px solid #4e342e; box-shadow: 6px 6px 0 #4e342e; animation: focusPulseNaif 4s ease-in-out infinite; }
+        @keyframes focusPulseNaif { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+        #focusSessionOverlay .focus-timer { font-family: 'Caveat', cursive; font-weight: 700; font-size: 3.6rem; text-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+        #focusSessionOverlay .focus-timer-label { font-weight: 700; color: rgba(255,255,255,0.9); }
+        #focusSessionOverlay .focus-mode-selector { flex-wrap: nowrap; justify-content: center; max-width: calc(100vw - 24px); gap: 2px; background: #fff; border: 2px solid #4e342e; box-shadow: 3px 3px 0 #4e342e; border-radius: 24px; }
+        #focusSessionOverlay .focus-mode-btn { color: #6d4c41; font-weight: 700; }
+        #focusSessionOverlay .focus-mode-btn, #focusSessionOverlay .focus-mode-selector .focus-timer-btn { padding: 7px 10px; }
+        @media (max-width: 370px) { #focusSessionOverlay .focus-mode-btn { font-size: 0.74rem; padding: 7px 8px; } }
+        #focusPadOverlay .pad-actions { gap: 10px; flex-wrap: nowrap; }
+        #focusPadOverlay .pad-actions .focus-btn-stop, #focusPadOverlay .pad-actions .focus-btn-main { white-space: nowrap; padding-left: 20px; padding-right: 20px; }
+        #focusPadOverlay .pad-actions .focus-btn-main { min-width: 0 !important; }
+        #focusPadOverlay .pad-actions .focus-timer-btn { width: 46px; height: 46px; justify-content: center; padding: 0; border-radius: 50%; background: #fff; border: 2px solid #4e342e; box-shadow: 3px 3px 0 #4e342e; font-size: 1.1rem; }
+        :is(#focusSessionOverlay, #focusPadOverlay) .focus-mode-btn.active { background: #90caf9; color: #4e342e; box-shadow: inset 0 0 0 2px #4e342e; }
+        :is(#focusSessionOverlay, #focusPadOverlay) .focus-timer-btn { color: #4e342e; font-weight: 700; }
+        :is(#focusSessionOverlay, #focusPadOverlay) .focus-timer-btn.active { background: #90caf9; color: #4e342e; box-shadow: inset 0 0 0 2px #4e342e; }
+        :is(#focusSessionOverlay, #focusPadOverlay) .focus-timer-btn .timer-badge { background: #4e342e; color: #fff; }
+        #focusSessionOverlay .focus-note, #focusSessionOverlay #focus174note { color: #6d4c41; }
+
+        /* Botones y volumen (pad y sesión) */
+        :is(#focusSessionOverlay, #focusPadOverlay) .focus-btn-main { background: #00838f; color: #fff; border: 2px solid #4e342e; box-shadow: 3px 3px 0 #4e342e; font-weight: 800; }
+        :is(#focusSessionOverlay, #focusPadOverlay) .focus-btn-main:hover { transform: none; box-shadow: 3px 3px 0 #4e342e; }
+        :is(#focusSessionOverlay, #focusPadOverlay) .focus-btn-main:active { transform: translate(3px,3px); box-shadow: 0 0 0 #4e342e; }
+        :is(#focusSessionOverlay, #focusPadOverlay) .focus-btn-stop { background: #fff; color: #4e342e; border: 2px solid #4e342e; box-shadow: 3px 3px 0 #4e342e; font-weight: 800; }
+        :is(#focusSessionOverlay, #focusPadOverlay) .focus-btn-stop:active { transform: translate(3px,3px); box-shadow: 0 0 0 #4e342e; }
+        :is(#focusSessionOverlay, #focusPadOverlay) .focus-volume { opacity: 1; }
+        :is(#focusSessionOverlay, #focusPadOverlay) .focus-volume-label { color: #4e342e; }
+        :is(#focusSessionOverlay, #focusPadOverlay) .focus-volume input[type=range] { height: 6px; border-radius: 3px; background: #e7d9c6; border: 1.5px solid #4e342e; }
+        :is(#focusSessionOverlay, #focusPadOverlay) .focus-volume input[type=range]::-webkit-slider-thumb { width: 20px; height: 20px; background: #90caf9; border: 2px solid #4e342e; }
+        :is(#focusSessionOverlay, #focusPadOverlay) .focus-volume input[type=range]::-moz-range-thumb { width: 18px; height: 18px; background: #90caf9; border: 2px solid #4e342e; border-radius: 50%; }
+
+        /* Hoja del temporizador */
+        :is(#focusTimerPanel, #padTimerPanel) { background: #fdf6ea !important; border: 2px solid #4e342e; border-bottom: 0; box-shadow: 0 -4px 0 rgba(78,52,46,0.12) !important; backdrop-filter: none !important; }
+        :is(#focusTimerPanel, #padTimerPanel) .ftp-handle { background: #4e342e; opacity: 0.35; }
+        :is(#focusTimerPanel, #padTimerPanel) .ftp-title { color: #4e342e; font-size: 1.7rem; }
+        :is(#focusTimerPanel, #padTimerPanel) .ftp-subtitle, :is(#focusTimerPanel, #padTimerPanel) .ftp-notify-label { color: #6d4c41; }
+        :is(#focusTimerPanel, #padTimerPanel) .ftp-confirm { background: #00838f !important; color: #fff !important; border: 2px solid #4e342e !important; box-shadow: 3px 3px 0 #4e342e !important; font-weight: 800; }
+
         /* ===== LA NUBECITA ===== */
         .nube-fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 400;
             background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;

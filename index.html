@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.50">
+    <link rel="stylesheet" href="style.css?v=3.0.51">
 </head>
 <body>
 
@@ -392,7 +392,7 @@
 <div id="focusSelectOverlay">
     <button onclick="closeFocusSelect()" style="position:absolute;top:25px;left:25px;background:none;border:none;color:var(--accent);font-family:'Manrope',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;padding:6px 10px;">← Menú</button>
     <button onclick="document.getElementById('focusInfoPanel').style.display='flex'" style="position:absolute;top:25px;right:25px;width:34px;height:34px;border-radius:50%;background:rgba(0,131,143,0.1);border:1.5px solid rgba(0,131,143,0.25);color:var(--accent);font-family:'Manrope',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;">i</button>
-    <h2 class="overlay-title">Haz Foco 👩‍🚀🍃</h2>
+    <h2 class="overlay-title">Haz foco</h2>
     <p class="overlay-subtitle">Elige tu entorno sonoro — ruido + frecuencia</p>
 
     <!-- Panel informativo Solfeggio -->
@@ -443,7 +443,7 @@
         <div class="focus-card brown" onclick="startFocusSession('brown')">
             <div class="focus-card-header">
                 <div class="focus-card-dot"></div>
-                <h3>🐐 Tierra y Liberación</h3>
+                <h3>Tierra y Liberación</h3>
             </div>
             <p>Ruido marrón grave — como una cascada profunda. Tono sutil de 174 Hz para soltar tensión y entrar en concentración profunda. Ideal para bloquear el entorno y anclar la mente.</p>
             <span class="focus-freq">Ruido marrón + 174 Hz</span>
@@ -451,7 +451,7 @@
         <div class="focus-card pink" onclick="startFocusSession('pink')">
             <div class="focus-card-header">
                 <div class="focus-card-dot"></div>
-                <h3>🧜🏻 Claridad</h3>
+                <h3>Claridad</h3>
             </div>
             <p>Ruido rosa equilibrado — suave y envolvente. Tono de 528 Hz, el "Mi" del ADN. Para estudiar, leer o trabajar con la mente completamente despejada.</p>
             <span class="focus-freq">Ruido rosa + 528 Hz</span>
@@ -459,7 +459,7 @@
         <div class="focus-card green" onclick="startFocusSession('green')">
             <div class="focus-card-header">
                 <div class="focus-card-dot"></div>
-                <h3>🌿 Calma Activa</h3>
+                <h3>Calma Activa</h3>
             </div>
             <p>Ruido verde — variante cálida del rosa, como lluvia suave en un bosque. Tono de 396 Hz para liberar el miedo. Para cuando necesitas serenidad sin adormecerte.</p>
             <span class="focus-freq">Ruido verde + 396 Hz</span>
@@ -467,7 +467,7 @@
         <div class="focus-card custom" onclick="openNoisePad()">
             <div class="focus-card-header">
                 <div class="focus-card-dot"></div>
-                <h3>🎛️ Entorno Personalizado</h3>
+                <h3>Entorno Personalizado</h3>
             </div>
             <p>Diseña tu propio paisaje sonoro. Mueve el cursor para mezclar tipo de ruido e intensidad.</p>
             <span class="focus-freq">Ruido · tono · a tu medida</span>
@@ -479,7 +479,7 @@
 <!-- HAZ FOCO — PAD PERSONALIZADO -->
 <div id="focusPadOverlay">
     <button onclick="closeNoisePad()" style="position:absolute;top:25px;left:25px;background:none;border:none;color:var(--accent);font-family:'Manrope',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;padding:6px 10px;">← Volver</button>
-    <div class="pad-title">🎛️ Entorno Personalizado</div>
+    <div class="pad-title">Entorno personalizado</div>
     <div class="pad-subtitle">Arrastra para mezclar ruido · Eje X: tipo · Eje Y: intensidad</div>
 
     <div class="pad-wrap" id="padWrap">
@@ -551,9 +551,9 @@
 
     <!-- Selector de modo + botón timer -->
     <div class="focus-mode-selector">
-        <button class="focus-mode-btn active" id="modeBtnBoth" onclick="setFocusMode('both')">🌊 Ruido + tono</button>
-        <button class="focus-mode-btn" id="modeBtnNoise" onclick="setFocusMode('noise')">🔈 Solo ruido</button>
-        <button class="focus-mode-btn" id="modeBtnTone" onclick="setFocusMode('tone')">🎵 Solo tono</button>
+        <button class="focus-mode-btn active" id="modeBtnBoth" onclick="setFocusMode('both')">Ruido + tono</button>
+        <button class="focus-mode-btn" id="modeBtnNoise" onclick="setFocusMode('noise')">Solo ruido</button>
+        <button class="focus-mode-btn" id="modeBtnTone" onclick="setFocusMode('tone')">Solo tono</button>
         <button class="focus-timer-btn" id="focusTimerBtn" onclick="toggleFocusTimerPanel()">⏱ <span class="timer-badge" id="focusTimerBadge"></span></button>
     </div>
 
@@ -862,17 +862,16 @@
     <svg class="nube-svg" width="78" viewBox="0 0 120 84" aria-hidden="true"><path d="M30 72 C12 72 6 58 12 48 C6 36 18 24 30 28 C34 12 56 8 66 20 C76 10 98 14 98 32 C112 34 116 50 108 60 C106 70 96 74 88 72 Z" fill="#fff" stroke="#4e342e" stroke-width="4" stroke-linejoin="round"/><path d="M44 46 q5 5 10 0 M68 46 q5 5 10 0" stroke="#4e342e" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M56 58 q5 4 10 0" stroke="#4e342e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="40" cy="56" r="4" fill="#ffab91" opacity=".7"/><circle cx="84" cy="56" r="4" fill="#ffab91" opacity=".7"/></svg>
 </button>
 
-<div id="psOverlay"  style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: white; z-index: 999999; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-    <h2 style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 2.5rem; color: #37474f; margin-bottom: 10px;">Diseña tu Paisaje</h2>
-    <p style="font-family: 'Manrope', sans-serif; color: #78909c; margin-bottom: 30px;">Introduce 4 tiempos (ej: 4-2-6-2)<br>Añade "b" para boca (ej: "8b")</p>
-    
-    <input type="text" id="psPatternInput" oninput="formatPsPattern(this)" style="font-size: 2rem; text-align: center; padding: 10px; width: 80%; max-width: 300px; border: 2px solid #e0f7fa; border-radius: 10px; margin-bottom: 40px;" placeholder="4-4-4-4" maxlength="10">
-    
-    <div style="display: flex; flex-direction: column; gap: 15px; width: 80%; max-width: 300px;">
-        <button type="button" onclick="startWinterMode()" style="background-color: #4CAF50; color: white; padding: 15px; border: none; border-radius: 30px; font-size: 1.2rem; cursor: pointer;">Comenzar</button>
-        <button type="button" onclick="closeSoundscapeSettings()" style="background: transparent; color: #78909c; padding: 15px; border: none; font-size: 1rem; cursor: pointer;">Cancelar</button>
+<div id="psOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 999999; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+    <div class="ps-tag">Paisaje sonoro</div>
+    <h2 class="ps-title">Diseña tu paisaje</h2>
+    <p class="ps-help">Escribe 4 tiempos: inhala, mantén, exhala, sostén <span>(ej: 4-2-6-2)</span><br>Añade «b» para hacerlo por la boca <span>(ej: 8b)</span></p>
+    <input type="text" id="psPatternInput" class="ps-input" oninput="formatPsPattern(this)" placeholder="4-4-4-4" maxlength="10" inputmode="text" autocomplete="off">
+    <div class="ps-actions">
+        <button type="button" class="ps-go" onclick="startWinterMode()">Comenzar</button>
+        <button type="button" class="ps-cancel" onclick="closeSoundscapeSettings()">Cancelar</button>
     </div>
 </div>
 
-<script src="app.js?v=3.0.50" defer></script>
+<script src="app.js?v=3.0.51" defer></script>
 
