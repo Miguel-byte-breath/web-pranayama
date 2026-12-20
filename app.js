@@ -43,20 +43,39 @@
     };
 
     // --- FRASES ZEN ---
-    const pSubjects = ['El río antiguo', 'La brisa suave', 'El bambú flexible', 'La montaña quieta', 'Tu mente clara', 'El momento presente', 'La hoja seca', 'El agua profunda', 'Este aliento', 'La nube blanca', 'El vacío fértil', 'La raíz fuerte', 'El amor inmenso', 'La belleza oculta', 'Tu corazón sabio', 'La flor del alma', 'La luz interior'];
-    const pActions = ['fluye sin esfuerzo', 'no opone resistencia', 'se dobla sin romperse', 'observa en silencio', 'refleja el cielo', 'encuentra su camino', 'suelta el control', 'descansa en paz', 'existe sin más', 'acepta el cambio', 'danza con el viento', 'crece despacio', 'abraza lo que es', 'florece sin prisa', 'sana las heridas', 'irradia calidez', 'ama sin apego', 've la verdad'];
-    const pConclusions = ['Sé como el agua.', 'Todo es perfecto.', 'Paz infinita.', 'Vuelve al centro.', 'Nada que hacer.', 'Mente serena.', 'Simple y puro.', 'Aquí y ahora.', 'Conecta contigo.', 'Fluye con todo.', 'Amor es todo.', 'Belleza pura.', 'Eres el amor.', 'Suelta y confía.', 'Eres suficiente.', 'Luz radiante.'];
+    // Frases escritas a mano (estilo zen, naturaleza, dos golpes: imagen + cierre breve).
+    // inicio: llegar al cuerpo · medio: imágenes · final: cerrar sin prisa. Sin repetir hasta agotar cada grupo.
+    const FRASES = {
+        inicio: ["El aire entra fresco por la nariz. Ya estás aquí.", "La montaña no corre para llegar. Tú tampoco.", "Deja el día en la puerta. Aquí solo respiras.", "El agua turbia se aclara sola. Dale tiempo.", "Siente el peso del cuerpo. La tierra te sostiene.", "Una semilla no se esfuerza por crecer. Solo está.", "Afloja los hombros. Nadie te mira.", "El primer aliento abre la puerta. Entra despacio.", "Suelta la mandíbula. El silencio hace el resto.", "Llegas como llega la marea. Sin prisa.", "Nota dónde toca el aire. Empieza ahí.", "El pájaro se posa antes de cantar. Pósate.", "No hay nada que conseguir. Solo respirar.", "Cierra los ojos si quieres. La luz espera.", "El cuerpo sabe respirar. Déjale hacer.", "Como la lluvia sobre la tierra seca. Poco a poco.", "Este es tu rincón. Quédate un rato.", "El ruido de fuera sigue fuera. Tú, aquí.", "Escucha el aire entrar. Es tu propio viento.", "Las manos descansan. La mente las imita.", "Empieza donde estás. No hace falta más.", "El estanque recibe la primera gota. Ondas suaves.", "Ablanda la frente. Ahí también se respira.", "Un paso, un aliento. El camino ya empezó.", "La vela se enciende sin ruido. Así empiezas tú.", "Apoya los pies en el suelo. Raíces.", "El viento entra por la ventana abierta. Ábrela.", "No tienes que hacerlo bien. Solo hacerlo.", "Lo urgente puede esperar unos minutos. Respira primero.", "El sol sale sin pedir permiso. Tú también puedes llegar.", "Nota el pecho subir. Nota cómo baja.", "La barca deja de remar. El río la lleva.", "Una respiración cada vez. Ni una más.", "Aquí no se corre. Aquí se llega.", "Deja que el cuerpo pese. El suelo aguanta.", "La hoja se posa en el agua. Sin hundirse.", "Trae la atención a la nariz. Estás en casa.", "Antes de pensar, respira. Después, ya veremos.", "Abre espacio entre las costillas. Que entre el aire.", "El día puede esperar fuera. Esto es tuyo."],
+        medio: ["Cada exhalación es una ola que se retira. Deja que se vaya.", "El bambú se mueve con el viento. Por eso sigue en pie.", "Los pensamientos pasan como nubes. El cielo se queda.", "El río no empuja al río. Fluye.", "Entre una respiración y otra, un silencio. Habítalo.", "La raíz crece en lo oscuro. Confía en lo que no ves.", "El mar también respira. Ola que va, ola que viene.", "Lo que sueltas deja espacio. Lo que llega, también.", "El agua rodea la piedra. No discute con ella.", "La luna no se apura en llenarse. Tiene su tiempo.", "Si llega un pensamiento, salúdalo. Y déjalo pasar.", "La rama cede bajo la nieve. Y la nieve cae.", "El valle recibe toda la lluvia. Sin elegir.", "Exhala lo que pesa. Inhala lo que cabe.", "La ola no lucha contra el mar. Es el mar.", "El junco se inclina y vuelve. Flexible es fuerte.", "Nada de esto hay que entenderlo. Basta con sentirlo.", "La niebla se levanta sola. Cuando es la hora.", "Respira como respira el bosque. Despacio y hondo.", "El viento no se queda en las ramas. Pasa.", "Tu mente es el cielo. Lo demás, tiempo que cambia.", "La gota cava la piedra. Sin fuerza, con constancia.", "El silencio no está vacío. Está lleno de espacio.", "Cada aliento es nuevo. Nunca lo habías respirado.", "La tormenta pasa. La montaña sigue.", "Suelta un poco más al exhalar. Un poco más.", "El árbol no persigue al sol. Lo espera.", "Si te distraes, vuelve. Volver también es practicar.", "El barro se asienta si nadie lo remueve. Quietud.", "La marea sube sin esfuerzo. Y baja igual.", "No empujes el aire. Deja que llegue.", "Las hojas caen cuando están listas. No antes.", "El río sabe ir al mar. No necesita mapa.", "Hay calma debajo del ruido. Siempre estuvo ahí.", "La semilla duerme bajo la nieve. Y aun así crece.", "El eco se apaga solo. Deja que se apague.", "Respira hacia lo que duele. Con cariño.", "El agua toma la forma del vaso. Y sigue siendo agua.", "El pensamiento es una hoja en el arroyo. Mírala alejarse.", "La campana suena y el sonido se va. Así todo.", "Que el aire haga el trabajo. Tú solo mira.", "El cuenco vacío es el que sirve. Vacíate un poco.", "La flor no compite con la de al lado. Florece.", "Inhala como quien huele una flor. Exhala como quien sopla una vela.", "El cielo no se agarra a ninguna nube. Ni a la más bonita.", "Lo que resistes, pesa. Lo que aceptas, fluye.", "El sendero se hace andando. El aliento, respirando.", "La rueda gira y el centro está quieto. Sé el centro.", "Hasta la roca respira con el musgo. Todo está vivo.", "La oscuridad prepara el amanecer. No tengas prisa.", "Un aliento largo vale más que mil prisas. Alárgalo.", "El lago refleja la luna cuando se calma. Calma.", "El viento mueve la superficie. El fondo sigue quieto.", "Escucha el final de la exhalación. Ahí vive la paz.", "La corriente lleva lo que no se agarra. Suelta.", "Las olas borran las huellas. Mañana, arena nueva.", "No eres tus pensamientos. Eres quien los mira pasar.", "El arroyo canta porque hay piedras. Las piedras también suman.", "Quieto como la garza. Atento como el agua.", "Respira sin buscar nada. Lo encontrarás igual."],
+        final: ["Quédate un momento más. No hay prisa por volver.", "El agua ya está quieta. Mírate en ella.", "Has vuelto al centro. Sabes el camino.", "Nada que arreglar ahora. Solo estar.", "La flor no se despide del sol. Lo lleva dentro.", "Llévate esta calma. Cabe en un aliento.", "El río sigue, y tú con él. Con menos peso.", "Esta calma es tuya. Vuelve cuando quieras.", "Abre los ojos despacio. El mundo te espera tranquilo.", "Lo que soltaste no hace falta recogerlo. Déjalo ahí.", "Un aliento basta para volver aquí. Recuérdalo.", "La tarde cae suave. Así terminas tú.", "Has regado tu raíz. Ahora, a crecer.", "El lago guarda la luna. Tú guardas este momento.", "Mueve un poco los dedos. Vuelve con cuidado.", "La ola llega a la orilla. Descansa.", "Hoy has parado. Eso ya es mucho.", "El silencio se queda contigo. Un rato más.", "Vuelves con menos peso del que traías. Nótalo.", "El camino de vuelta también se respira. Sin prisa.", "La montaña sigue ahí. Y tú también.", "Gracias por darte este rato. Te lo merecías.", "Guarda este ritmo en el pecho. Te acompaña.", "La campana deja de sonar. El silencio sigue.", "Cierra como se cierra una flor al anochecer. Suave.", "Ya no hay que hacer nada más. Solo seguir.", "El aire te ha cuidado. Cuídate tú ahora.", "Lo que necesitas ya está aquí. Siempre lo estuvo.", "Vuelve al día con esta calma. Que se note.", "Respira una vez más. Por el gusto de hacerlo."]
+    };
     const masterQuotes = ['El vacío es forma, la forma es vacío.', 'Si te doblas como el junco, el viento no te romperá.', 'El viaje de mil millas comienza con un aliento.', 'Conoce lo blanco, pero conserva lo negro.', 'Sé el valle del universo, recíbelo todo.', 'Poco a poco, el barro se asienta y el agua se aclara.', 'Haz nada, y nada quedará sin hacer.', 'El amor no reclama posesión, sino que da libertad.', 'La belleza no está en el rostro, sino en la luz del corazón.', 'Aceptar es el verdadero acto de transformación.'];
 
-    function getWuWeiQuote() {
-        if(Math.random() < 0.3) {
-            return masterQuotes[Math.floor(Math.random() * masterQuotes.length)];
-        } else {
-            const s = pSubjects[Math.floor(Math.random() * pSubjects.length)];
-            const a = pActions[Math.floor(Math.random() * pActions.length)];
-            const c = pConclusions[Math.floor(Math.random() * pConclusions.length)];
-            return `${s} ${a}. ${c}`;
+    // Saca una frase del grupo sin repetir hasta agotarlo (se recuerda entre sesiones)
+    function pickFrase(g) {
+        const list = FRASES[g]; const key = 'respira_frases_' + g;
+        let bag = null;
+        try { bag = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+        if (!Array.isArray(bag) || !bag.length || bag.some(i => i >= list.length)) {
+            bag = list.map((_, i) => i);
+            for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
         }
+        const idx = bag.pop();
+        try { localStorage.setItem(key, JSON.stringify(bag)); } catch (e) {}
+        return list[idx];
+    }
+
+    // Elige la frase según el momento de la sesión
+    function getWuWeiQuote() {
+        const c = state.cyc || 0, t = state.cycleTarget;
+        let g;
+        if (t !== Infinity && t - c <= 1) g = 'final';             // último ciclo del objetivo
+        else if (c < 2) g = 'inicio';                               // los primeros ciclos: llegar
+        else if (c >= 8 && Math.random() < 0.2) g = 'final';        // sesiones largas: algún cierre suave
+        else g = 'medio';
+        if (g === 'medio' && Math.random() < 0.15) return masterQuotes[Math.floor(Math.random() * masterQuotes.length)];
+        return pickFrase(g);
     }
 
     // STATE V1.3.0 Quotes ENABLED by default
@@ -721,7 +740,7 @@
         const btn = document.getElementById('quoteToggleBtn');
         ajSet('quoteToggleBtn', true); // Botón encendido
         els.qt.style.opacity = '1'; // Frase visible
-        els.qt.textContent = 'Sigue el ritmo, respira, nada más.'; // Frase inicial
+        els.qt.innerHTML = pickFrase('inicio').replace('. ', '.<br>'); // Frase inicial (de llegada)
         }
 
         // Reset indicador nadi al arrancar
