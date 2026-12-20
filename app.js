@@ -1351,7 +1351,8 @@ function openNube() { openReframeOverlay(true); }
 function nubeCalm() {
     _lastReframeData = { structured: true, calm: true, pattern: 'evitación', thought: '',
         opening: '', points: [], closing: '',
-        breath: { technique: 'Respiración coherente', rhythm: '5-5', reason: '' } };
+        breath: { technique: 'Coherencia', rhythm: '5-5', reason: '' },
+        frase: pickFrase('inicio') };   // también aquí, una frase que acompaña (de la colección, sin IA)
     launchBreath('5-5');
 }
 // La nube solo aparece cuando no hay una sesión ni una pantalla «de momento especial» encima
