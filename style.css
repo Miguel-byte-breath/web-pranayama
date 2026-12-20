@@ -1017,13 +1017,15 @@
         /* Modo nube: panel naif que sube desde abajo */
         #reframeOverlay.as-sheet { background: rgba(46,40,36,0.38); justify-content: flex-end; padding: 0;
             backdrop-filter: none; overflow: hidden; }
+        /* Tarjeta flotante cerrada por los cuatro lados, con sombra naif desplazada */
         #reframeOverlay.as-sheet .rf-sheet { display: flex; flex-direction: column; align-items: center; gap: 0;
-            width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-sizing: border-box;
+            width: calc(100% - 20px); max-width: 560px; max-height: calc(92vh - 14px); overflow-y: auto; box-sizing: border-box;
+            margin: 0 auto calc(14px + env(safe-area-inset-bottom, 0px));
             background: radial-gradient(circle at 25% 10%, #fffaf0 0%, #fdf3e1 60%, #f8e9cf 100%);
-            border: 3px solid #4e342e; border-bottom: none; border-radius: 30px 30px 0 0;
-            padding: 8px 20px calc(28px + env(safe-area-inset-bottom, 0px)); color: #4e342e;
+            border: 3px solid #4e342e; border-radius: 30px; box-shadow: 5px 6px 0 rgba(78,52,46,0.85);
+            padding: 8px 20px 22px; color: #4e342e;
             animation: nubeSube 0.35s cubic-bezier(.2,.8,.3,1); }
-        @keyframes nubeSube { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        @keyframes nubeSube { from { transform: translateY(110%); } to { transform: translateY(0); } }
         .as-sheet .rf-sheet-top { display: flex; flex-direction: column; align-items: center; position: relative; width: 100%; }
         .as-sheet .rf-grab { width: 46px; height: 5px; border-radius: 5px; background: #4e342e; opacity: 0.3; margin-bottom: 4px; }
         .as-sheet .rf-mini-cloud { animation: nubeRespira 6s ease-in-out infinite; }
@@ -1042,6 +1044,7 @@
             border-radius: 18px; padding: 8px 14px; font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 0.85rem; color: #4e342e; cursor: pointer; }
         .as-sheet .reframe-checkin { border: 2px solid #4e342e; background: #fffdf8; }
         .as-sheet #reframeMain { max-width: 100% !important; }
+        .as-sheet .rf-sheet > div:last-child { display: none; }   /* espaciador de la pantalla normal */
         .reframe-chip.calm { background: #e0f2f1; }
 
         /* Línea de confianza bajo el botón */
