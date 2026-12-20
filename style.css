@@ -1137,6 +1137,9 @@
             backdrop-filter: none;
         }
         #reframeOverlay .overlay-title { color: #4e342e; }
+        /* Pantalla completa: margen a los lados para que caja, chips y botón no toquen el borde */
+        #reframeOverlay:not(.as-sheet) #reframeMain { padding: 0 18px 30px; box-sizing: border-box; }
+        #reframeOverlay:not(.as-sheet) .overlay-subtitle { padding: 0 18px; }
         #reframeOverlay .overlay-subtitle { color: #6d4c41; }
         #reframeOverlay .rf-back { color: #4e342e !important; font-weight: 800 !important; }
         #reframeOverlay .reframe-textarea { background: #fff; border: 3px solid #4e342e; border-radius: 18px; color: #4e342e; }
@@ -1195,6 +1198,7 @@
         /* Tarjeta flotante cerrada por los cuatro lados, con sombra naif desplazada */
         #reframeOverlay.as-sheet .rf-sheet { display: flex; flex-direction: column; align-items: center; gap: 0;
             width: calc(100% - 20px); max-width: 560px; max-height: calc(92vh - 14px); overflow-y: auto; box-sizing: border-box;
+            max-height: calc(90svh - 14px);   /* svh descuenta las barras del navegador del móvil */
             margin: 0 auto calc(14px + env(safe-area-inset-bottom, 0px));
             background: radial-gradient(circle at 25% 10%, #fffaf0 0%, #fdf3e1 60%, #f8e9cf 100%);
             border: 3px solid #4e342e; border-radius: 30px; box-shadow: 5px 6px 0 rgba(78,52,46,0.85);

@@ -1425,6 +1425,9 @@ function reopenReframeOverlay(cycles) {
         document.querySelectorAll('#reframeCheckin .rf-feel button').forEach(b => b.classList.remove('chosen'));
         document.getElementById('reframeFeelAnswer').innerHTML = '';
         checkin.style.display = 'block';
+        // Si venía de «Solo necesito calmarme» (sin texto), ocultamos caja y chips: solo la pregunta
+        if (_lastReframeData.calm) ['reframeInput', 'reframeChips', 'reframeBtn', 'reframeTrust'].forEach(id => {
+            const el = document.getElementById(id); if (el) el.style.display = 'none'; });
         // En la nube, al volver de respirar solo queda una pregunta: «¿Cómo te has quedado?»
         if (overlay.classList.contains('as-sheet')) document.getElementById('reframeTitle').style.display = 'none';
         overlay.scrollTop = 0;
