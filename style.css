@@ -1290,6 +1290,63 @@
         }
         .app-layout:not(.winter-mode) .top-bar .nadi-info-btn:active { transform: translate(2px,2px); box-shadow: 0 0 0 #4e342e; }
 
+        /* ===================== NIYAMAS · NAIF CÁLIDO (mundo rosa, como su tarjeta del menú) ===================== */
+        body #pildoraOverlay {
+            background:
+                radial-gradient(rgba(78,52,46,0.05) 1px, transparent 1px) 0 0 / 5px 5px,
+                radial-gradient(circle at 20% 8%, #fffdf8 0%, #fdf6ea 45%, #f8ecd6 100%) !important;
+            backdrop-filter: none !important;
+        }
+        #pildoraOverlay .pildora-back { color: #4e342e !important; font-weight: 800 !important; }
+        #pildoraOverlay .pildora-inner { max-width: 460px; padding-top: 70px; }
+        #pildoraOverlay .pildora-serie-tag {
+            color: #4e342e; background: #f4b6c2; border: 2px solid #4e342e; box-shadow: 2px 2px 0 #4e342e;
+            transform: rotate(-2deg); letter-spacing: 0.06em; font-weight: 800; margin-bottom: 22px;
+        }
+        #pildoraOverlay .pildora-loto { width: 92px; height: 74px; opacity: 1; margin-bottom: 10px; }
+        #pildoraOverlay .pildora-loto svg { width: 100%; height: 100%; }
+        #pildoraOverlay .pildora-titulo { color: #4e342e; font-size: 3.2rem; }
+        #pildoraOverlay .pildora-subtitulo { color: #b0566c; font-size: 1.4rem; font-weight: 700; margin-bottom: 26px; }
+        #pildoraOverlay .pildora-cuerpo {
+            background: #fff; border: 2px solid #4e342e; border-radius: 20px; box-shadow: 4px 4px 0 #4e342e;
+            padding: 24px 22px 8px; box-sizing: border-box; color: #4e342e; font-weight: 500;
+            font-size: 1rem; line-height: 1.8; margin-bottom: 34px;
+        }
+        #pildoraOverlay .pildora-cuerpo p { margin: 0 0 18px; }
+        #pildoraOverlay .pildora-cuerpo em, #pildoraOverlay .pildora-cuerpo strong { color: #b0566c; }
+        #pildoraOverlay .pildora-cita {
+            position: relative; background: #fde4ea; border: 2px solid #4e342e; border-left: 2px solid #4e342e;
+            border-radius: 6px 16px 6px 16px; box-shadow: 3px 3px 0 #4e342e; transform: rotate(-1.2deg);
+            color: #4e342e; font-size: 1.35rem; font-weight: 700; padding: 22px 20px 16px; box-sizing: border-box;
+            width: calc(100% - 16px); margin: 0 auto 36px;
+        }
+        #pildoraOverlay .pildora-cita::before {      /* celo */
+            content: ''; position: absolute; top: -12px; left: 50%; width: 74px; height: 20px;
+            transform: translateX(-50%) rotate(3deg); background: rgba(255,236,179,0.85);
+            border: 1px dashed rgba(78,52,46,0.35);
+        }
+        #pildoraOverlay .pildora-practica {
+            background: color-mix(in srgb, #f4b6c2 28%, #fff); border: 2px solid #4e342e; border-radius: 20px;
+            box-shadow: 4px 4px 0 #4e342e; padding: 20px 20px 22px; box-sizing: border-box; margin-bottom: 30px;
+        }
+        #pildoraOverlay .pildora-practica-titulo {
+            font-family: 'Caveat', cursive; font-size: 1.6rem; letter-spacing: 0; text-transform: none;
+            color: #4e342e; margin-bottom: 6px;
+        }
+        #pildoraOverlay .pildora-practica p { color: #4e342e; font-weight: 500; }
+        #pildoraOverlay .pildora-practica-btn {
+            background: #00838f; color: #fff; border: 2px solid #4e342e; box-shadow: 3px 3px 0 #4e342e; font-weight: 800;
+        }
+        #pildoraOverlay .pildora-practica-btn:active { transform: translate(3px,3px); box-shadow: 0 0 0 #4e342e; }
+        #pildoraOverlay .pildora-nav { width: 100%; justify-content: space-between; margin: 0 0 20px; gap: 8px; }
+        #pildoraOverlay .pildora-nav-btn {
+            background: #fff; color: #4e342e; border: 2px solid #4e342e; box-shadow: 2px 2px 0 #4e342e;
+            border-radius: 20px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 0.85rem; padding: 8px 14px;
+        }
+        #pildoraOverlay .pildora-nav-btn:active { transform: translate(2px,2px); box-shadow: 0 0 0 #4e342e; }
+        #pildoraOverlay .pildora-dot { width: 10px; height: 10px; background: #fff; border: 2px solid #4e342e; box-sizing: border-box; }
+        #pildoraOverlay .pildora-dot.active { background: #f4b6c2; transform: scale(1.3); }
+
         /* ===== LA NUBECITA ===== */
         .nube-fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 400;
             background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;

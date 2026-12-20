@@ -1323,7 +1323,7 @@ function nubeCalm() {
 // La nube solo aparece cuando no hay una sesión ni una pantalla «de momento especial» encima
 const NUBE_HIDE_ON = ['reframeOverlay', 'pillOverlay', 'pillEndOverlay', 'psOverlay', 'loadingOverlay', 'guideOverlay',
     'nadiInfoOverlay', 'cycleTargetOverlay', 'focusSessionOverlay', 'focusPadOverlay', 'shareModal',
-    'shareConfigOverlay', 'customOverlay', 'moveNotice'];
+    'shareConfigOverlay', 'customOverlay', 'moveNotice', 'pildoraOverlay'];
 function updateNube() {
     const fab = document.getElementById('nubeFab');
     if (!fab) return;
@@ -2617,7 +2617,7 @@ function navegarNiyama(dir) {
 function renderNiyama() {
     const n = NIYAMAS[currentNiyama];
     if (!n) return;
-    document.getElementById('pildoraSerieTag').textContent = 'Los Niyamas - ' + (currentNiyama + 1) + ' de 5';
+    document.getElementById('pildoraSerieTag').textContent = 'Los Niyamas · ' + (currentNiyama + 1) + ' de 5';
     document.getElementById('pildoraTitulo').textContent = n.nombre;
     document.getElementById('pildoraSubtitulo').textContent = n.subtitulo;
     document.getElementById('pildoraCuerpo').innerHTML = n.cuerpo.map(function(p) { return '<p>' + p + '</p>'; }).join('');
