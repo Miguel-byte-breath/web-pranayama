@@ -188,6 +188,7 @@
 
         .mode-indicator {
             margin-top: 10px;
+            height: 80px; display: flex; align-items: center; justify-content: center;   /* mismo alto con cualquier icono */
             font-size: 2.5rem;
             opacity: 0;
             transform: translateY(-10px);
@@ -229,9 +230,12 @@
         }
 
         /* Indicador nasal Nadi Shodhana — imagen PNG */
+        /* Altura FIJA: las imágenes de Nadi miden distinto (66-78 px) y, al cambiar de fase, movían todo */
         .nadi-img {
-            width: 68px;
-            height: auto;
+            width: auto;
+            height: 76px;
+            max-width: 84px;
+            object-fit: contain;
             display: block;
         }
 
