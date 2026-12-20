@@ -615,6 +615,26 @@
         els.ctx.scale(dpr, dpr);
     }
 
+    // Tren de ritmo: en el móvil en vertical va DEBAJO DE LA ESFERA (lejos de las barras del navegador,
+    // que en algunos móviles tapan el borde inferior); en horizontal y en el PC, abajo como siempre.
+    function placeTrain() {
+        const viz = document.querySelector('.bottom-viz');
+        const stage = document.querySelector('.stage-container');
+        if (!viz || !stage) return;
+        const portrait = window.matchMedia('(max-width: 767px) and (orientation: portrait)').matches;
+        const inStage = viz.parentElement === stage;
+        if (portrait && !inStage) {
+            stage.insertBefore(viz, stage.lastElementChild);   // entre la esfera y la frase
+            viz.classList.add('in-stage');
+        } else if (!portrait && inStage) {
+            stage.parentElement.insertBefore(viz, stage.nextSibling);
+            viz.classList.remove('in-stage');
+        } else return;
+        initCanvas();
+    }
+    placeTrain();
+    window.addEventListener('resize', () => { clearTimeout(placeTrain._t); placeTrain._t = setTimeout(() => { placeTrain(); initCanvas(); }, 150); });
+
     function renderPattern(k) {
         if(!patterns[k]) return;
         els.pat.innerHTML = '';
