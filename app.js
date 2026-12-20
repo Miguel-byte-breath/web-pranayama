@@ -1349,11 +1349,24 @@ function nubeGreeting() {
 function openNube() { openReframeOverlay(true); }
 // «Solo necesito calmarme»: respiración coherente 5-5, sin IA y sin enviar nada
 function nubeCalm() {
+    // Igual que Transforma: primero la tarjeta (qué vas a respirar y con qué frase); empiezas tú. Sin IA.
     _lastReframeData = { structured: true, calm: true, pattern: 'evitación', thought: '',
         opening: '', points: [], closing: '',
-        breath: { technique: 'Coherencia', rhythm: '5-5', reason: '' },
-        frase: pickFrase('inicio') };   // también aquí, una frase que acompaña (de la colección, sin IA)
-    launchBreath('5-5');
+        breath: { key: '5-5', technique: 'Coherencia', rhythm: '5-5',
+                  reason: 'Inhala y exhala al mismo ritmo, sin retener. Es la forma más suave de volver a la calma.' },
+        frase: pickFrase('inicio') };   // de la colección, sin IA
+    document.getElementById('reframeConsent').style.display = 'none';   // no se envía nada: no hace falta permiso
+    document.getElementById('reframeMain').style.display = 'flex';
+    const rfLabel = document.querySelector('#reframeResult .reframe-label');
+    if (rfLabel) rfLabel.textContent = '✦ Un momento de calma';
+    document.getElementById('reframeText').innerHTML = renderStructuredReframe(_lastReframeData);
+    document.getElementById('reframeResult').classList.add('visible');
+    document.getElementById('reframeError').classList.remove('visible');
+    ['reframeInput', 'reframeBtn', 'reframeChips', 'reframeTrust', 'reframeShareBtn', 'reframeDownloadBtn', 'reframeCheckin']
+        .forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
+    const nb = document.getElementById('reframeNewBtn'); if (nb) { nb.textContent = '✍️ Prefiero escribir lo que siento'; nb.style.display = 'block'; }
+    const res = document.getElementById('reframeResult');
+    if (res && res.scrollIntoView) res.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 // La nube solo aparece cuando no hay una sesión ni una pantalla «de momento especial» encima
 const NUBE_HIDE_ON = ['reframeOverlay', 'pillOverlay', 'pillEndOverlay', 'psOverlay', 'loadingOverlay', 'guideOverlay',
@@ -1720,6 +1733,7 @@ async function reframeThought() {
         btn.style.display = 'none';
         document.getElementById('reframeChips').style.display = 'none';
         document.getElementById('reframeTrust').style.display = 'none';
+        newBtn.textContent = '→ Transformar otro pensamiento';
         newBtn.style.display = 'block';
         // En crisis no se ofrece compartir: el foco es pedir ayuda
         document.getElementById('reframeShareBtn').style.display = data.crisis ? 'none' : 'block';
