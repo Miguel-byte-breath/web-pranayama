@@ -29,8 +29,13 @@
   "categories": ["health", "lifestyle"],
   "related_applications": [
     {
+      "platform": "play",
+      "id": "app.vercel.web_pranayama.twa",
+      "url": "https://play.google.com/store/apps/details?id=app.vercel.web_pranayama.twa"
+    },
+    {
       "platform": "webapp",
-      "url": "https://web-pranayama.vercel.app/manifest.json"
+      "url": "https://respirabien.app/manifest.json"
     }
   ],
   "icons": [

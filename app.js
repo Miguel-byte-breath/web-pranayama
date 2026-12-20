@@ -125,10 +125,26 @@
     let deferredPrompt;
     const installBtn = document.getElementById('installBtn');
 
+    // ¿Está ya la app de Google Play en este móvil? (Chrome Android, vía related_applications del manifest).
+    // Si lo está, no ofrecemos instalar la versión del navegador: evita tener dos «Respira».
+    let playAppInstalled = false;
+    (async () => {
+        try {
+            if (!navigator.getInstalledRelatedApps) return;
+            const apps = await navigator.getInstalledRelatedApps();
+            playAppInstalled = apps.some(a => a.platform === 'play');
+            if (playAppInstalled) {
+                installBtn.style.display = 'none';
+                const pe = document.getElementById('pillEndInstall');
+                if (pe) pe.style.display = 'none';
+            }
+        } catch (e) {}
+    })();
+
     window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
-        installBtn.style.display = 'flex';
+        if (!playAppInstalled) installBtn.style.display = 'flex';
     });
 
     // Cuando el sistema confirma la instalación, guardamos el flag
@@ -139,6 +155,10 @@
     });
 
     async function installApp() {
+        if (playAppInstalled) {
+            alert('Ya tienes Respira de Google Play en este móvil 🌿\nÁbrela desde tu pantalla de inicio.');
+            return;
+        }
         const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
                       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         if (isIOS) {
@@ -1096,7 +1116,7 @@
     // --- CIERRE DE PÍLDORA ---
     function isAppInstalled() {
         return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
-            || localStorage.getItem('respira_installed') === '1';
+            || playAppInstalled || localStorage.getItem('respira_installed') === '1';
     }
     function openPillEnd(cycles) {
         const info = window._pillInfo || { phases: patterns['pill'] || [] };
