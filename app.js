@@ -597,7 +597,7 @@
     function start(k) {
         state.fromPill = (k === 'pill');
         const stopBtn = document.getElementById('stopBtn');
-        if (stopBtn) stopBtn.textContent = state.fromPill ? 'Terminar' : '← Volver';
+        if (stopBtn) stopBtn.textContent = (state.fromPill || _fromReframe) ? 'Terminar' : '← Volver';   // «Terminar» si al acabar hay algo más
         if(!prepareData(k)) {
             alert('Error: Patrón no encontrado');
             return;
@@ -1231,7 +1231,15 @@ function reframeAsText(d) {
     if (d.opening) lines.push(d.opening);
     if (d.points && d.points.length) d.points.forEach(p => lines.push('• ' + p));
     if (d.closing) lines.push('\n' + d.closing);
-    if (d.breath && d.breath.technique) lines.push('\n🌬 ' + d.breath.technique + ' · ' + d.breath.rhythm);
+    if (d.breath && d.breath.technique) {
+        lines.push('\n🌬 ' + d.breath.technique + ' · ' + d.breath.rhythm);
+        // Enlace a la misma respiración (píldora sin nombre) para repetirla o regalarla
+        try {
+            const key = BREATH_PATTERN_MAP[d.pattern] || 'box';
+            const p = ({ box: '4-4-4-4' })[key] || key;
+            lines.push('Respíralo aquí: ' + pillShareInfo(p, 'Amigo').finalUrl);
+        } catch (e) {}
+    }
     return lines.join('\n').replace(/\*([^*]+)\*/g, '$1');   // sin los asteriscos de la cursiva
 }
 
