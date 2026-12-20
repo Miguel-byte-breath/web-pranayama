@@ -525,8 +525,19 @@
         els.ctx.clearRect(0, 0, w, h);
         const centerX = w / 2;
         const trackY = h / 2;
-        const trackH = 14;
+        // --- TREN DE RITMO EN OLA: sube al inhalar, arriba al mantener, baja al exhalar, abajo en la pausa ---
+        const amp = Math.min(22, h * 0.3);
+        const yHigh = trackY - amp, yLow = trackY + amp;
+        const easeIO = f => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, f)))) / 2;
+        const waveY = (phase, f) => {
+            if (phase.y === 'rise') return yLow + (yHigh - yLow) * easeIO(f);
+            if (phase.y === 'fall') return yHigh + (yLow - yHigh) * easeIO(f);
+            if (phase.y === 'holdhigh') return yHigh;
+            if (phase.y === 'holdlow') return yLow;
+            return trackY;
+        };
         const pxPerSec = (w / 7) / state.tempo;
+        const INK = 'rgba(78,52,46,0.55)';
         for(let c = cycleCountVisual - 1; c <= cycleCountVisual + 1; c++) {
             const cycleStartTime = c * totalCycleDur;
             state.data.forEach(phase => {
@@ -535,33 +546,49 @@
                 const xStart = centerX + (pStartAbs - elapsed) * pxPerSec;
                 const xEnd = centerX + (pEndAbs - elapsed) * pxPerSec;
                 if(xEnd < 0 || xStart > w) return;
-                els.ctx.fillStyle = phase.c;
-                els.ctx.fillRect(xStart, trackY - trackH/2, xEnd - xStart, trackH);
-                els.ctx.strokeStyle = 'rgba(255,255,255,0.9)';
-                els.ctx.lineWidth = 2;
-                for(let b = 0; b <= phase.b; b++) {
-                    const beatTimeAbs = pStartAbs + b * state.tempo;
-                    const markX = centerX + (beatTimeAbs - elapsed) * pxPerSec;
+                const dur = Math.max(0.001, phase.end - phase.start);
+                const steps = Math.max(2, Math.ceil((xEnd - xStart) / 3));
+                const trace = () => {
                     els.ctx.beginPath();
-                    els.ctx.moveTo(markX, trackY - trackH - 2);
-                    els.ctx.lineTo(markX, trackY + trackH + 2);
-                    els.ctx.stroke();
+                    for (let i = 0; i <= steps; i++) {
+                        const f = i / steps;
+                        const x = xStart + (xEnd - xStart) * f;
+                        const y = waveY(phase, f);
+                        if (i === 0) els.ctx.moveTo(x, y); else els.ctx.lineTo(x, y);
+                    }
+                };
+                els.ctx.lineCap = 'round'; els.ctx.lineJoin = 'round';
+                trace(); els.ctx.strokeStyle = phase.c; els.ctx.lineWidth = 7; els.ctx.stroke();      // tramo de color
+                trace(); els.ctx.strokeStyle = INK; els.ctx.lineWidth = 1.6; els.ctx.stroke();        // hilo de tinta
+                // un puntito por cada tiempo
+                els.ctx.fillStyle = INK;
+                for(let b = 0; b <= phase.b; b++) {
+                    const tRel = (b * state.tempo) / dur;
+                    const markX = xStart + (xEnd - xStart) * Math.min(1, tRel);
+                    els.ctx.beginPath();
+                    els.ctx.arc(markX, waveY(phase, tRel), 1.8, 0, Math.PI * 2);
+                    els.ctx.fill();
                 }
             });
         }
+        // Marcador: línea de puntos vertical y punto blanco a la altura de la ola
+        let markerY = trackY;
+        const tInCycle = ((elapsed % totalCycleDur) + totalCycleDur) % totalCycleDur;
+        const cur = state.data.find(p => tInCycle >= p.start && tInCycle < p.end) || state.data[0];
+        if (cur) markerY = waveY(cur, (tInCycle - cur.start) / Math.max(0.001, cur.end - cur.start));
+        els.ctx.save();
+        els.ctx.setLineDash([3, 4]);
+        els.ctx.strokeStyle = 'rgba(78,52,46,0.3)';
+        els.ctx.lineWidth = 1.2;
+        els.ctx.beginPath(); els.ctx.moveTo(centerX, 2); els.ctx.lineTo(centerX, h - 2); els.ctx.stroke();
+        els.ctx.restore();
         els.ctx.beginPath();
         els.ctx.fillStyle = '#FFFFFF';
-        els.ctx.arc(centerX, trackY, 9, 0, Math.PI * 2);
+        els.ctx.arc(centerX, markerY, 8, 0, Math.PI * 2);
         els.ctx.fill();
-        els.ctx.strokeStyle = 'rgba(0,0,0,0.1)';
-        els.ctx.lineWidth = 1;
+        els.ctx.strokeStyle = '#4e342e';
+        els.ctx.lineWidth = 2.4;
         els.ctx.stroke();
-        els.ctx.beginPath();
-        els.ctx.fillStyle = '#37474f';
-        els.ctx.moveTo(centerX - 6, trackY - 25);
-        els.ctx.lineTo(centerX + 6, trackY - 25);
-        els.ctx.lineTo(centerX, trackY - 15);
-        els.ctx.fill();
         requestAnimationFrame(draw);
     }
 
