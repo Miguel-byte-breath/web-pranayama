@@ -668,7 +668,7 @@
     function start(k) {
         state.fromPill = (k === 'pill');
         const stopBtn = document.getElementById('stopBtn');
-        if (stopBtn) stopBtn.textContent = (state.fromPill || _fromReframe) ? 'Terminar' : '← Volver';   // «Terminar» si al acabar hay algo más
+        if (stopBtn) stopBtn.textContent = (state.fromPill || _fromReframe || (typeof _fromNiyama !== 'undefined' && _fromNiyama)) ? 'Terminar' : '← Volver';   // «Terminar» si al acabar hay algo más
         if(!prepareData(k)) {
             alert('Error: Patrón no encontrado');
             return;
@@ -763,6 +763,9 @@
         } else if (_fromReframe) {
             _fromReframe = false;
             reopenReframeOverlay(pillCycles);
+        } else if (typeof _fromNiyama !== 'undefined' && _fromNiyama) {
+            _fromNiyama = false;
+            openPildoraOverlay(currentNiyama);   // de vuelta a la lección
         } else {
             // Volver al overlay de Respiración
             openBreathingOverlay();
@@ -2539,6 +2542,23 @@ const NIYAMAS = [
 ];
 
 let currentNiyama = 0;
+// Práctica concreta de cada Niyama: patrón y rondas (null = la persona elige)
+const NIYAMA_PRACTICA = [
+    { p: '4-7-8b', c: 3, txt: 'Respirar 4-7-8 · 3 rondas →' },      // Saucha
+    { p: 'box',    c: 8, txt: 'Respirar cuadrada · 2 min →' },      // Santosha
+    { p: '4-7-8b', c: 5, txt: 'Respirar 4-7-8 · 5 rondas →' },      // Tapas
+    null,                                                          // Svadhyaya: elegir
+    { p: '4-7-8b', c: 3, txt: 'Respirar 4-7-8 · 3 rondas →' },      // Ishvara Pranidhana
+];
+let _fromNiyama = false;
+function practicarNiyama() {
+    const pr = NIYAMA_PRACTICA[currentNiyama];
+    closePildoraOverlay();
+    if (!pr) { openBreathingOverlay(); return; }
+    _fromNiyama = true;
+    start(pr.p);
+    setTimeout(() => { try { setCycleTarget(pr.c); } catch (e) {} }, 250);   // tras el reinicio que hace start()
+}
 
 function openPildoraOverlay(index) {
     currentNiyama = (index === undefined ? 0 : index);
@@ -2562,6 +2582,8 @@ function renderNiyama() {
     document.getElementById('pildoraCuerpo').innerHTML = n.cuerpo.map(function(p) { return '<p>' + p + '</p>'; }).join('');
     document.getElementById('pildoraCita').innerHTML = n.cita;
     document.getElementById('pildoraPractica').innerHTML = n.practica;
+    const prBtn = document.getElementById('pildoraPracticaBtn');
+    if (prBtn) prBtn.textContent = (NIYAMA_PRACTICA[currentNiyama] || { txt: 'Elegir mi respiración →' }).txt;
 
     var dots = '';
     for (var i = 0; i < NIYAMAS.length; i++) {

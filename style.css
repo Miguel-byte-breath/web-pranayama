@@ -1040,7 +1040,9 @@
         #selectionMenu .action-btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 #4e342e; }
         #selectionMenu .action-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 #4e342e; }
         #selectionMenu .menu-actions { margin-bottom: 20px; }
-        #selectionMenu .menu-grid { gap: 13px; padding: 4px 10px 96px 4px; max-height: 62vh; position: relative; z-index: 2; }   /* al final, sitio para la nube */
+        /* Lista anclada arriba y terminando antes de la «zona de la nube» (abajo a la derecha) */
+        #selectionMenu { justify-content: flex-start; padding-top: max(26px, 4vh); }
+        #selectionMenu .menu-grid { gap: 13px; padding: 4px 10px 14px 4px; max-height: calc(100svh - max(26px, 4vh) - 250px); position: relative; z-index: 2; }
         #selectionMenu .menu-card.naif {
             display: flex; align-items: center; gap: 14px;
             background: color-mix(in srgb, var(--tint) 14%, #fff) !important;
