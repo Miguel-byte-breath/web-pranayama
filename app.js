@@ -1426,6 +1426,7 @@ function resetReframe() {
     document.getElementById('reframeTitle').style.display = '';
     document.getElementById('reframeChips').style.display = '';
     document.getElementById('reframeTrust').style.display = '';
+    const _os = document.getElementById('reframeOpenSaved'); if (_os) _os.style.display = '';
     document.getElementById('reframeInput').focus();
 }
 
@@ -1748,6 +1749,85 @@ async function reframeThought() {
     } finally {
         spinner.classList.remove('visible');
     }
+}
+
+// --- ABRIR UNA REFLEXIÓN GUARDADA (.txt de «⬇ Guardar») ---
+// Se lee en el propio dispositivo: no se sube a ningún sitio ni se usa la IA.
+const RHYTHM_TO_KEY = { '4-4-4-4': 'box', '4-7-8': '4-7-8b', '4-7-8b': '4-7-8b', '4-4-6-2': '4-4-6-2', '5-5': '5-5', '4-2-4': 'nadi', '4-4-4': 'nadi' };
+const KEY_TO_NAME = { 'box': ['Cuadrada · Enfoque', '4-4-4-4'], '4-7-8b': ['Pausa relajante', '4-7-8'], '4-4-6-2': ['Relax profundo', '4-4-6-2'], '5-5': ['Coherencia', '5-5'], 'nadi': ['Nadi Shodhana', '4-2-4'] };
+
+function parseSavedReframe(text) {
+    const L = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
+    if (!/^Respira\b/.test(L[0] || '')) return null;
+    const iThought = L.indexOf('Lo que escribí:'), iNew = L.indexOf('Nueva perspectiva:');
+    if (iNew < 0) return null;
+    let iEnd = L.findIndex((l, i) => i > iNew && l.trim() === '—'); if (iEnd < 0) iEnd = L.length;
+    const d = { structured: true, saved: true, fecha: (L[1] || '').trim(), pattern: '', opening: '', points: [], closing: '', breath: null, frase: '',
+                thought: iThought >= 0 ? L.slice(iThought + 1, iNew).join('\n').trim() : '' };
+    const before = [], after = [];
+    let seenBreath = false;
+    for (const raw of L.slice(iNew + 1, iEnd)) {
+        const l = raw.trim();
+        let m;
+        if (!l || /^Respíralo aquí:/i.test(l)) continue;
+        if (l.startsWith('🌬')) {
+            const body = l.replace(/^🌬\s*/, ''); const k = body.lastIndexOf(' · ');
+            const technique = k > 0 ? body.slice(0, k).trim() : body, rhythm = k > 0 ? body.slice(k + 3).trim() : '';
+            let key = RHYTHM_TO_KEY[rhythm] || Object.keys(KEY_TO_NAME).find(x => KEY_TO_NAME[x][0] === technique) || 'box';
+            d.breath = { key, technique: KEY_TO_NAME[key][0], rhythm: KEY_TO_NAME[key][1], reason: '' };
+            seenBreath = true; continue;
+        }
+        if ((m = l.match(/^«(.+)»$/))) { d.frase = m[1]; continue; }
+        if ((m = l.match(/^Después de respirar: me he quedado (\w+)/))) { d.checkinPrev = m[1]; continue; }
+        (seenBreath ? after : before).push(l);
+    }
+    // Antes de la respiración: apertura, viñetas «• » y cierre
+    let i = 0;
+    if (before[i] && !before[i].startsWith('• ')) d.opening = before[i++];
+    while (before[i] && before[i].startsWith('• ')) d.points.push(before[i++].slice(2));
+    d.closing = before.slice(i).join(' ');
+    if (!d.opening && !d.points.length && !d.breath) return null;
+    if (!d.opening && !d.points.length) d.calm = true;
+    if (d.breath && !d.frase) d.frase = pickFrase('medio');   // archivos de antes de tener frase: le ponemos una de la colección
+    return d;
+}
+
+function openSavedReframe(input) {
+    const file = input.files && input.files[0];
+    input.value = '';                                  // para poder abrir el mismo archivo otra vez
+    if (!file) return;
+    const errorEl = document.getElementById('reframeError');
+    const fail = msg => {
+        document.getElementById('reframeConsent').style.display = 'none';
+        document.getElementById('reframeMain').style.display = 'flex';
+        errorEl.textContent = msg; errorEl.classList.add('visible');
+    };
+    if (file.size > 60000) { fail('Ese archivo es demasiado grande para ser una reflexión de Respira.'); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+        const d = parseSavedReframe(String(reader.result || ''));
+        if (!d) { fail('Este archivo no parece una reflexión guardada con Respira. Busca uno que empiece por «respira-».'); return; }
+        _lastReframeData = d;
+        document.getElementById('reframeConsent').style.display = 'none';   // leer un archivo propio no envía nada
+        document.getElementById('reframeMain').style.display = 'flex';
+        const rfLabel = document.querySelector('#reframeResult .reframe-label');
+        if (rfLabel) rfLabel.textContent = '✦ Tu reflexión' + (d.fecha ? ' · ' + d.fecha : '');
+        let html = '';
+        if (d.thought) html += `<div class="rf-saved-thought"><span>Lo que escribiste</span><p>${escapeHtml(d.thought).replace(/\n/g, '<br>')}</p></div>`;
+        html += renderStructuredReframe(d);
+        document.getElementById('reframeText').innerHTML = html;
+        document.getElementById('reframeResult').classList.add('visible');
+        errorEl.classList.remove('visible');
+        ['reframeInput', 'reframeBtn', 'reframeChips', 'reframeTrust', 'reframeCheckin', 'reframeOpenSaved']
+            .forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
+        const nb = document.getElementById('reframeNewBtn'); if (nb) { nb.textContent = '✍️ Escribir algo nuevo'; nb.style.display = 'block'; }
+        document.getElementById('reframeShareBtn').style.display = d.calm ? 'none' : 'block';
+        document.getElementById('reframeDownloadBtn').style.display = 'none';   // ya lo tienes guardado
+        const res = document.getElementById('reframeResult');
+        if (res && res.scrollIntoView) res.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    };
+    reader.onerror = () => fail('No he podido leer ese archivo.');
+    reader.readAsText(file, 'utf-8');
 }
 
 // --- LÓGICA DEFINITIVA PAISAJE SONORO ---

@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.56">
+    <link rel="stylesheet" href="style.css?v=3.0.57">
 </head>
 <body>
 
@@ -790,6 +790,7 @@
         <button id="reframeConsentBtn" class="reframe-consent-btn" disabled onclick="acceptReframeConsent()">Acepto y continúo</button>
         <button class="reframe-consent-no" onclick="closeReframeOverlay()">Ahora no</button>
         <button class="reframe-consent-calm" onclick="nubeCalm()">🌬️ Solo quiero respirar un momento (sin IA)</button>
+        <button type="button" class="reframe-open-saved in-consent" onclick="document.getElementById('reframeFile').click()">📂 Abrir una reflexión guardada</button>
         <a class="reframe-consent-link" href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>
     </div>
 
@@ -833,6 +834,8 @@
             Respira no guarda lo que escribes · No sustituye la ayuda profesional<br>
             <span>Permiso activo · <a href="#" onclick="revokeReframeConsent(event)">Retirar</a> · <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></span>
         </p>
+        <button type="button" class="reframe-open-saved" id="reframeOpenSaved" onclick="document.getElementById('reframeFile').click()">📂 Abrir una reflexión guardada</button>
+        <input type="file" id="reframeFile" accept=".txt,text/plain" style="display:none;" onchange="openSavedReframe(this)">
 
         <div class="reframe-spinner" id="reframeSpinner"></div>
         <div class="reframe-error" id="reframeError">Algo ha ido mal. Comprueba tu conexión e inténtalo de nuevo.</div>
@@ -874,5 +877,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.56" defer></script>
+<script src="app.js?v=3.0.57" defer></script>
 
