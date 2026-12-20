@@ -1065,6 +1065,42 @@
         }
         #selectionMenu .menu-grid { padding-top: 14px; }   /* sitio para la pegatina */
 
+        /* ================ ELEGIR RESPIRACIÓN · NAIF CÁLIDO ================ */
+        body #breathingOverlay {   /* «body» para ganar a la regla antigua de más abajo */
+            background:
+                radial-gradient(rgba(78,52,46,0.05) 1px, transparent 1px) 0 0 / 5px 5px,
+                radial-gradient(circle at 20% 8%, #fffdf8 0%, #fdf6ea 45%, #f8ecd6 100%);
+            backdrop-filter: none; color: #4e342e;
+        }
+        #breathingOverlay .breathing-hero { background: none; padding: 50px 18px 6px; margin-bottom: 4px; }
+        #breathingOverlay .br-back { position: absolute; top: 14px; left: 12px; background: none; border: none; color: #4e342e;
+            font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 0.95rem; cursor: pointer; padding: 6px 8px; }
+        #breathingOverlay .br-info { position: absolute; top: 12px; right: 14px; width: 34px; height: 34px; border-radius: 50%;
+            background: #fff; border: 2px solid #4e342e; box-shadow: 2px 2px 0 #4e342e; color: #4e342e; font-family: 'Caveat', cursive;
+            font-weight: 700; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+        #breathingOverlay .br-ilus-box { width: 100%; max-width: 420px; border: 2.5px solid #4e342e; border-radius: 22px;
+            box-shadow: 4px 4px 0 #4e342e; background: linear-gradient(180deg, #fffaf0 0%, #e8f3e6 100%); overflow: hidden; }
+        #breathingOverlay .br-ilus { display: block; width: 100%; height: clamp(96px, 16vh, 140px); }
+        #breathingOverlay .breathing-hero h2 { color: #4e342e; font-size: clamp(2rem, 6vw, 2.5rem); margin: 10px 0 0; }
+        #breathingOverlay .breathing-hero p { color: #6d4c41; opacity: 0.85; }
+        #breathingOverlay .breathing-cards { gap: 12px; padding: 8px 18px 40px; }
+        #breathingOverlay .br-specials { display: flex; gap: 10px; }
+        #breathingOverlay .breathing-card {
+            background: #fff !important; backdrop-filter: none; border: 2.5px solid #4e342e !important; border-radius: 18px;
+            box-shadow: 3px 3px 0 #4e342e; transition: transform 0.15s ease, box-shadow 0.15s ease; color: #4e342e;
+        }
+        #breathingOverlay .breathing-card:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 #4e342e; }
+        #breathingOverlay .breathing-card:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 #4e342e; }
+        #breathingOverlay .br-special { flex: 1; text-align: center; padding: 10px 4px; font-family: 'Manrope', sans-serif;
+            font-weight: 800; font-size: 0.8rem; line-height: 1.2; background: color-mix(in srgb, var(--tint) 35%, #fff) !important; }
+        #breathingOverlay .br-special span { display: block; font-size: 1.5rem; margin-bottom: 3px; }
+        #breathingOverlay .br-pattern { padding: 12px 14px; }
+        #breathingOverlay .br-pattern h3 { color: #4e342e; font-weight: 800; font-size: 1rem; margin: 0 0 6px; }
+        #breathingOverlay .br-pattern p { color: #6d4c41; font-size: 0.8rem; margin: 6px 0 0; }
+        #breathingOverlay .br-phases { display: flex; flex-wrap: wrap; gap: 5px; }
+        #breathingOverlay .br-phases span { border: 2px solid #4e342e; border-radius: 12px; padding: 2px 9px;
+            font-family: 'Manrope', sans-serif; font-size: 0.74rem; font-weight: 800; color: #4e342e; }
+
         /* ===== LA NUBECITA ===== */
         .nube-fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 400;
             background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;

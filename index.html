@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.37">
+    <link rel="stylesheet" href="style.css?v=3.0.38">
 </head>
 <body>
 
@@ -305,43 +305,50 @@
 <div id="breathingOverlay">
     <!-- Cabecera fija — nunca hace scroll -->
     <div class="breathing-hero">
-        <button onclick="closeBreathingOverlay()" style="position:absolute;top:14px;left:14px;background:none;border:none;color:var(--accent);font-family:'Manrope',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;padding:6px 10px;z-index:10;">← Menú</button>
-        <button onclick="document.getElementById('guideOverlay').style.display='flex'" style="position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.9);border:1px solid rgba(76,175,80,0.3);color:var(--primary);font-family:'Manrope',sans-serif;font-weight:800;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(76,175,80,0.15);transition:all 0.3s ease;z-index:10;">i</button>
-        <img src="./pranayama.jpg" alt="Pranayama">
+        <button class="br-back" onclick="closeBreathingOverlay()">← Menú</button>
+        <button class="br-info" onclick="document.getElementById('guideOverlay').style.display='flex'" aria-label="Guía">i</button>
+        <div class="br-ilus-box">
+        <svg class="br-ilus" viewBox="0 0 300 120" aria-hidden="true">
+            <circle cx="150" cy="40" r="18" fill="#ffd166" stroke="#4e342e" stroke-width="2.6"/>
+            <g stroke="#4e342e" stroke-width="2.2" stroke-linecap="round"><path d="M176 40 L185 40"/><path d="M173 27 L180 23"/><path d="M163 17 L168 10"/><path d="M150 14 L150 5"/><path d="M137 17 L132 10"/><path d="M127 27 L120 23"/><path d="M124 40 L115 40"/></g>
+            <path d="M150 96 C130 90 117 74 123 60 C135 64 145 76 150 96 Z M150 96 C170 90 183 74 177 60 C165 64 155 76 150 96 Z" fill="#a5d6a7" stroke="#4e342e" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M150 96 C140 82 141 66 150 56 C159 66 160 82 150 96 Z" fill="#fffaf0" stroke="#4e342e" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M150 96 C125 100 103 90 97 78 C115 76 135 84 150 96 Z M150 96 C175 100 197 90 203 78 C185 76 165 84 150 96 Z" fill="#c8e6c9" stroke="#4e342e" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M58 108 q23 -6 46 0 t46 0 t46 0 t46 0" fill="none" stroke="#4e342e" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+            <path d="M60 38 q4 -6 10 -4 q-2 6 -10 4z M236 30 q5 -5 10 -2 q-3 6 -10 2z" fill="#a5d6a7" stroke="#4e342e" stroke-width="1.6"/>
+        </svg>
+        </div>
         <h2>Respiración</h2>
-        <p>Elige tu patrón · cada respiración es un nuevo comienzo</p>
+        <p>Cada respiración es un nuevo comienzo</p>
     </div>
     <!-- Fichas con scroll -->
     <div class="breathing-scroll-inner">
     <div class="breathing-scroll-container">
     <div class="breathing-cards">
-        <div class="breathing-card soundscape-breathing" onclick="closeBreathingOverlay(); openSoundscapeSettings(true);">
-            <h3>❄️ Paisaje Sonoro</h3>
-            <p>Modo inmersivo con música</p>
+        <div class="br-specials">
+            <div class="breathing-card br-special" style="--tint:#90caf9" onclick="closeBreathingOverlay(); openSoundscapeSettings(true);"><span>❄️</span>Paisaje sonoro</div>
+            <div class="breathing-card br-special" style="--tint:#c5b3e6" onclick="closeBreathingOverlay(); openCustomModal();"><span>🎨</span>Personalizado</div>
+            <div class="breathing-card br-special" style="--tint:#a5d6a7" onclick="closeBreathingOverlay(); start('nadi');"><span>🫁</span>Nadi Shodhana</div>
         </div>
-        <div class="breathing-card custom-breathing" onclick="closeBreathingOverlay(); openCustomModal();">
-            <h3>🎨 Crear Personalizado</h3>
-            <p>Define tus tiempos (ej: 4-7-8b)</p>
-        </div>
-        <div class="breathing-card nadi-breathing" onclick="closeBreathingOverlay(); start('nadi');">
-            <h3>🫁 Alterna · Nadi Shodhana</h3>
-            <p>Respiración nasal alterna (4-2-4)</p>
-        </div>
-        <div class="breathing-card" onclick="closeBreathingOverlay(); start('4-4-6-2');">
-            <h3>4-4-6-2 · Relax Profundo</h3>
+        <div class="breathing-card br-pattern" onclick="closeBreathingOverlay(); start('4-4-6-2');">
+            <h3>Relax profundo</h3>
+            <div class="br-phases"><span style="background:#a5d6a7">Inhala 4</span><span style="background:#ffcc80">Mantén 4</span><span style="background:#90caf9">Exhala 6</span><span style="background:#e0e0e0">Pausa 2</span></div>
             <p>Baja pulsaciones rápidamente</p>
         </div>
-        <div class="breathing-card" onclick="closeBreathingOverlay(); start('4-7-8b');">
-            <h3>4-7-8b · Relaxing Break</h3>
-            <p>Relájate</p>
+        <div class="breathing-card br-pattern" onclick="closeBreathingOverlay(); start('4-7-8b');">
+            <h3>Pausa relajante</h3>
+            <div class="br-phases"><span style="background:#a5d6a7">Inhala 4</span><span style="background:#ffcc80">Mantén 7</span><span style="background:#90caf9">Exhala 8</span></div>
+            <p>Relájate · exhala por la boca</p>
         </div>
-        <div class="breathing-card" onclick="closeBreathingOverlay(); start('box');">
+        <div class="breathing-card br-pattern" onclick="closeBreathingOverlay(); start('box');">
             <h3>Cuadrada · Enfoque</h3>
-            <p>Box Breathing (4-4-4-4)</p>
+            <div class="br-phases"><span style="background:#a5d6a7">Inhala 4</span><span style="background:#ffcc80">Mantén 4</span><span style="background:#90caf9">Exhala 4</span><span style="background:#e0e0e0">Pausa 4</span></div>
+            <p>Box breathing · calma y concentración</p>
         </div>
-        <div class="breathing-card" onclick="closeBreathingOverlay(); start('5-5');">
-            <h3>5-5 · Coherencia</h3>
-            <p>Equilibrio total (In 5, Ex 5)</p>
+        <div class="breathing-card br-pattern" onclick="closeBreathingOverlay(); start('5-5');">
+            <h3>Coherencia</h3>
+            <div class="br-phases"><span style="background:#a5d6a7">Inhala 5</span><span style="background:#90caf9">Exhala 5</span></div>
+            <p>Equilibrio total</p>
         </div>
     </div>
     </div>
@@ -858,5 +865,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.37" defer></script>
+<script src="app.js?v=3.0.38" defer></script>
 
