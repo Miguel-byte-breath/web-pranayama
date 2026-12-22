@@ -1447,6 +1447,25 @@
         #reframeOverlay .rf-saved-thought span { display: block; font-family: 'Manrope', sans-serif; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #8d6e63; margin-bottom: 4px; }
         #reframeOverlay .rf-saved-thought p { margin: 0; font-family: 'Manrope', sans-serif; font-size: 0.92rem; color: #4e342e; line-height: 1.55; }
 
+        /* ===================== CIELO DE HOY (franja de la pantalla principal) ===================== */
+        #selectionMenu .cielo { width: calc(100% - 40px); max-width: 420px; margin: 0 auto 2px; font-family: 'Manrope', sans-serif; color: #4e342e; position: relative; z-index: 20; }
+        #selectionMenu .cielo-row { display: flex; justify-content: space-between; align-items: center; }
+        #selectionMenu .cielo-it { display: flex; align-items: center; gap: 7px; background: none; border: 0; padding: 2px; cursor: pointer; color: #4e342e; -webkit-tap-highlight-color: transparent; }
+        #selectionMenu .cielo-it:active { transform: scale(0.96); }
+        #selectionMenu .cielo-nm { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.15rem; line-height: 1; }
+        #selectionMenu .cielo-hr { font-weight: 700; font-size: 0.76rem; line-height: 1.15; text-align: left; white-space: nowrap; }
+        #selectionMenu .cielo-f { font-size: 0.72rem; color: #8d6e63; font-weight: 600; text-align: center; margin-top: 1px; }
+        #selectionMenu .cielo-f::first-letter { text-transform: uppercase; }
+        #selectionMenu .cielo-f b { color: #4e342e; }
+        #selectionMenu .cielo-pin { background: none; border: 0; padding: 2px 3px; margin-left: 1px; vertical-align: -4px; cursor: pointer; }
+        #selectionMenu .cielo-pin:active { transform: scale(0.9); }
+        #selectionMenu .cielo-frase { position: absolute; left: 50%; top: calc(100% + 6px); transform: translate(-50%, -4px); width: max-content; max-width: min(320px, calc(100vw - 40px)); z-index: 5; pointer-events: none;
+            font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.1rem; line-height: 1.2; color: #4e342e; text-align: center; background: #fffdf8; border: 2px solid #4e342e; box-shadow: 2px 2px 0 #4e342e; border-radius: 14px; padding: 5px 12px; opacity: 0; transition: opacity .3s ease, transform .3s ease; }
+        #selectionMenu .cielo-frase.show { opacity: 1; transform: translate(-50%, 0); }
+        #selectionMenu .cielo + .menu-title { margin-top: 4px; }
+        /* La franja ocupa ~70 px: la lista de tarjetas termina antes, para no meterse bajo la nube */
+        #selectionMenu .menu-grid { max-height: calc(100svh - max(26px, 4vh) - 320px) !important; }
+
         /* ===== LA NUBECITA ===== */
         .nube-fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 400;
             background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
