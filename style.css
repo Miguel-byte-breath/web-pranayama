@@ -3441,3 +3441,53 @@
         .move-notice-go { flex: 1; text-align: center; text-decoration: none; font-weight: 800; color: #4e342e; background: #c5e1a5;
             border: 3px solid #4e342e; border-radius: 999px; padding: 9px 12px; }
         .move-notice-later { background: none; border: none; font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.3rem; color: #8d6e63; cursor: pointer; }
+
+        /* ===================== PANTALLA GRANDE: ordenador y tablet (el móvil no cambia) ===================== */
+        @media (min-width: 1000px) and (min-height: 560px) and (orientation: landscape) {
+          #selectionMenu .home-bento { max-width: 1100px; width: calc(100% - 80px); display: grid; grid-template-columns: minmax(300px, 1fr) 2.1fr; gap: 20px; align-items: stretch;
+             max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; padding: 16px 8px 10px; }
+          #selectionMenu .hb-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; align-content: center; padding: 26px 22px 18px; gap: 10px; }
+          #selectionMenu .hb-sph { width: 150px; height: 150px; margin: 18px 0 14px; }
+          #selectionMenu .hb-sph span { font-size: 1.7rem; }
+          #selectionMenu .hb-hero h3 { font-size: 1.6rem; }
+          #selectionMenu .hb-hero p { font-size: 0.95rem; }
+          #selectionMenu .hb-hero .hb-k { font-size: 1.4rem; }
+          #selectionMenu .hb-go { font-size: 1rem; padding: 9px 22px; margin-top: 12px; }
+          #selectionMenu .hb-todas { justify-self: center; font-size: 0.85rem; margin-top: 6px; }
+          #selectionMenu .hb-grid { margin-top: 0; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(150px, auto); gap: 16px; }
+          #selectionMenu .hb-tile:not(.hb-hero) { padding: 16px 18px; }
+          #selectionMenu .hb-tile h3 { font-size: 1.15rem; }
+          #selectionMenu .hb-tile p { font-size: 0.88rem; }
+          #selectionMenu .hb-k { font-size: 1.25rem; }
+          #selectionMenu .hb-ic { width: 40px; height: 40px; margin-bottom: 10px; }
+          #selectionMenu .hb-ic svg { width: 24px; height: 24px; }
+          #selectionMenu .hb-actions { grid-column: 1 / -1; margin: 8px 0 0; }
+          #selectionMenu { justify-content: center !important; }
+          #selectionMenu .menu-title { font-size: 3.2rem !important; margin: 4px 0 6px !important; }
+          /* paisaje naif en los márgenes */
+          #selectionMenu::before, #selectionMenu::after { content: ''; position: fixed; bottom: 0; width: 300px; height: 300px; pointer-events: none; z-index: 0; background-repeat: no-repeat; background-size: contain; background-position: bottom; opacity: .9; }
+          #selectionMenu::before { left: 10px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke='%234e342e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-10 300 C40 230 120 220 190 260 C230 282 260 290 310 300Z' fill='%23c8e6c9'/%3E%3Cpath d='M90 250 C88 200 92 160 100 120'/%3E%3Cpath d='M98 160 C70 150 60 128 62 110 C86 114 98 134 98 160Z' fill='%23a5d6a7'/%3E%3Cpath d='M96 200 C124 192 136 170 134 152 C110 156 98 176 96 200Z' fill='%23a5d6a7'/%3E%3Cpath d='M100 122 C84 100 88 80 100 66 C112 80 116 100 100 122Z' fill='%237cb87f'/%3E%3Cpath d='M170 262 C168 236 172 220 178 206'/%3E%3Cpath d='M177 222 C162 214 158 202 160 192 C172 196 178 208 177 222Z' fill='%23a5d6a7'/%3E%3C/svg%3E"); }
+          #selectionMenu::after { right: 110px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke='%234e342e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-10 300 C50 250 110 246 170 268 C220 286 260 270 310 250 L310 300Z' fill='%23ffe0b2'/%3E%3Cpath d='M200 256 C200 220 204 196 210 180'/%3E%3Ccircle cx='210' cy='170' r='16' fill='%23ffcc80'/%3E%3Cpath d='M210 146v-8M228 152l6-6M192 152l-6-6M234 170h8M186 170h-8'/%3E%3Cpath d='M205 220 C190 214 184 200 186 190 C200 194 206 206 205 220Z' fill='%23a5d6a7'/%3E%3Cpath d='M110 270 q8 -22 16 0 q8 -18 16 0' fill='%23c8e6c9'/%3E%3C/svg%3E"); }
+
+        }
+
+        /* Tablet en vertical (iPad, iPad mini): mosaico más grande y todo visible */
+        @media (min-width: 700px) and (orientation: portrait) {
+          #selectionMenu { justify-content: center !important; }
+          #selectionMenu .home-bento { max-width: 640px; max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; padding: 16px 8px 10px; }
+          #selectionMenu .hb-hero { grid-template-columns: 120px 1fr; padding: 20px 22px 14px; gap: 8px 22px; }
+          #selectionMenu .hb-sph { width: 108px; height: 108px; }
+          #selectionMenu .hb-sph span { font-size: 1.4rem; }
+          #selectionMenu .hb-hero h3 { font-size: 1.45rem; }
+          #selectionMenu .hb-hero p { font-size: 0.95rem; }
+          #selectionMenu .hb-hero .hb-k { font-size: 1.3rem; }
+          #selectionMenu .hb-go { font-size: 0.95rem; padding: 8px 18px; }
+          #selectionMenu .hb-grid { gap: 16px; margin-top: 16px; grid-auto-rows: minmax(130px, auto); }
+          #selectionMenu .hb-tile:not(.hb-hero) { padding: 16px 18px; }
+          #selectionMenu .hb-tile h3 { font-size: 1.15rem; }
+          #selectionMenu .hb-tile p { font-size: 0.9rem; }
+          #selectionMenu .hb-k { font-size: 1.25rem; }
+          #selectionMenu .hb-ic { width: 40px; height: 40px; margin-bottom: 10px; }
+          #selectionMenu .hb-ic svg { width: 24px; height: 24px; }
+          #selectionMenu .menu-title { font-size: 3rem !important; margin: 6px 0 10px !important; }
+        }
