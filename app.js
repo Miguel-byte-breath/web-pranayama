@@ -2104,10 +2104,24 @@ function eclipticas(date) {
     const deg = x => ((x / rad) % 360 + 360) % 360;
     return { sol: deg(sol), luna: deg(luna) };
 }
+// Si en la semana (lunes–domingo) hay luna llena o nueva, se nombra como en los calendarios:
+// con el signo del instante exacto de la llena/nueva (p. ej. 24/12/2026 02:28 → llena en Cáncer, aunque el 23 la Luna aún esté en Géminis)
+function eventoLunarSemana(lunes) {
+    const ini = new Date(lunes); ini.setHours(0, 0, 0, 0);
+    let best = null;
+    for (let h = 0; h < 7 * 24; h++) {
+        const t = new Date(ini.valueOf() + h * 3600000), p = CIELO.moon(t).p;
+        for (const [name, d] of [['Luna llena', Math.abs(p - 0.5)], ['Luna nueva', Math.min(p, 1 - p)]])
+            if (!best || d < best.d) best = { name, d, t };
+    }
+    return best && best.d < 0.0025 ? best : null;   // ≈ 1,8 h del instante exacto: el evento cae dentro de la semana
+}
 function cieloSemana(date) {
-    const m = CIELO.moon(date), e = eclipticas(date);
-    const sLuna = Math.floor(e.luna / 30), sSol = Math.floor(e.sol / 30);
     const lunes = new Date(date); lunes.setHours(12, 0, 0, 0); lunes.setDate(lunes.getDate() - ((lunes.getDay() + 6) % 7));
+    const ev = eventoLunarSemana(lunes);
+    let m = CIELO.moon(date); if (ev) m = { p: m.p, name: ev.name };
+    const e = eclipticas(ev ? ev.t : date);
+    const sLuna = Math.floor(e.luna / 30), sSol = Math.floor(e.sol / 30);
     const domingo = new Date(lunes); domingo.setDate(lunes.getDate() + 6);
     const f = (d, mes) => d.toLocaleDateString('es-ES', mes ? { day: 'numeric', month: 'long' } : { day: 'numeric' });
     const semana = 'Semana del ' + (lunes.getMonth() === domingo.getMonth() ? f(lunes) : f(lunes, true)) + ' al ' + f(domingo, true);
