@@ -723,7 +723,7 @@
         const prev = keep ? { music: state.music, quotes: state.quotesEnabled, target: state.cycleTarget, cyc: state.cyc } : null;
         state.fromPill = (k === 'pill');
         const stopBtn = document.getElementById('stopBtn');
-        if (stopBtn) stopBtn.textContent = (state.fromPill || _fromReframe || (typeof _fromNiyama !== 'undefined' && _fromNiyama)) ? 'Terminar' : '← Volver';   // «Terminar» si al acabar hay algo más
+        if (stopBtn) stopBtn.textContent = (state.fromPill || _fromReframe || (typeof _fromNiyama !== 'undefined' && _fromNiyama) || (typeof _fromCielo !== 'undefined' && _fromCielo)) ? 'Terminar' : '← Volver';   // «Terminar» si al acabar hay algo más
         if(!prepareData(k)) {
             alert('Error: Patrón no encontrado');
             return;
@@ -831,6 +831,9 @@
             restoreReframeOrigin();                       // lo que había debajo (menú o la pantalla donde se abrió la nube)
             // «Solo necesito calmarme» sin un ciclo completo: no hay nada que preguntar, volvemos sin más
             if (!(_lastReframeData && _lastReframeData.calm && pillCycles < 1)) reopenReframeOverlay(pillCycles);
+        } else if (typeof _fromCielo !== 'undefined' && _fromCielo) {
+            _fromCielo = false;
+            openCieloSemana();                   // de vuelta al cielo de la semana
         } else if (typeof _fromNiyama !== 'undefined' && _fromNiyama) {
             _fromNiyama = false;
             openPildoraOverlay(currentNiyama);   // de vuelta a la lección
@@ -1407,7 +1410,7 @@ function nubeCalm() {
 // La nube solo aparece cuando no hay una sesión ni una pantalla «de momento especial» encima
 const NUBE_HIDE_ON = ['reframeOverlay', 'pillOverlay', 'pillEndOverlay', 'psOverlay', 'loadingOverlay', 'guideOverlay',
     'nadiInfoOverlay', 'cycleTargetOverlay', 'focusSessionOverlay', 'focusPadOverlay', 'shareModal',
-    'shareConfigOverlay', 'customOverlay', 'moveNotice', 'pildoraOverlay'];
+    'shareConfigOverlay', 'customOverlay', 'moveNotice', 'pildoraOverlay', 'cieloSemanaOverlay'];
 function updateNube() {
     const fab = document.getElementById('nubeFab');
     if (!fab) return;
@@ -1983,6 +1986,74 @@ function cieloUbicar() {
 }
 document.addEventListener('DOMContentLoaded', renderCielo);
 setInterval(renderCielo, 10 * 60 * 1000);
+
+// ===================== EL CIELO DE LA SEMANA =====================
+// Fase lunar + signo del Sol y de la Luna (zodiaco tropical, calculado aquí) + breathwork y frase. Sin predicciones.
+const SIGNOS = ['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'];
+const ELEMENTO = ['fuego','tierra','aire','agua'];
+const MATIZ = {
+    fuego:  'Luna en signo de fuego: energía y ganas de hacer. Respira para no quemarte.',
+    tierra: 'Luna en signo de tierra: buen momento para lo concreto y para el cuerpo.',
+    aire:   'Luna en signo de aire: muchas ideas a la vez. Respira para aterrizarlas.',
+    agua:   'Luna en signo de agua: emociones a flor de piel. Respira hacia ellas con cariño.'
+};
+const CIELO_SEMANA = {
+    'Luna nueva':       { tema: 'Semana para sembrar: elige una intención pequeña y cuídala.', p: '5-5', c: 10, frase: 'Noche sin luna. Buen momento para empezar.' },
+    'Luna creciente':   { tema: 'Semana para empezar despacio y dejar que las cosas crezcan.', p: 'box', c: 6, frase: 'La luna crece despacio. Sin forzar.' },
+    'Cuarto creciente': { tema: 'Semana para decidir y dar el primer paso.', p: 'box', c: 8, frase: 'Un paso, un aliento. El camino ya empezó.' },
+    'Creciente gibosa': { tema: 'Semana para ajustar sin forzar: ya casi está.', p: '4-4-6-2', c: 6, frase: 'La luna no se apura en llenarse. Tiene su tiempo.' },
+    'Luna llena':       { tema: 'Semana para cerrar ciclos y soltar lo que pesa.', p: '4-7-8b', c: 5, frase: 'La luna llena no presume. Solo ilumina.' },
+    'Menguante gibosa': { tema: 'Semana para agradecer lo que ya está.', p: '5-5', c: 8, frase: 'Lo que necesitas ya está aquí. Siempre lo estuvo.' },
+    'Cuarto menguante': { tema: 'Semana para ordenar y soltar lo que sobra.', p: '4-4-6-2', c: 6, frase: 'Lo que sueltas deja espacio. Lo que llega, también.' },
+    'Luna menguante':   { tema: 'Semana para descansar y escucharte.', p: '4-7-8b', c: 4, frase: 'La luna suelta luz sin miedo. Volverá.' }
+};
+CIELO_SEMANA['Casi llena'] = CIELO_SEMANA['Creciente gibosa'];
+CIELO_SEMANA['Casi nueva'] = CIELO_SEMANA['Luna menguante'];
+const BREATH_NOMBRE = { '5-5': ['Coherencia', '5-5'], 'box': ['Cuadrada · Enfoque', '4-4-4-4'], '4-4-6-2': ['Relax profundo', '4-4-6-2'], '4-7-8b': ['Pausa relajante', '4-7-8'] };
+
+function eclipticas(date) {
+    const rad = Math.PI / 180, d = (date.valueOf() - 946728000000) / 86400000;   // días desde J2000
+    const M = rad * (357.5291 + 0.98560028 * d);
+    const sol = M + rad * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M)) + rad * 102.9372 + Math.PI;
+    const luna = rad * (218.316 + 13.176396 * d) + rad * 6.289 * Math.sin(rad * (134.963 + 13.064993 * d));
+    const deg = x => ((x / rad) % 360 + 360) % 360;
+    return { sol: deg(sol), luna: deg(luna) };
+}
+function cieloSemana(date) {
+    const m = CIELO.moon(date), e = eclipticas(date);
+    const sLuna = Math.floor(e.luna / 30), sSol = Math.floor(e.sol / 30);
+    const lunes = new Date(date); lunes.setHours(12, 0, 0, 0); lunes.setDate(lunes.getDate() - ((lunes.getDay() + 6) % 7));
+    const domingo = new Date(lunes); domingo.setDate(lunes.getDate() + 6);
+    const f = (d, mes) => d.toLocaleDateString('es-ES', mes ? { day: 'numeric', month: 'long' } : { day: 'numeric' });
+    const semana = 'Semana del ' + (lunes.getMonth() === domingo.getMonth() ? f(lunes) : f(lunes, true)) + ' al ' + f(domingo, true);
+    const base = m.name.startsWith('Luna') || m.name.startsWith('Cuarto') ? m.name : 'Luna ' + m.name.toLowerCase();   // «Luna casi llena», «Luna creciente gibosa»…
+    return { m, semana, lunaSigno: SIGNOS[sLuna], solSigno: SIGNOS[sSol], elemento: ELEMENTO[sLuna % 4],
+             titulo: base + ' en ' + SIGNOS[sLuna], plan: CIELO_SEMANA[m.name] || CIELO_SEMANA['Luna creciente'] };
+}
+function renderCieloSemanaCard() {
+    const el = document.getElementById('cieloSemanaSub'); if (!el) return;
+    const c = cieloSemana(new Date());
+    el.textContent = c.titulo + ' · ' + BREATH_NOMBRE[c.plan.p][1];
+}
+function openCieloSemana() {
+    const c = cieloSemana(new Date()), b = BREATH_NOMBRE[c.plan.p];
+    const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    set('csSemana', c.semana); set('csTitulo', c.titulo); set('csSol', 'Sol en ' + c.solSigno);
+    set('csTema', c.plan.tema); set('csMatiz', MATIZ[c.elemento]);
+    set('csBreathName', b[0]); set('csBreathRitmo', b[1] + ' · ' + c.plan.c + ' rondas'); set('csFrase', c.plan.frase);
+    document.getElementById('csMoon').innerHTML = CIELO.moonSVG(c.m.p, 96);
+    const ov = document.getElementById('cieloSemanaOverlay'); ov.style.display = 'flex'; ov.scrollTop = 0;
+}
+function closeCieloSemana() { document.getElementById('cieloSemanaOverlay').style.display = 'none'; }
+let _fromCielo = false;
+function practicarCielo() {
+    const c = cieloSemana(new Date());
+    closeCieloSemana();
+    _fromCielo = true;
+    start(c.plan.p);
+    setTimeout(() => { try { setCycleTarget(c.plan.c); } catch (e) {} }, 250);
+}
+document.addEventListener('DOMContentLoaded', renderCieloSemanaCard);
 
 // --- LÓGICA DEFINITIVA PAISAJE SONORO ---
 
