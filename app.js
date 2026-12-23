@@ -1907,7 +1907,7 @@ function renderCielo() {
             <button type="button" class="cielo-it" onclick="cieloFrase('sol')" aria-label="Salida y puesta de sol">${CIELO.sunSVG(28)}<span class="cielo-hr">${horas}</span></button>
         </div>
         <div class="cielo-f">${fecha}${loc.label ? ' · <b>' + loc.label + '</b>' : ''}${loc.exact ? '<span class="cielo-temp" id="cieloTemp" title="Temperatura · datos de Open-Meteo.com"></span>' : ''}
-            <button type="button" class="cielo-pin" onclick="cieloUbicar()" title="${pinTitle}" aria-label="${pinTitle}">${CIELO.pinSVG(15)}</button></div>
+            <button type="button" class="cielo-pin" onclick="cieloUbicar()" title="${pinTitle}" aria-label="${pinTitle}">${CIELO.pinSVG(15)}${loc.exact ? '' : '<span class="cielo-pin-txt">Ver temperatura</span>'}</button></div>
         <div class="cielo-frase" id="cieloFrase" aria-live="polite"></div>`;
     if (loc.exact) cieloTemperatura(loc);
 }
