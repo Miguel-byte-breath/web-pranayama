@@ -2197,9 +2197,16 @@ function openCamino() {
     // calendario del mes
     const y = now.getFullYear(), m = now.getMonth(), nd = new Date(y, m + 1, 0).getDate(), pad = (new Date(y, m, 1).getDay() + 6) % 7;
     set('cmMes', now.toLocaleDateString('es-ES', { month: 'long' }).replace(/^./, c => c.toUpperCase()));
-    let cal = '<span class="x">L</span><span class="x">M</span><span class="x">X</span><span class="x">J</span><span class="x">V</span><span class="x">S</span><span class="x">D</span>' + '<span class="x"></span>'.repeat(pad);
-    for (let i = 1; i <= nd; i++) { const k = diaKey(new Date(y, m, i)); const llena = CIELO.moon(new Date(y, m, i, 21)).name === 'Luna llena';
-        cal += `<span class="${st.porDia[k] ? 'f' : ''} ${llena ? 'l' : ''}">${llena && !st.porDia[k] ? '🌕' : i}</span>`; }
+    // columna de nº de semana (ISO) + cada día con su lunita de esa noche
+    const semISO = d => { const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 3 - (d.getDay() + 6) % 7), j = new Date(t.getFullYear(), 0, 4);
+        return 1 + Math.round(((t - j) / 86400000 - 3 + (j.getDay() + 6) % 7) / 7); };
+    let cal = '<span class="x w">sem</span>' + 'LMXJVSD'.split('').map(c => `<span class="x">${c}</span>`).join('');
+    for (let fila = 0; fila * 7 - pad < nd; fila++) {
+        const lunes = new Date(y, m, 1 + fila * 7 - pad); cal += `<span class="x w">${semISO(lunes)}</span>`;
+        for (let c = 0; c < 7; c++) { const i = fila * 7 - pad + c + 1;
+            if (i < 1 || i > nd) { cal += '<span class="x"></span>'; continue; }
+            const k = diaKey(new Date(y, m, i)), lu = CIELO.moon(new Date(y, m, i, 21)), llena = lu.name === 'Luna llena';
+            cal += `<span class="${st.porDia[k] ? 'f' : ''} ${llena ? 'l' : ''} ${k === diaKey(now) ? 'hoy' : ''}" title="${lu.name}"><b>${i}</b>${CIELO.moonSVG(lu.p, 15)}</span>`; } }
     document.getElementById('cmCal').innerHTML = cal;
     const nadi = st.cuenta['nadi'] || 0;
     const hitos = [

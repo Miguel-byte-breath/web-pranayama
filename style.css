@@ -1599,12 +1599,17 @@
         #caminoOverlay .cm-fav { font-weight: 800; }
         #caminoOverlay .cm-go { margin-top: 8px; padding: 8px 16px; font-size: 0.85rem; background: #00838f; color: #fff; border: 2px solid #4e342e; box-shadow: 3px 3px 0 #4e342e; border-radius: 30px; font-family: 'Manrope', sans-serif; font-weight: 800; cursor: pointer; }
         #caminoOverlay .cm-go:active { transform: translate(3px,3px); box-shadow: 0 0 0 #4e342e; }
-        #caminoOverlay .cm-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 8px; }
-        #caminoOverlay .cm-cal span { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(78,52,46,0.3); display: flex; align-items: center; justify-content: center; font-size: 0.62rem; color: #8d6e63; }
+        #caminoOverlay .cm-cal { display: grid; grid-template-columns: 22px repeat(7, 1fr); gap: 5px; margin-top: 8px; align-items: center; }
+        #caminoOverlay .cm-cal span { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(78,52,46,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 0.62rem; color: #8d6e63; line-height: 1; }
+        #caminoOverlay .cm-cal span b { font-weight: 700; }
+        #caminoOverlay .cm-cal span svg { display: block; }
+        #caminoOverlay .cm-cal span.x.w { font-size: 0.55rem; font-weight: 700; color: #b0a090; }
+        #caminoOverlay .cm-cal span.hoy { border: 2px dashed #e39a3b; }
         #caminoOverlay .cm-cal span.x { border: none; font-weight: 800; color: #8d6e63; aspect-ratio: auto; }
         #caminoOverlay .cm-cal span.f { background: #a5d6a7; border: 2px solid #4e342e; color: #4e342e; font-weight: 800; }
         #caminoOverlay .cm-cal span.l { background: #fff7dc; border-color: #4e342e; }
-        #caminoOverlay .cm-cal span.f.l { background: #a5d6a7; box-shadow: inset 0 0 0 3px #fff7dc; }   /* respiraste con luna llena */
+        #caminoOverlay .cm-cal span.f.l { background: #a5d6a7; box-shadow: inset 0 0 0 3px #fff7dc; }
+        #caminoOverlay .cm-cal span.f.hoy { border-style: solid; border-color: #4e342e; }   /* respiraste con luna llena */
         #caminoOverlay .cm-ley { display: block; margin-top: 6px; }
         #caminoOverlay .cm-hitos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
         #caminoOverlay .cm-st { border: 2px solid #4e342e; box-shadow: 2px 2px 0 #4e342e; border-radius: 14px; padding: 5px 10px; font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.02rem; }
