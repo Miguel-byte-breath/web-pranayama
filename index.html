@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.67">
+    <link rel="stylesheet" href="style.css?v=3.0.68">
 </head>
 <body>
 
@@ -208,7 +208,25 @@
     <div class="cielo" id="cielo"></div>
     <div class="menu-title">Elige tu ritmo</div>
     <div class="menu-sub">Tu espacio de calma</div>
-    <div class="menu-actions">
+    <div class="home-bento">
+        <div class="hb-tile hb-hero" onclick="empezarSugerida()" role="button" tabindex="0">
+            <div class="hb-sph" aria-hidden="true"><span>respira</span></div>
+            <div class="hb-hero-txt">
+                <div class="hb-k" id="hbHeroK">Para este momento</div>
+                <h3>Respirar ahora</h3>
+                <p id="hbHeroP">Una respiración para empezar</p>
+                <span class="hb-go">Empezar →</span>
+            </div>
+            <button type="button" class="hb-todas" onclick="event.stopPropagation(); openBreathingOverlay();">Ver todas las respiraciones →</button>
+        </div>
+        <div class="hb-grid">
+            <div class="hb-tile hb-tr" onclick="openReframeOverlay()" role="button" tabindex="0"><div class="hb-ic" style="background:#ffcc80"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffcc80"/></svg></div><h3>Transforma</h3><p>Escribe lo que te pesa</p></div>
+            <div class="hb-tile hb-cs hb-tall" onclick="openCieloSemana()" role="button" tabindex="0"><div class="hb-ic" style="background:#c9d3f0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4A8 8 0 1 0 20 16 6 6 0 1 1 15 4Z" fill="#fff7dc"/></svg></div><div class="hb-k">Cielo de la semana</div><h3 id="hbCsT">La luna de esta semana</h3><p id="hbCsP"></p><p class="hb-b" id="hbCsB"></p></div>
+            <div class="hb-tile hb-le" onclick="openLecturaOverlay()" role="button" tabindex="0"><div class="hb-ic" style="background:#d7ccc8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6q4-1 9 2v12q-5-3-9-2zM21 18V6q-4-1-9 2v12q5-3 9-2z" fill="#fff"/></svg></div><div class="hb-k" id="hbLeK">Rincón de lectura</div><h3 id="hbLeT">Lecturas refrescantes</h3></div>
+            <div class="hb-tile hb-mu" onclick="openFocusnautOverlay()" role="button" tabindex="0"><div class="hb-ic" style="background:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5" fill="#c5b3e6"/><circle cx="16.5" cy="15.5" r="2.5" fill="#c5b3e6"/></svg></div><div class="hb-k" id="hbMuK">Música</div><h3 id="hbMuT">Para cada momento</h3></div>
+            <div class="hb-tile hb-fo" onclick="openFocusSelect()" role="button" tabindex="0"><div class="hb-ic" style="background:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q5-7 10-7t10 7q-5 7-10 7T2 12z" fill="#fff"/><circle cx="12" cy="12" r="3.5" fill="#90caf9"/></svg></div><h3>Haz foco</h3><p>Ruido + tono</p></div>
+        </div>
+    <div class="menu-actions hb-actions">
         <button class="action-btn" onclick="openShareConfig()">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 20 C12 20 3 14 3 8 C3 5 5.5 3 8 4 C10 5 12 7 12 7 C12 7 14 5 16 4 C18.5 3 21 5 21 8 C21 14 12 20 12 20 Z"/></svg>
             <span>Enviar Píldora</span>
@@ -218,50 +236,6 @@
             <span>Instalar App</span>
         </button>
     </div>
-    <div class="menu-grid">
-        <div class="menu-card naif" onclick="openBreathingOverlay()" style="--tint:#a5d6a7">
-            <div class="card-icon naif" style="--ic:#a5d6a7"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6 C12 13 8 22 11 31 C14 38 22 39 22 39 C22 39 31 37 33 29 C36 20 31 12 22 6 Z" fill="#a5d6a7" stroke="#4e342e" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 38 Q21 24 22 11 M22 22 Q17 19 13 21 M22 29 Q27 26 31 27" stroke="#4e342e" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
-            <div class="card-text">
-                <h3>Respiración</h3>
-                <p>Patrones · Paisaje sonoro · Personalizado</p>
-            </div>
-        </div>
-        <div class="menu-card naif" onclick="openLecturaOverlay()" style="--tint:#d7ccc8">
-            <div class="card-icon naif" style="--ic:#d7ccc8"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 34 L6 11 Q6 9 9 9 Q15 10 22 13 L22 36 Q15 33 6 34 Z M38 34 L38 11 Q38 9 35 9 Q29 10 22 13 L22 36 Q29 33 38 34 Z" fill="#fff" stroke="#4e342e" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 17 l8 -1 M10 22 l8 -1 M26 16 l8 1 M26 21 l8 1" stroke="#4e342e" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-            <div class="card-text">
-                <h3>Rincón de lectura</h3>
-                <p>Lecturas refrescantes en Substack</p>
-            </div>
-        </div>
-        <div class="menu-card naif" onclick="openReframeOverlay()" style="--tint:#ffcc80">
-            <div class="card-icon naif" style="--ic:#ffcc80"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M21 6 L24 18 L37 22 L24 26 L21 38 L18 26 L6 22 L18 18 Z" fill="#ffcc80" stroke="#4e342e" stroke-width="2.4" stroke-linejoin="round"/><path d="M34 7 l1 3 l3 1 l-3 1 l-1 3 l-1 -3 l-3 -1 l3 -1 z" fill="#fff" stroke="#4e342e" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
-            <div class="card-text">
-                <h3>Transforma tus pensamientos</h3>
-                <p>Una nueva perspectiva para tu mente · IA</p>
-            </div>
-        </div>
-        <div class="menu-card naif pildora-menu-card" onclick="openCieloSemana()" style="--tint:#c9d3f0">
-            <div class="pildora-badge-menu">Cada semana</div>
-            <div class="card-icon naif" style="--ic:#c9d3f0"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M27 8 A14 14 0 1 0 36 30 A11 11 0 1 1 27 8 Z" fill="#fff7dc" stroke="#4e342e" stroke-width="2.2" stroke-linejoin="round"/><path d="M33 9 l1.2 2.6 2.6 1.2 -2.6 1.2 -1.2 2.6 -1.2 -2.6 -2.6 -1.2 2.6 -1.2 Z" fill="#ffcc80" stroke="#4e342e" stroke-width="1.4" stroke-linejoin="round"/><circle cx="38" cy="20" r="1.4" fill="#4e342e"/></svg></div>
-            <div class="card-text">
-                <h3>El cielo de la semana</h3>
-                <p id="cieloSemanaSub">La luna, el sol y tu respiración de la semana</p>
-            </div>
-        </div>
-        <div class="menu-card naif" onclick="openFocusSelect()" style="--tint:#90caf9">
-            <div class="card-icon naif" style="--ic:#90caf9"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M5 22 Q13 10 22 10 Q31 10 39 22 Q31 34 22 34 Q13 34 5 22 Z" fill="#fff" stroke="#4e342e" stroke-width="2.4" stroke-linejoin="round"/><circle cx="22" cy="22" r="7" fill="#90caf9" stroke="#4e342e" stroke-width="2"/><circle cx="22" cy="22" r="2.6" fill="#4e342e"/></svg></div>
-            <div class="card-text">
-                <h3>Haz foco</h3>
-                <p>Ruido + frecuencia · concentración profunda</p>
-            </div>
-        </div>
-        <div class="menu-card naif" onclick="openFocusnautOverlay()" style="--tint:#c5b3e6">
-            <div class="card-icon naif" style="--ic:#c5b3e6"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 34 L15 13 L33 8 L33 28" fill="none" stroke="#4e342e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="11.5" cy="34" rx="5" ry="3.8" fill="#c5b3e6" stroke="#4e342e" stroke-width="2"/><ellipse cx="29.5" cy="28" rx="5" ry="3.8" fill="#c5b3e6" stroke="#4e342e" stroke-width="2"/></svg></div>
-            <div class="card-text">
-                <h3>Música</h3>
-                <p>Música para concentrarte · Spotify</p>
-            </div>
-        </div>
     </div>
 </div>
 
@@ -906,5 +880,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.67" defer></script>
+<script src="app.js?v=3.0.68" defer></script>
 

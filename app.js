@@ -723,7 +723,7 @@
         const prev = keep ? { music: state.music, quotes: state.quotesEnabled, target: state.cycleTarget, cyc: state.cyc } : null;
         state.fromPill = (k === 'pill');
         const stopBtn = document.getElementById('stopBtn');
-        if (stopBtn) stopBtn.textContent = (state.fromPill || _fromReframe || (typeof _fromNiyama !== 'undefined' && _fromNiyama) || (typeof _fromCielo !== 'undefined' && _fromCielo)) ? 'Terminar' : '← Volver';   // «Terminar» si al acabar hay algo más
+        if (stopBtn) stopBtn.textContent = (state.fromPill || _fromReframe || (typeof _fromNiyama !== 'undefined' && _fromNiyama) || (typeof _fromCielo !== 'undefined' && _fromCielo) || (typeof _fromHome !== 'undefined' && _fromHome)) ? 'Terminar' : '← Volver';   // «Terminar» si al acabar hay algo más
         if(!prepareData(k)) {
             alert('Error: Patrón no encontrado');
             return;
@@ -831,6 +831,11 @@
             restoreReframeOrigin();                       // lo que había debajo (menú o la pantalla donde se abrió la nube)
             // «Solo necesito calmarme» sin un ciclo completo: no hay nada que preguntar, volvemos sin más
             if (!(_lastReframeData && _lastReframeData.calm && pillCycles < 1)) reopenReframeOverlay(pillCycles);
+        } else if (typeof _fromHome !== 'undefined' && _fromHome) {
+            _fromHome = false;                   // desde «Respirar ahora»: de vuelta al inicio
+            const menu = document.getElementById('selectionMenu');
+            menu.style.display = 'flex'; menu.style.opacity = '1';
+            renderHome();
         } else if (typeof _fromCielo !== 'undefined' && _fromCielo) {
             _fromCielo = false;
             openCieloSemana();                   // de vuelta al cielo de la semana
@@ -2103,6 +2108,44 @@ function renderMusica() {
     const e = MUSICA_EMDR[((sem % 2) + 2) % 2], a = document.getElementById('musicaEmdr');
     if (a) { a.href = e.u; document.getElementById('musicaEmdrT').textContent = e.t; document.getElementById('musicaEmdrS').textContent = e.s; }
 }
+
+// ===================== INICIO EN MOSAICO: lo que toca hoy, de un vistazo =====================
+function sugerenciaAhora() {
+    const m = musicaMomentoAhora();
+    if (m === 'manana') return { k: 'Para esta mañana', p: 'box', c: 6 };
+    if (m === 'noche') return { k: 'Para esta noche', p: '4-7-8b', c: 4 };
+    const plan = cieloSemana(new Date()).plan;                 // por la tarde, la de la semana
+    return { k: 'Para esta tarde', p: plan.p, c: plan.c };
+}
+let _fromHome = false;
+function empezarSugerida() {
+    const s = sugerenciaAhora();
+    _fromHome = true;
+    start(s.p);
+    setTimeout(() => { try { setCycleTarget(s.c); } catch (e) {} }, 250);
+}
+let _homeLecturas = null;
+function renderHome() {
+    const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    try {
+        const s = sugerenciaAhora(), b = BREATH_NOMBRE[s.p];
+        set('hbHeroK', s.k); set('hbHeroP', b[0] + ' · ' + b[1] + ' · ' + s.c + ' rondas');
+    } catch (e) {}
+    try {
+        const c = cieloSemana(new Date());
+        set('hbCsT', c.titulo); set('hbCsP', c.plan.tema); set('hbCsB', BREATH_NOMBRE[c.plan.p][1] + ' · ' + c.plan.c + ' rondas');
+    } catch (e) {}
+    try {
+        const m = musicaMomentoAhora(), lista = MUSICA_MOMENTO[m], sem = musicaSemana();
+        const x = lista[((sem % lista.length) + lista.length) % lista.length];
+        set('hbMuK', { manana: 'Esta mañana', tarde: 'Esta tarde', noche: 'Esta noche' }[m]); set('hbMuT', x.t);
+    } catch (e) {}
+    const pintarLectura = d => { if (d && d.fija) { set('hbLeK', 'Lo último de ' + (d.fija.autor || '').split(' ')[0]); set('hbLeT', '«' + d.fija.titulo + '»'); } };
+    if (_homeLecturas) pintarLectura(_homeLecturas);
+    else fetch('/api/lecturas').then(r => r.ok ? r.json() : null).then(d => { if (d) { _homeLecturas = d; pintarLectura(d); } }).catch(() => {});
+}
+document.addEventListener('DOMContentLoaded', renderHome);
+setInterval(renderHome, 10 * 60 * 1000);
 
 // --- LÓGICA DEFINITIVA PAISAJE SONORO ---
 
