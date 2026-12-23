@@ -1541,6 +1541,18 @@
         #selectionMenu .hb-le { background: color-mix(in srgb, #d7ccc8 35%, #fff); }
         #selectionMenu .hb-mu { background: color-mix(in srgb, #c5b3e6 35%, #fff); }
         #selectionMenu .hb-fo { background: color-mix(in srgb, #90caf9 30%, #fff); }
+        /* Compacto: que quepa casi todo sin deslizar, y un degradado suave abajo en vez de un corte seco */
+        #selectionMenu .home-bento + .menu-title, #selectionMenu .menu-title { font-size: clamp(2rem, 9.5vw, 2.6rem) !important; margin: 0 0 8px !important; line-height: 1.05; }
+        #selectionMenu .hb-hero { padding: 12px 13px 9px; grid-template-columns: 70px 1fr; }
+        #selectionMenu .hb-sph { width: 62px; height: 62px; margin: 3px; }
+        #selectionMenu .hb-hero h3 { font-size: 1.08rem; }
+        #selectionMenu .hb-go { margin-top: 6px; padding: 5px 13px; }
+        #selectionMenu .hb-grid { gap: 10px; margin-top: 11px; }
+        #selectionMenu .hb-tile:not(.hb-hero) { padding: 10px 12px; }
+        #selectionMenu .hb-ic { width: 30px; height: 30px; margin-bottom: 6px; }
+        #selectionMenu .hb-ic svg { width: 19px; height: 19px; }
+        #selectionMenu .home-bento { padding-bottom: 44px; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 38px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 38px), transparent); }
+
         /* Píldora e instalar: discretos, al final */
         #selectionMenu .hb-actions { margin: 16px 0 6px; gap: 10px; justify-content: center; }
         #selectionMenu .hb-actions .action-btn { padding: 6px 13px; font-size: 0.8rem; min-height: 0; }
