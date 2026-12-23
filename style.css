@@ -1558,6 +1558,17 @@
         #selectionMenu .hb-actions .action-btn { padding: 6px 13px; font-size: 0.8rem; min-height: 0; }
         #selectionMenu .hb-actions .action-btn .btn-icon { width: 15px; height: 15px; }
 
+        /* ===================== NAVIDAD (body.navidad, del 20/12 al 6/1) ===================== */
+        .leaf.copo, .nube-bufanda, .hb-acebo { display: none; }
+        body.navidad #selectionMenu .leaf:not(.copo) { display: none; }
+        body.navidad #selectionMenu .leaf.copo { display: block; }
+        body.navidad .nube-bufanda { display: inline; }
+        body.navidad #selectionMenu .home-bento { padding-top: 14px; }   /* sitio para el acebo, que asoma por arriba */
+        body.navidad #selectionMenu .hb-acebo { display: block; position: absolute; top: -10px; left: -8px; width: 50px; height: 38px; transform: rotate(-14deg); pointer-events: none; }
+        @media (prefers-reduced-motion: reduce) { body.navidad #selectionMenu .leaf.copo { animation: none; opacity: .6; top: 20%; } }
+        #cieloSemanaOverlay .cs-esp { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 0.85rem; color: #4e342e; background: #fff7dc; border: 2px dashed rgba(78,52,46,.45);
+            border-radius: 14px; padding: 8px 12px; margin: -6px 0 16px; max-width: 340px; }
+
         /* ===== LA NUBECITA ===== */
         .nube-fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 400;
             background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;

@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.69">
+    <link rel="stylesheet" href="style.css?v=3.0.70">
 </head>
 <body>
 
@@ -204,6 +204,8 @@
         <svg class="leaf lf6" width="13" height="21" viewBox="0 0 13 21">
             <ellipse cx="6.5" cy="10.5" rx="4.5" ry="9.5" fill="#2a9d8f" opacity="0.7" transform="rotate(10 6.5 10.5)"/>
         </svg>
+        <!-- Navidad (del 20/12 al 6/1): copos y estrellas en lugar de hojas -->
+        <svg class="leaf copo lf1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4e342e" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M10 4.5l2 2 2-2M10 19.5l2-2 2 2"/></svg><svg class="leaf copo lf2" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 6.2 6.6.4-5.1 4.2 1.7 6.4L12 16.6l-5.6 3.6 1.7-6.4L3 9.6l6.6-.4z" fill="#ffe08a" stroke="#4e342e" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="leaf copo lf3" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4e342e" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M10 4.5l2 2 2-2M10 19.5l2-2 2 2"/></svg><svg class="leaf copo lf4" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 6.2 6.6.4-5.1 4.2 1.7 6.4L12 16.6l-5.6 3.6 1.7-6.4L3 9.6l6.6-.4z" fill="#ffe08a" stroke="#4e342e" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="leaf copo lf5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4e342e" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M10 4.5l2 2 2-2M10 19.5l2-2 2 2"/></svg><svg class="leaf copo lf6" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 6.2 6.6.4-5.1 4.2 1.7 6.4L12 16.6l-5.6 3.6 1.7-6.4L3 9.6l6.6-.4z" fill="#ffe08a" stroke="#4e342e" stroke-width="1.6" stroke-linejoin="round"/></svg>
     </div>
     <div class="cielo" id="cielo"></div>
     <div class="menu-title">Elige tu ritmo</div>
@@ -218,6 +220,7 @@
                 <span class="hb-go">Empezar →</span>
             </div>
             <button type="button" class="hb-todas" onclick="event.stopPropagation(); openBreathingOverlay();">Ver todas las respiraciones →</button>
+            <svg class="hb-acebo" viewBox="0 0 60 44" aria-hidden="true"><path d="M30 26 C24 16 14 14 6 18 C10 20 9 24 12 26 C10 30 14 32 16 31 C20 34 26 30 30 26 Z" fill="#7cb87f" stroke="#4e342e" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 26 C36 14 46 10 54 13 C50 15 52 19 49 22 C52 25 48 28 46 27 C43 31 36 29 30 26 Z" fill="#5e9e62" stroke="#4e342e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="27" cy="30" r="4.2" fill="#d9534f" stroke="#4e342e" stroke-width="2"/><circle cx="34" cy="31" r="4.2" fill="#d9534f" stroke="#4e342e" stroke-width="2"/><circle cx="30.5" cy="24.5" r="4.2" fill="#d9534f" stroke="#4e342e" stroke-width="2"/></svg>
         </div>
         <div class="hb-grid">
             <div class="hb-tile hb-tr" onclick="openReframeOverlay()" role="button" tabindex="0"><div class="hb-ic" style="background:#ffcc80"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffcc80"/></svg></div><h3>Transforma</h3><p>Escribe lo que te pesa</p></div>
@@ -248,6 +251,7 @@
         <div class="cs-moon" id="csMoon"></div>
         <h2 class="cs-title" id="csTitulo"></h2>
         <p class="cs-sol" id="csSol"></p>
+        <p class="cs-esp" id="csEsp" style="display:none;"></p>
         <p class="cs-tema" id="csTema"></p>
         <p class="cs-matiz" id="csMatiz"></p>
         <div class="cs-card">
@@ -866,7 +870,7 @@
 
 <!-- LA NUBECITA: acceso a Transforma desde cualquier pantalla (no en sesiones ni píldoras) -->
 <button id="nubeFab" class="nube-fab" style="display:none;" onclick="openNube()" aria-label="Soltar algo que te ronda">
-    <svg class="nube-svg" width="78" viewBox="0 0 120 84" aria-hidden="true"><path d="M30 72 C12 72 6 58 12 48 C6 36 18 24 30 28 C34 12 56 8 66 20 C76 10 98 14 98 32 C112 34 116 50 108 60 C106 70 96 74 88 72 Z" fill="#fff" stroke="#4e342e" stroke-width="4" stroke-linejoin="round"/><path d="M44 46 q5 5 10 0 M68 46 q5 5 10 0" stroke="#4e342e" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M56 58 q5 4 10 0" stroke="#4e342e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="40" cy="56" r="4" fill="#ffab91" opacity=".7"/><circle cx="84" cy="56" r="4" fill="#ffab91" opacity=".7"/></svg>
+    <svg class="nube-svg" width="78" viewBox="0 0 120 94" aria-hidden="true"><path d="M30 72 C12 72 6 58 12 48 C6 36 18 24 30 28 C34 12 56 8 66 20 C76 10 98 14 98 32 C112 34 116 50 108 60 C106 70 96 74 88 72 Z" fill="#fff" stroke="#4e342e" stroke-width="4" stroke-linejoin="round"/><path d="M44 46 q5 5 10 0 M68 46 q5 5 10 0" stroke="#4e342e" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M56 58 q5 4 10 0" stroke="#4e342e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="40" cy="56" r="4" fill="#ffab91" opacity=".7"/><circle cx="84" cy="56" r="4" fill="#ffab91" opacity=".7"/><g class="nube-bufanda"><path d="M24 64 C42 72 82 72 102 62 L104 70 C84 80 40 80 22 72 Z" fill="#d9534f" stroke="#4e342e" stroke-width="3" stroke-linejoin="round"/><path d="M36 70 l2 6 M48 73 l1.5 6 M60 74 l0 6 M72 73 l-1.5 6 M84 71 l-2 6" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M88 70 L94 84 L84 86 L80 72 Z" fill="#d9534f" stroke="#4e342e" stroke-width="3" stroke-linejoin="round"/><circle cx="89" cy="88" r="4" fill="#fff" stroke="#4e342e" stroke-width="2.5"/></g></svg>
 </button>
 
 <div id="psOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 999999; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
@@ -880,5 +884,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.69" defer></script>
+<script src="app.js?v=3.0.70" defer></script>
 

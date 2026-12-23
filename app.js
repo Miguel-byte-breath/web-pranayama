@@ -78,6 +78,8 @@
         else if (c < 2) g = 'inicio';                               // los primeros ciclos: llegar
         else if (c >= 8 && Math.random() < 0.2) g = 'final';        // sesiones largas: algún cierre suave
         else g = 'medio';
+        if (g === 'medio' && typeof esNavidad === 'function' && esNavidad() && Math.random() < 0.25)
+            return FRASES_NAVIDAD[Math.floor(Math.random() * FRASES_NAVIDAD.length)];   // en Navidad, alguna de las nuestras
         if (g === 'medio') {
             const r = Math.random();
             if (r < 0.15) return masterQuotes[Math.floor(Math.random() * masterQuotes.length)];   // citas clásicas
@@ -2047,6 +2049,15 @@ function openCieloSemana() {
     set('csTema', c.plan.tema); set('csMatiz', MATIZ[c.elemento]);
     set('csBreathName', b[0]); set('csBreathRitmo', b[1] + ' · ' + c.plan.c + ' rondas'); set('csFrase', c.plan.frase);
     document.getElementById('csMoon').innerHTML = CIELO.moonSVG(c.m.p, 96);
+    // Navidad: si este año hay luna llena en Nochebuena, el cielo lo cuenta (solo la semana del 24)
+    const esp = document.getElementById('csEsp');
+    if (esp) {
+        const hoy = new Date(), nb = new Date(hoy.getFullYear(), 11, 24, 22), lunes = new Date(hoy); lunes.setHours(0, 0, 0, 0); lunes.setDate(lunes.getDate() - ((lunes.getDay() + 6) % 7));
+        const domingo = new Date(lunes); domingo.setDate(lunes.getDate() + 7);
+        const llena = ['Luna llena', 'Casi llena'].includes(CIELO.moon(nb).name);
+        esp.style.display = (esNavidad(hoy) && nb >= lunes && nb < domingo && llena) ? 'block' : 'none';
+        esp.textContent = '✨ Este año hay luna llena en Nochebuena. No pasa todos los años: asómate a la ventana.';
+    }
     const ov = document.getElementById('cieloSemanaOverlay'); ov.style.display = 'flex'; ov.scrollTop = 0;
 }
 function closeCieloSemana() { document.getElementById('cieloSemanaOverlay').style.display = 'none'; }
@@ -2109,8 +2120,30 @@ function renderMusica() {
     if (a) { a.href = e.u; document.getElementById('musicaEmdrT').textContent = e.t; document.getElementById('musicaEmdrS').textContent = e.s; }
 }
 
+// ===================== NAVIDAD (del 20 de diciembre al 6 de enero, sola) =====================
+function esNavidad(d) { d = d || new Date(); const m = d.getMonth(), x = d.getDate(); return (m === 11 && x >= 20) || (m === 0 && x <= 6); }
+const NAVIDAD_DIAS = {   // respiraciones con sentido en los días señalados
+    '11-24': { k: 'Nochebuena · para llegar en paz a la cena', p: '5-5', c: 8 },
+    '11-25': { k: 'Navidad · para saborear el día', p: '4-4-6-2', c: 6 },
+    '11-31': { k: 'Nochevieja · para soltar el año', p: '4-7-8b', c: 5 },
+    '0-6':   { k: 'Reyes · para despertar con ilusión', p: 'box', c: 6 }
+};
+const FRASES_NAVIDAD = [
+    'Esta noche, una respiración por quien no está. Y otra por quien sí.',
+    'La mesa larga, el aire corto. Respira antes del brindis.',
+    'El año se despide sin prisa. Tú tampoco la tengas.',
+    'Entre tanto ruido, un aliento tuyo. Es tu regalo.',
+    'La nieve cae despacio. Así también se puede vivir.',
+    'No hace falta que todo sea perfecto. Basta con estar.',
+    'Las luces parpadean. Tu respiración, no.',
+    'Lo mejor de estos días cabe en una pausa.'
+];
+document.addEventListener('DOMContentLoaded', () => { if (esNavidad()) document.body.classList.add('navidad'); });
+
 // ===================== INICIO EN MOSAICO: lo que toca hoy, de un vistazo =====================
 function sugerenciaAhora() {
+    const hoy = new Date(), esp = esNavidad(hoy) && NAVIDAD_DIAS[hoy.getMonth() + '-' + hoy.getDate()];
+    if (esp) return esp;
     const m = musicaMomentoAhora();
     if (m === 'manana') return { k: 'Para esta mañana', p: 'box', c: 6 };
     if (m === 'noche') return { k: 'Para esta noche', p: '4-7-8b', c: 4 };
