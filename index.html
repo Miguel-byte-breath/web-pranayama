@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.75">
+    <link rel="stylesheet" href="style.css?v=3.0.76">
 </head>
 <body>
 
@@ -896,12 +896,12 @@
         <button class="nb-x" onclick="closeNube()" aria-label="Cerrar">✕</button>
         <div class="nb-cara"><svg width="86" viewBox="0 0 120 94" aria-hidden="true"><path d="M30 72 C12 72 6 58 12 48 C6 36 18 24 30 28 C34 12 56 8 66 20 C76 10 98 14 98 32 C112 34 116 50 108 60 C106 70 96 74 88 72 Z" fill="#fff" stroke="#4e342e" stroke-width="4" stroke-linejoin="round"/><path d="M44 46 q5 5 10 0 M68 46 q5 5 10 0" stroke="#4e342e" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M56 58 q5 4 10 0" stroke="#4e342e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="40" cy="56" r="4" fill="#ffab91" opacity=".7"/><circle cx="84" cy="56" r="4" fill="#ffab91" opacity=".7"/></svg></div>
         <div id="nbHola" class="nb-paso">
-            <p class="nb-hi">¡Hola! Soy tu nube</p>
-            <p class="nb-sub">Te acompaño cuando quieras respirar un momento.</p>
+            <p class="nb-hi" id="nbHolaT">¡Hola! Soy tu nube</p>
+            <p class="nb-sub" id="nbHolaS">Te acompaño cuando quieras respirar un momento.</p>
             <label class="nb-q" for="nbNombre">¿Cómo te llamas?</label>
             <input id="nbNombre" class="nb-in" maxlength="24" placeholder="Tu nombre o un mote" autocomplete="off" onkeydown="if (event.key === 'Enter') nubeGuardarNombre()">
-            <button class="nb-go" onclick="nubeGuardarNombre()">Encantada →</button>
-            <button class="nb-skip" onclick="nubeSaltarNombre()">Prefiero no decirlo</button>
+            <button class="nb-go" id="nbGo" onclick="nubeGuardarNombre()">Encantada →</button>
+            <button class="nb-skip" id="nbSkip" onclick="nubeSaltarNombre()">Prefiero no decirlo</button>
             <p class="nb-priv">🔒 Tu nombre se queda solo en este móvil</p>
         </div>
         <div id="nbMain" class="nb-paso">
@@ -928,5 +928,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.75" defer></script>
+<script src="app.js?v=3.0.76" defer></script>
 

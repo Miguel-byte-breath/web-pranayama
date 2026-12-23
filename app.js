@@ -1404,6 +1404,7 @@ function openNube() {
     const ov = document.getElementById('nubeOverlay'); if (!ov) return openReframeOverlay(true);
     let preguntado = false; try { preguntado = localStorage.getItem(NUBE_HOLA_KEY) === '1'; } catch (e) {}
     const d = caminoLeer(), primera = !preguntado && !d.nombre;
+    if (primera) nubeModoNombre(false);
     document.getElementById('nbHola').style.display = primera ? '' : 'none';
     document.getElementById('nbMain').style.display = primera ? 'none' : '';
     if (!primera) nubePintar();
@@ -1415,7 +1416,10 @@ function nubePintar(recien) {
     const st = caminoStats(), h = new Date().getHours();
     const saludo = h >= 6 && h < 13 ? 'Buenos días' : h >= 13 && h < 21 ? 'Buenas tardes' : 'Buenas noches';
     const n = st.d.nombre ? escAttr(st.d.nombre) : '';
-    document.getElementById('nbSaludo').innerHTML = recien && n ? `Encantada, ${n} 🌿` : (n ? `${saludo}, ${n} 🌿` : `${saludo} 🌿`);
+    // El nombre se puede tocar para cambiarlo (o ponerlo si no lo diste)
+    const nm = n ? `<button class="nb-nm" onclick="nubeEditarNombre()" aria-label="Cambiar tu nombre">${n}</button>` : '';
+    document.getElementById('nbSaludo').innerHTML = n ? `${recien ? 'Encantada' : saludo}, ${nm} 🌿`
+        : `${saludo} 🌿<br><button class="nb-nm nb-ask" onclick="nubeEditarNombre()">¿Cómo te llamas?</button>`;
     const hoy = st.porDia[diaKey(new Date())];
     document.getElementById('nbSub').textContent = hoy ? 'Ya respiraste hoy ✨ ¿Otro momento?' : '¿Respiramos un momento?';
     const min = Math.round(st.minSemana);
@@ -1424,16 +1428,34 @@ function nubePintar(recien) {
     document.getElementById('nbCam').innerHTML = st.racha ? `🌱 <b>${st.racha} ${st.racha === 1 ? 'día' : 'días seguidos'}</b> · ${min} min`
         : `🌱 <b>${min} min</b> esta semana`;
 }
+let _nbEditar = false;
+function nubeModoNombre(editar) {
+    _nbEditar = editar; const d = caminoLeer(), set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    set('nbHolaT', editar ? '¿Cómo quieres que te llame?' : '¡Hola! Soy tu nube');
+    document.getElementById('nbHolaS').style.display = editar ? 'none' : '';
+    document.querySelector('#nbHola .nb-q').style.display = editar ? 'none' : '';
+    set('nbGo', editar ? 'Guardar' : 'Encantada →');
+    set('nbSkip', editar ? (d.nombre ? 'Quitar mi nombre' : 'Cancelar') : 'Prefiero no decirlo');
+    document.getElementById('nbNombre').value = editar ? (d.nombre || '') : '';
+}
+function nubeEditarNombre() {
+    nubeModoNombre(true);
+    document.getElementById('nbMain').style.display = 'none'; document.getElementById('nbHola').style.display = '';
+    setTimeout(() => { const i = document.getElementById('nbNombre'); if (i) { i.focus(); i.select(); } }, 100);
+}
+function nubeVolverMain(recien) {
+    try { localStorage.setItem(NUBE_HOLA_KEY, '1'); } catch (e) {}
+    document.getElementById('nbHola').style.display = 'none'; document.getElementById('nbMain').style.display = ''; nubePintar(recien);
+}
 function nubeGuardarNombre() {
     const v = (document.getElementById('nbNombre').value || '').trim().slice(0, 24);
     if (!v) return nubeSaltarNombre();
-    const d = caminoLeer(); d.nombre = v; caminoEscribir(d);
-    try { localStorage.setItem(NUBE_HOLA_KEY, '1'); } catch (e) {}
-    document.getElementById('nbHola').style.display = 'none'; document.getElementById('nbMain').style.display = ''; nubePintar(true);
+    const d = caminoLeer(), nuevo = v !== d.nombre; d.nombre = v; caminoEscribir(d);
+    nubeVolverMain(nuevo);
 }
 function nubeSaltarNombre() {
-    try { localStorage.setItem(NUBE_HOLA_KEY, '1'); } catch (e) {}
-    document.getElementById('nbHola').style.display = 'none'; document.getElementById('nbMain').style.display = ''; nubePintar();
+    if (_nbEditar) { const d = caminoLeer(); if (d.nombre) { d.nombre = ''; caminoEscribir(d); } }   // «Quitar mi nombre» / vaciar
+    nubeVolverMain(false);
 }
 function nubeRespirar() {
     closeNube(); _fromHome = true; start('5-5');
