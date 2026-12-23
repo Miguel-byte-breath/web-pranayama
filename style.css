@@ -3463,7 +3463,7 @@
           #selectionMenu .hb-ic svg { width: 21px; height: 21px; }
           #selectionMenu .hb-actions { grid-column: 1 / -1; margin: 8px 0 0; }
           /* el paisaje solo ocupa el margen libre a cada lado del mosaico (si no hay sitio, se hace pequeño o desaparece) */
-          #selectionMenu { justify-content: center !important; --pg-deco: clamp(0px, calc((100vw - 940px) / 2 + 40px), 300px); }
+          #selectionMenu { justify-content: center !important; padding-top: 14px !important; padding-bottom: 125px !important; --pg-deco: clamp(0px, calc((100vw - 940px) / 2 + 40px), 300px); }
           #selectionMenu .menu-title { font-size: 2.9rem !important; margin: 4px 0 6px !important; }
           /* paisaje naif en los márgenes */
           #selectionMenu::before { content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--pg-deco) + 20px); pointer-events: none; z-index: 0;
