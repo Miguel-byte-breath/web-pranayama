@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.73">
+    <link rel="stylesheet" href="style.css?v=3.0.74">
 </head>
 <body>
 
@@ -228,7 +228,6 @@
             <div class="hb-tile hb-le" onclick="openLecturaOverlay()" role="button" tabindex="0"><div class="hb-ic" style="background:#d7ccc8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6q4-1 9 2v12q-5-3-9-2zM21 18V6q-4-1-9 2v12q5-3 9-2z" fill="#fff"/></svg></div><div class="hb-k" id="hbLeK">Rincón de lectura</div><h3 id="hbLeT">Lecturas refrescantes</h3></div>
             <div class="hb-tile hb-mu" onclick="openFocusnautOverlay()" role="button" tabindex="0"><div class="hb-ic" style="background:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5" fill="#c5b3e6"/><circle cx="16.5" cy="15.5" r="2.5" fill="#c5b3e6"/></svg></div><div class="hb-k" id="hbMuK">Música</div><h3 id="hbMuT">Para cada momento</h3></div>
             <div class="hb-tile hb-fo" onclick="openFocusSelect()" role="button" tabindex="0"><div class="hb-ic" style="background:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q5-7 10-7t10 7q-5 7-10 7T2 12z" fill="#fff"/><circle cx="12" cy="12" r="3.5" fill="#90caf9"/></svg></div><h3>Haz foco</h3><p>Ruido + tono</p></div>
-            <div class="hb-tile hb-cm hb-wide" onclick="openCamino()" role="button" tabindex="0"><div class="hb-ic" style="background:#fff"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28h24"/><rect x="6" y="20" width="5" height="8" rx="1.5" fill="#c8e6c9"/><rect x="13.5" y="16" width="5" height="12" rx="1.5" fill="#a5d6a7"/><rect x="21" y="12" width="5" height="16" rx="1.5" fill="#7cb87f"/><path d="M23.5 12V7"/><path d="M23.5 8c-3 0-4.5-2-4.5-4 3 0 4.5 2 4.5 4zM23.5 7c2.5 0 4-1.6 4-3.4-2.5 0-4 1.6-4 3.4z" fill="#a5d6a7" stroke-width="1.6"/></svg></div><div><div class="hb-k">Tu camino</div><h3 id="hbCmT">Empieza hoy</h3><p id="hbCmP">Tu primera respiración planta la semilla</p></div></div>
         </div>
     <div class="menu-actions hb-actions">
         <button class="action-btn" onclick="openShareConfig()">
@@ -891,7 +890,30 @@
 </div>
 
 <!-- LA NUBECITA: acceso a Transforma desde cualquier pantalla (no en sesiones ni píldoras) -->
-<button id="nubeFab" class="nube-fab" style="display:none;" onclick="openNube()" aria-label="Soltar algo que te ronda">
+<!-- TU NUBE: acompañante (respirar un momento · tu camino · escribir lo que siento) -->
+<div id="nubeOverlay" style="display:none;" onclick="if (event.target === this) closeNube()">
+    <div class="nb-sheet" role="dialog" aria-label="Tu nube">
+        <button class="nb-x" onclick="closeNube()" aria-label="Cerrar">✕</button>
+        <div class="nb-cara"><svg width="86" viewBox="0 0 120 94" aria-hidden="true"><path d="M30 72 C12 72 6 58 12 48 C6 36 18 24 30 28 C34 12 56 8 66 20 C76 10 98 14 98 32 C112 34 116 50 108 60 C106 70 96 74 88 72 Z" fill="#fff" stroke="#4e342e" stroke-width="4" stroke-linejoin="round"/><path d="M44 46 q5 5 10 0 M68 46 q5 5 10 0" stroke="#4e342e" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M56 58 q5 4 10 0" stroke="#4e342e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="40" cy="56" r="4" fill="#ffab91" opacity=".7"/><circle cx="84" cy="56" r="4" fill="#ffab91" opacity=".7"/></svg></div>
+        <div id="nbHola" class="nb-paso">
+            <p class="nb-hi">¡Hola! Soy tu nube</p>
+            <p class="nb-sub">Te acompaño cuando quieras respirar un momento.</p>
+            <label class="nb-q" for="nbNombre">¿Cómo te llamas?</label>
+            <input id="nbNombre" class="nb-in" maxlength="24" placeholder="Tu nombre o un mote" autocomplete="off" onkeydown="if (event.key === 'Enter') nubeGuardarNombre()">
+            <button class="nb-go" onclick="nubeGuardarNombre()">Encantada →</button>
+            <button class="nb-skip" onclick="nubeSaltarNombre()">Prefiero no decirlo</button>
+            <p class="nb-priv">🔒 Tu nombre se queda solo en este móvil</p>
+        </div>
+        <div id="nbMain" class="nb-paso">
+            <p class="nb-hi" id="nbSaludo">Hola 🌿</p>
+            <p class="nb-sub" id="nbSub">¿Respiramos un momento?</p>
+            <button class="nb-cam" onclick="closeNube(); openCamino();"><span>🌱</span><span id="nbCam">Tu camino</span><span class="nb-ar">Tu camino →</span></button>
+            <button class="nb-big" onclick="nubeRespirar()"><span class="nb-esf"></span><span><b>Respirar un momento</b><small>Coherencia · 5-5 · 2 minutos</small></span></button>
+            <button class="nb-wr" onclick="closeNube(); openReframeOverlay(true);">✍️ Escribir lo que siento</button>
+        </div>
+    </div>
+</div>
+<button id="nubeFab" class="nube-fab" style="display:none;" onclick="openNube()" aria-label="Tu nube: respira un momento"><span class="nube-estrella" aria-hidden="true">✨</span>
     <svg class="nube-svg" width="78" viewBox="0 0 120 94" aria-hidden="true"><path d="M30 72 C12 72 6 58 12 48 C6 36 18 24 30 28 C34 12 56 8 66 20 C76 10 98 14 98 32 C112 34 116 50 108 60 C106 70 96 74 88 72 Z" fill="#fff" stroke="#4e342e" stroke-width="4" stroke-linejoin="round"/><path d="M44 46 q5 5 10 0 M68 46 q5 5 10 0" stroke="#4e342e" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M56 58 q5 4 10 0" stroke="#4e342e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="40" cy="56" r="4" fill="#ffab91" opacity=".7"/><circle cx="84" cy="56" r="4" fill="#ffab91" opacity=".7"/><g class="nube-bufanda"><path d="M24 64 C42 72 82 72 102 62 L104 70 C84 80 40 80 22 72 Z" fill="#d9534f" stroke="#4e342e" stroke-width="3" stroke-linejoin="round"/><path d="M36 70 l2 6 M48 73 l1.5 6 M60 74 l0 6 M72 73 l-1.5 6 M84 71 l-2 6" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M88 70 L94 84 L84 86 L80 72 Z" fill="#d9534f" stroke="#4e342e" stroke-width="3" stroke-linejoin="round"/><circle cx="89" cy="88" r="4" fill="#fff" stroke="#4e342e" stroke-width="2.5"/></g></svg>
 </button>
 
@@ -906,5 +928,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.73" defer></script>
+<script src="app.js?v=3.0.74" defer></script>
 

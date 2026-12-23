@@ -1396,7 +1396,49 @@ function nubeGreeting() {
     if (h >= 13 && h < 20) return '¿Cómo va el día?';
     return '¿Algo que no te deja descansar?';
 }
-function openNube() { openReframeOverlay(true); }
+// ===================== TU NUBE (acompañante) =====================
+// Primer toque: se presenta y pregunta el nombre (opcional, el mismo de «Tu camino», solo en el móvil).
+// Después: saludo, tu camino en una línea, «Respirar un momento» (protagonista) y «Escribir lo que siento» (Transforma).
+const NUBE_HOLA_KEY = 'respira_nube_hola';
+function openNube() {
+    const ov = document.getElementById('nubeOverlay'); if (!ov) return openReframeOverlay(true);
+    let preguntado = false; try { preguntado = localStorage.getItem(NUBE_HOLA_KEY) === '1'; } catch (e) {}
+    const d = caminoLeer(), primera = !preguntado && !d.nombre;
+    document.getElementById('nbHola').style.display = primera ? '' : 'none';
+    document.getElementById('nbMain').style.display = primera ? 'none' : '';
+    if (!primera) nubePintar();
+    ov.style.display = 'flex'; updateNube();
+    if (primera) setTimeout(() => { const i = document.getElementById('nbNombre'); if (i) i.focus(); }, 150);
+}
+function closeNube() { const ov = document.getElementById('nubeOverlay'); if (ov) ov.style.display = 'none'; }
+function nubePintar(recien) {
+    const st = caminoStats(), h = new Date().getHours();
+    const saludo = h >= 6 && h < 13 ? 'Buenos días' : h >= 13 && h < 21 ? 'Buenas tardes' : 'Buenas noches';
+    const n = st.d.nombre ? escAttr(st.d.nombre) : '';
+    document.getElementById('nbSaludo').innerHTML = recien && n ? `Encantada, ${n} 🌿` : (n ? `${saludo}, ${n} 🌿` : `${saludo} 🌿`);
+    const hoy = st.porDia[diaKey(new Date())];
+    document.getElementById('nbSub').textContent = hoy ? 'Ya respiraste hoy ✨ ¿Otro momento?' : '¿Respiramos un momento?';
+    const min = Math.round(st.minSemana);
+    document.getElementById('nbCam').innerHTML = !st.sesiones ? 'Tu camino empieza con tu primera respiración'
+        : st.racha ? `<b>${st.racha} ${st.racha === 1 ? 'día' : 'días seguidos'}</b> · ${min} min esta semana`
+        : `<b>${min} min</b> esta semana`;
+}
+function nubeGuardarNombre() {
+    const v = (document.getElementById('nbNombre').value || '').trim().slice(0, 24);
+    if (!v) return nubeSaltarNombre();
+    const d = caminoLeer(); d.nombre = v; caminoEscribir(d);
+    try { localStorage.setItem(NUBE_HOLA_KEY, '1'); } catch (e) {}
+    document.getElementById('nbHola').style.display = 'none'; document.getElementById('nbMain').style.display = ''; nubePintar(true);
+}
+function nubeSaltarNombre() {
+    try { localStorage.setItem(NUBE_HOLA_KEY, '1'); } catch (e) {}
+    document.getElementById('nbHola').style.display = 'none'; document.getElementById('nbMain').style.display = ''; nubePintar();
+}
+function nubeRespirar() {
+    closeNube(); _fromHome = true; start('5-5');
+    setTimeout(() => { try { setCycleTarget(12); } catch (e) {} }, 250);   // 12 × 10 s = 2 minutos
+}
+function nubeRespiroHoy() { try { const k = diaKey(new Date()); return caminoLeer().s.some(x => x.d === k); } catch (e) { return false; } }
 // «Solo necesito calmarme»: respiración coherente 5-5, sin IA y sin enviar nada
 function nubeCalm() {
     // Igual que Transforma: primero la tarjeta (qué vas a respirar y con qué frase); empiezas tú. Sin IA.
@@ -1421,7 +1463,7 @@ function nubeCalm() {
 // La nube solo aparece cuando no hay una sesión ni una pantalla «de momento especial» encima
 const NUBE_HIDE_ON = ['reframeOverlay', 'pillOverlay', 'pillEndOverlay', 'psOverlay', 'loadingOverlay', 'guideOverlay',
     'nadiInfoOverlay', 'cycleTargetOverlay', 'focusSessionOverlay', 'focusPadOverlay', 'shareModal',
-    'shareConfigOverlay', 'customOverlay', 'moveNotice', 'pildoraOverlay', 'cieloSemanaOverlay', 'caminoOverlay'];
+    'shareConfigOverlay', 'customOverlay', 'moveNotice', 'pildoraOverlay', 'cieloSemanaOverlay', 'caminoOverlay', 'nubeOverlay'];
 function updateNube() {
     const fab = document.getElementById('nubeFab');
     if (!fab) return;
@@ -1431,6 +1473,7 @@ function updateNube() {
         if (el && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden') { show = false; break; }
     }
     fab.style.display = show ? 'block' : 'none';
+    if (show) fab.classList.toggle('hoy', nubeRespiroHoy());   // estrellita: ya respiraste hoy
 }
 setInterval(updateNube, 600);
 document.addEventListener('DOMContentLoaded', () => {

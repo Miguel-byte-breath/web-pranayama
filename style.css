@@ -1624,6 +1624,41 @@
             background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
             filter: drop-shadow(3px 4px 0 rgba(78,52,46,0.25)); }
         .nube-fab .nube-svg { display: block; animation: nubeRespira 6s ease-in-out infinite; transform-origin: 50% 70%; }
+        /* ===== TU NUBE · acompañante ===== */
+        .nube-estrella { position: absolute; right: 2px; top: -12px; font-size: 1.05rem; display: none; animation: nbBrillo 3s ease-in-out infinite; pointer-events: none; }
+        .nube-fab.hoy .nube-estrella { display: block; }
+        @keyframes nbBrillo { 0%,100% { transform: scale(1) rotate(0); opacity: .95; } 50% { transform: scale(1.18) rotate(12deg); opacity: 1; } }
+        #nubeOverlay { position: fixed; inset: 0; z-index: 1200; background: rgba(78,52,46,0.28); display: flex; align-items: flex-end; justify-content: center;
+            padding: 0 14px calc(18px + env(safe-area-inset-bottom, 0px)); animation: nbFade .2s ease; }
+        @keyframes nbFade { from { opacity: 0; } to { opacity: 1; } }
+        #nubeOverlay .nb-sheet { position: relative; width: 100%; max-width: 420px; background: #fffdf8; border: 3px solid #4e342e; border-radius: 26px;
+            box-shadow: 5px 5px 0 #4e342e; padding: 14px 20px 20px; margin-top: 70px; color: #4e342e; font-family: 'Manrope', sans-serif; animation: nbSube .28s ease; }
+        @keyframes nbSube { from { transform: translateY(30px); } to { transform: none; } }
+        #nubeOverlay .nb-x { position: absolute; right: 12px; top: 10px; background: none; border: none; font-size: 1.15rem; color: #4e342e; cursor: pointer; padding: 6px; }
+        #nubeOverlay .nb-cara { display: flex; justify-content: center; margin-top: -60px; }
+        #nubeOverlay .nb-cara svg { animation: nubeRespira 6s ease-in-out infinite; transform-origin: 50% 70%; }
+        #nubeOverlay .nb-hi { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.75rem; text-align: center; line-height: 1.1; margin: 4px 0 2px; }
+        #nubeOverlay .nb-sub { text-align: center; font-size: 0.9rem; color: #6d4c41; margin: 0 0 14px; }
+        #nubeOverlay .nb-q { display: block; font-weight: 800; font-size: 1rem; margin: 2px 0 8px; }
+        #nubeOverlay .nb-in { width: 100%; box-sizing: border-box; border: 2px solid #4e342e; border-radius: 14px; padding: 12px 14px; font: 600 1rem 'Manrope', sans-serif; color: #4e342e; background: #fff; }
+        #nubeOverlay .nb-in:focus { outline: none; box-shadow: 0 0 0 3px #a5d6a7; }
+        #nubeOverlay .nb-go { display: block; width: 100%; margin-top: 12px; background: #00838f; color: #fff; font: 800 1rem 'Manrope', sans-serif; padding: 13px;
+            border: 2px solid #4e342e; border-radius: 30px; box-shadow: 3px 3px 0 #4e342e; cursor: pointer; }
+        #nubeOverlay .nb-skip { display: block; margin: 12px auto 0; background: none; border: none; font: 600 0.9rem 'Manrope', sans-serif; color: #4e342e; text-decoration: underline dotted; cursor: pointer; }
+        #nubeOverlay .nb-priv { text-align: center; font-size: 0.75rem; color: #8d6e63; margin: 8px 0 0; }
+        #nubeOverlay .nb-cam { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: #e8f5e9; border: 2px solid #4e342e; border-radius: 16px;
+            padding: 10px 12px; font: 600 0.85rem 'Manrope', sans-serif; color: #4e342e; margin-bottom: 14px; cursor: pointer; }
+        #nubeOverlay .nb-cam b { font-weight: 800; }
+        #nubeOverlay .nb-ar { margin-left: auto; white-space: nowrap; font-weight: 800; color: #5e9e62; }
+        #nubeOverlay .nb-big { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: #00838f; color: #fff; border: 2px solid #4e342e; border-radius: 20px;
+            box-shadow: 4px 4px 0 #4e342e; padding: 15px 16px; font-family: 'Manrope', sans-serif; cursor: pointer; }
+        #nubeOverlay .nb-big b { display: block; font-weight: 800; font-size: 1.1rem; }
+        #nubeOverlay .nb-big small { display: block; font-size: 0.8rem; opacity: .9; margin-top: 2px; }
+        #nubeOverlay .nb-esf { width: 40px; height: 40px; border-radius: 50%; background: #a5d6a7; border: 2.5px solid #4e342e; flex: none; animation: nbEsf 10s ease-in-out infinite; }
+        @keyframes nbEsf { 0%,100% { transform: scale(.82); } 50% { transform: scale(1.08); } }
+        #nubeOverlay .nb-wr { display: block; width: 100%; margin-top: 14px; font: 700 0.95rem 'Manrope', sans-serif; padding: 11px; border: 2px solid #4e342e; border-radius: 30px; background: #fff; color: #4e342e; cursor: pointer; }
+        #nubeOverlay button:active { transform: translate(2px, 2px); }
+        @media (prefers-reduced-motion: reduce) { #nubeOverlay .nb-esf, #nubeOverlay .nb-cara svg, .nube-estrella { animation: none; } }
         .nube-fab:active .nube-svg { transform: scale(0.92); }
         @keyframes nubeRespira { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 
