@@ -1917,6 +1917,12 @@ const CIELO = (() => {
     return { sun, moon, moonSVG, sunSVG, pinSVG };
 })();
 
+// Un solo día de luna llena por ciclo: el más cercano al momento de la llena (como en los calendarios)
+function esLunaLlena(d) {
+    const dist = o => Math.abs(CIELO.moon(new Date(d.getFullYear(), d.getMonth(), d.getDate() + o, 12)).p - 0.5);
+    const h = dist(0); return h < 0.04 && h <= dist(-1) && h < dist(1);
+}
+
 const CIELO_LOC_KEY = 'respira_cielo_loc';
 function cieloLugar() {
     try { const v = JSON.parse(localStorage.getItem(CIELO_LOC_KEY) || 'null'); if (v && isFinite(v.lat) && isFinite(v.lon)) return { lat: v.lat, lon: v.lon, label: 'Tu cielo', exact: true }; } catch (e) {}
@@ -2159,7 +2165,7 @@ function caminoStats(now) {
     dias.forEach(k => { const t = new Date(k + 'T12:00:00'); run = prev && (t - prev) / 86400000 === 1 ? run + 1 : 1; mejor = Math.max(mejor, run); prev = t; });
     const cuenta = {}; d.s.forEach(x => { cuenta[x.k] = (cuenta[x.k] || 0) + 1; });
     const fav = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a])[0] || null;
-    const lunaLlena = dias.some(k => ['Luna llena'].includes(CIELO.moon(new Date(k + 'T21:00:00')).name));
+    const lunaLlena = dias.some(k => esLunaLlena(new Date(k + 'T12:00:00')));
     const totalF = d.f.mejor + d.f.igual + d.f.peor;
     return { d, porDia, semana, minSemana, racha, mejorRacha: mejor, fav, favN: fav ? cuenta[fav] : 0, cuenta, dias, lunaLlena, totalF, sesiones: d.s.length };
 }
@@ -2205,7 +2211,7 @@ function openCamino() {
         const lunes = new Date(y, m, 1 + fila * 7 - pad); cal += `<span class="x w">${semISO(lunes)}</span>`;
         for (let c = 0; c < 7; c++) { const i = fila * 7 - pad + c + 1;
             if (i < 1 || i > nd) { cal += '<span class="x"></span>'; continue; }
-            const k = diaKey(new Date(y, m, i)), lu = CIELO.moon(new Date(y, m, i, 21)), llena = lu.name === 'Luna llena';
+            const k = diaKey(new Date(y, m, i)), lu = CIELO.moon(new Date(y, m, i, 21)), llena = esLunaLlena(new Date(y, m, i));
             cal += `<span class="${st.porDia[k] ? 'f' : ''} ${llena ? 'l' : ''} ${k === diaKey(now) ? 'hoy' : ''}" title="${lu.name}"><b>${i}</b>${CIELO.moonSVG(lu.p, 15)}</span>`; } }
     document.getElementById('cmCal').innerHTML = cal;
     const nadi = st.cuenta['nadi'] || 0;

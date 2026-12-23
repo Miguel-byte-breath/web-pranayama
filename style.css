@@ -1609,6 +1609,7 @@
         #caminoOverlay .cm-cal span.f { background: #a5d6a7; border: 2px solid #4e342e; color: #4e342e; font-weight: 800; }
         #caminoOverlay .cm-cal span.l { background: #fff7dc; border-color: #4e342e; }
         #caminoOverlay .cm-cal span.f.l { background: #a5d6a7; box-shadow: inset 0 0 0 3px #fff7dc; }
+        #caminoOverlay .cm-cal span.hoy { border: 2px dashed #e39a3b; }   /* hoy manda, también en luna llena */
         #caminoOverlay .cm-cal span.f.hoy { border-style: solid; border-color: #4e342e; }   /* respiraste con luna llena */
         #caminoOverlay .cm-ley { display: block; margin-top: 6px; }
         #caminoOverlay .cm-hitos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
