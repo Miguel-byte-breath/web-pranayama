@@ -2055,6 +2055,55 @@ function practicarCielo() {
 }
 document.addEventListener('DOMContentLoaded', renderCieloSemanaCard);
 
+// ===================== MÚSICA VIVA: una lista para este momento (rota cada semana) =====================
+const MUSICA_MOMENTO = {
+    manana: [
+        { t: 'Happiness Morning', s: 'Piano luminoso para empezar el día con buen pie', u: 'https://open.spotify.com/playlist/4DJ44mcKvm01zo8XQ9C7jD' },
+        { t: 'Morning Meditation', s: 'Shapes Of Solitude · calma serena para arrancar despacio', u: 'https://open.spotify.com/playlist/5KuPzUW897ZxbsiLdqRINh' }
+    ],
+    tarde: [
+        { t: 'Hazy Dreamscape Ambience', s: 'Ambiente brumoso y suave para bajar el ritmo', u: 'https://open.spotify.com/playlist/1M04DezXAZ9yk5xiJsfWk9' },
+        { t: 'Naruto para dormir', s: 'Versiones tranquilas de su banda sonora para soltar el día', u: 'https://open.spotify.com/playlist/3uLmiNkx9Ofv18JfErNNrA' }
+    ],
+    noche: [
+        { t: 'Minecraft Sleep Music for ADHD', s: 'Melodías suaves y espaciosas para dormir', u: 'https://open.spotify.com/playlist/73t8uPov5HZGwDY59tzD1D' }
+    ]
+};
+// De reserva (no se muestran): para dar entrada a una, muévela a su grupo de MUSICA_MOMENTO
+const MUSICA_RESERVA = [
+    { t: 'Chillout & Ambient · Morning Lights', s: 'Ambiente luminoso para empezar el día', u: 'https://open.spotify.com/playlist/0Np2ffgeX3Hghd5upk3ow0', momento: 'manana' }
+];
+const MUSICA_EMDR = [   // el hueco de EMDR se turna cada semana
+    { t: 'EMDR Bilateral Stimulation', s: 'Sonido que alterna de un oído a otro, para calmarte y centrarte', u: 'https://open.spotify.com/playlist/27xRjpvJ6pIBg286fQnNdW' },
+    { t: 'Calm – EMDR sounds', s: 'Sonidos bilaterales suaves para bajar revoluciones', u: 'https://open.spotify.com/playlist/6GGxthax54DPCMb1jZVsa6' }
+];
+const MUSICA_ICON = {
+    manana: '<path d="M6 28h28"/><path d="M11 28a9 9 0 0 1 18 0" class="mu-fill"/><path d="M20 10v4M9 16l3 2.5M31 16l-3 2.5M5 23h3M32 23h3"/><path d="M10 33h20" class="mu-c"/>',
+    tarde:  '<path d="M6 25h28"/><path d="M12 25a8 8 0 0 1 16 0" class="mu-fill"/><path d="M9 30q5.5 -3 11 0t11 0" class="mu-c"/><path d="M14 34q3 -2 6 0t6 0" class="mu-c"/><path d="M20 11v3M10 15l2 2M30 15l-2 2"/>',
+    noche:  '<path d="M23 7 A13 13 0 1 0 33 27 A10 10 0 1 1 23 7 Z" class="mu-fill"/><path d="M30 8 l1 2.2 2.2 1 -2.2 1 -1 2.2 -1 -2.2 -2.2 -1 2.2 -1 Z"/><circle cx="9" cy="10" r="1.2" class="mu-c"/>'
+};
+function musicaSemana() { return Math.floor((Date.now() - new Date(2026, 0, 5).valueOf()) / (7 * 86400000)); }   // semanas desde un lunes
+function musicaMomentoAhora() {
+    const now = new Date(), h = now.getHours() + now.getMinutes() / 60;
+    let finTarde = 20.5;   // por defecto; si sabemos tu cielo, hasta hora y media después del atardecer
+    try { const loc = cieloLugar(), s = CIELO.sun(now, loc.lat, loc.lon); if (s) finTarde = Math.min(22, s.set.getHours() + s.set.getMinutes() / 60 + 1.5); } catch (e) {}
+    if (h >= 5 && h < 13) return 'manana';
+    if (h >= 13 && h < finTarde) return 'tarde';
+    return 'noche';
+}
+function renderMusica() {
+    const m = musicaMomentoAhora(), lista = MUSICA_MOMENTO[m], sem = musicaSemana();
+    const x = lista[((sem % lista.length) + lista.length) % lista.length];
+    const titulo = { manana: 'Para esta mañana', tarde: 'Para esta tarde', noche: 'Para esta noche' }[m];
+    const tT = document.getElementById('musicaMomentoT'); if (tT) tT.textContent = titulo;
+    const box = document.getElementById('musicaMomento');
+    if (box) box.innerHTML = `<a class="focusnaut-card mu-momento mu-${m}" href="${x.u}" target="_blank" rel="noopener">
+        <span class="mu-icbox"><svg class="mu-ic" viewBox="0 0 40 40" aria-hidden="true">${MUSICA_ICON[m]}</svg></span>
+        <div class="mu-txt"><h3>${x.t}</h3><p>${x.s}</p><span class="focusnaut-badge"><i class="mu-dot"></i>Abrir en Spotify</span></div></a>`;
+    const e = MUSICA_EMDR[((sem % 2) + 2) % 2], a = document.getElementById('musicaEmdr');
+    if (a) { a.href = e.u; document.getElementById('musicaEmdrT').textContent = e.t; document.getElementById('musicaEmdrS').textContent = e.s; }
+}
+
 // --- LÓGICA DEFINITIVA PAISAJE SONORO ---
 
 function openSoundscapeSettings(fromBreathing) {
@@ -2889,6 +2938,7 @@ function closeBreathingOverlay() {
 }
 function openFocusnautOverlay() {
     document.getElementById('focusnautOverlay').style.display = 'flex';
+    renderMusica();
 }
 function closeFocusnautOverlay() {
     document.getElementById('focusnautOverlay').style.display = 'none';

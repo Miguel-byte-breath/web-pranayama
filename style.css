@@ -1498,6 +1498,15 @@
         #cieloSemanaOverlay .cs-niy-s { font-family: 'Manrope', sans-serif; font-size: 0.82rem; color: #6d4c41; }
         #cieloSemanaOverlay .cs-nota { font-family: 'Manrope', sans-serif; font-size: 0.72rem; color: #8d6e63; margin: 18px 0 0; max-width: 320px; }
 
+        /* Música viva: secciones y tarjeta del momento */
+        #focusnautOverlay .mu-section { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.45rem; color: #4e342e; text-align: left; margin: 4px 0 -4px 6px; }
+        body #focusnautOverlay .mu-momento.mu-manana { background: color-mix(in srgb, #ffcc80 35%, #fff) !important; }
+        body #focusnautOverlay .mu-momento.mu-tarde { background: color-mix(in srgb, #f4b6c2 35%, #fff) !important; }
+        body #focusnautOverlay .mu-momento.mu-noche { background: color-mix(in srgb, #c9d3f0 45%, #fff) !important; }
+        #focusnautOverlay .mu-manana .mu-ic .mu-fill { fill: #ffcc80; }
+        #focusnautOverlay .mu-tarde .mu-ic .mu-fill { fill: #ffb38a; }
+        #focusnautOverlay .mu-noche .mu-ic .mu-fill { fill: #fff7dc; }
+
         /* ===== LA NUBECITA ===== */
         .nube-fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 400;
             background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;

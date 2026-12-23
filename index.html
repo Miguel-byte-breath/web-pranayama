@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.66">
+    <link rel="stylesheet" href="style.css?v=3.0.67">
 </head>
 <body>
 
@@ -388,12 +388,15 @@
 <div id="focusnautOverlay">
     <button onclick="closeFocusnautOverlay()" style="position:absolute;top:25px;left:25px;background:none;border:none;color:var(--accent);font-family:'Manrope',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;padding:6px 10px;">← Menú</button>
     <h2 class="overlay-title">Música</h2>
-    <p class="overlay-subtitle">Música curada para concentrarte · Spotify</p>
+    <p class="overlay-subtitle">Música para cada momento del día · Spotify</p>
     <div class="focusnaut-cards">
-        <a class="focusnaut-card" href="https://open.spotify.com/playlist/27xRjpvJ6pIBg286fQnNdW?si=31f926e87dda4b29" target="_blank" rel="noopener">
+        <div class="mu-section" id="musicaMomentoT">Para este momento</div>
+        <div id="musicaMomento"></div>
+        <div class="mu-section">Tus imprescindibles</div>
+        <a class="focusnaut-card" id="musicaEmdr" href="https://open.spotify.com/playlist/27xRjpvJ6pIBg286fQnNdW?si=31f926e87dda4b29" target="_blank" rel="noopener">
             <span class="mu-icbox"><svg class="mu-ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15q4-7 8 0t8 0t8 0t8 0"/><path d="M4 26q4 7 8 0t8 0t8 0t8 0" class="mu-c"/></svg></span>
-            <div class="mu-txt"><h3>EMDR Bilateral Stimulation</h3>
-            <p>Sonido que alterna de un oído a otro, para calmarte y centrarte</p>
+            <div class="mu-txt"><h3 id="musicaEmdrT">EMDR Bilateral Stimulation</h3>
+            <p id="musicaEmdrS">Sonido que alterna de un oído a otro, para calmarte y centrarte</p>
             <span class="focusnaut-badge"><i class="mu-dot"></i>Abrir en Spotify</span></div>
         </a>
         <a class="focusnaut-card" href="https://open.spotify.com/playlist/2Iug1PcFU5lgQ6LO97GP9K" target="_blank" rel="noopener">
@@ -402,10 +405,10 @@
             <p>Ritmos binaurales para concentrarte y estudiar durante horas</p>
             <span class="focusnaut-badge"><i class="mu-dot"></i>Abrir en Spotify</span></div>
         </a>
-        <a class="focusnaut-card" href="https://open.spotify.com/intl-es/album/02GSMZnoKZ7g4YAvfAsFi5?si=Pr30qtMvSd2vuSCzUg5EwA" target="_blank" rel="noopener">
-            <span class="mu-icbox"><svg class="mu-ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="10" width="28" height="21" rx="3"/><path d="M13 10v21M20 10v21M27 10v21"/><path d="M11 10v12h4V10M25 10v12h4V10" class="mu-c mu-fill"/></svg></span>
-            <div class="mu-txt"><h3>Glass Minds — Archive</h3>
-            <p>Un disco íntimo e introspectivo, para escuchar despacio</p>
+        <a class="focusnaut-card" href="https://open.spotify.com/playlist/59W5xeJgNB53rl5fB6CEiz" target="_blank" rel="noopener">
+            <span class="mu-icbox"><svg class="mu-ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M23 7 A13 13 0 1 0 33 27 A10 10 0 1 1 23 7 Z" class="mu-fill"/><path d="M30 8 l1 2.2 2.2 1 -2.2 1 -1 2.2 -1 -2.2 -2.2 -1 2.2 -1 Z"/><path d="M8 33 q3 -3 6 0 t6 0" class="mu-c"/></svg></span>
+            <div class="mu-txt"><h3>Studio Ghibli para dormir</h3>
+            <p>Melodías tiernas y tranquilas de bandas sonoras, para bajar el ritmo y dormir</p>
             <span class="focusnaut-badge"><i class="mu-dot"></i>Abrir en Spotify</span></div>
         </a>
     </div>
@@ -903,5 +906,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.66" defer></script>
+<script src="app.js?v=3.0.67" defer></script>
 
