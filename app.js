@@ -1285,6 +1285,42 @@ function openLecturaOverlay() {
     menu.style.opacity = '0';
     setTimeout(() => menu.style.display = 'none', 400);
     document.getElementById('lecturaSelectOverlay').style.display = 'flex';
+    cargarLecturas();
+}
+
+// --- RINCÓN DE LECTURA VIVO: últimos artículos gratuitos (api/lecturas, con caché en Vercel) ---
+let _lecturasOk = false;
+const escAttr = s => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function fechaCorta(iso) {
+    if (!iso) return '';
+    const d = new Date(iso), dias = Math.floor((Date.now() - d) / 86400000);
+    if (dias <= 0) return 'hoy';
+    if (dias === 1) return 'ayer';
+    if (dias < 7) return 'hace ' + dias + ' días';
+    return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+}
+function tarjetaLectura(a, fija) {
+    return `<div class="refugio-card${fija ? ' lectura-fija' : ''}">
+        ${fija ? `<span class="lectura-sticker">Lo último de ${escAttr((a.autor || '').split(' ')[0])}</span>` : ''}
+        <div class="refugio-title">${escAttr(a.titulo)}</div>
+        <div class="refugio-author">${escAttr(a.autor)}${a.fecha ? ' · ' + fechaCorta(a.fecha) : ''}</div>
+        ${a.extracto ? `<div class="refugio-excerpt">${escAttr(a.extracto)}</div>` : ''}
+        <a href="${escAttr(a.link)}" target="_blank" rel="noopener noreferrer" class="refugio-btn">📖 Leer en Substack</a>
+    </div>`;
+}
+async function cargarLecturas() {
+    if (_lecturasOk) return;
+    const box = document.getElementById('lecturaCards');
+    if (!box) return;
+    try {
+        const r = await fetch('/api/lecturas');
+        if (!r.ok) return;
+        const d = await r.json();
+        const otras = (d && d.otras) || [];
+        if (!d || (!d.fija && !otras.length)) return;
+        box.innerHTML = (d.fija ? tarjetaLectura(d.fija, true) : '') + otras.map(a => tarjetaLectura(a, false)).join('');
+        _lecturasOk = true;
+    } catch (e) { /* sin conexión: se quedan las fichas de siempre */ }
 }
 
 function closeLecturaOverlay() {
