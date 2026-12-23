@@ -1419,9 +1419,10 @@ function nubePintar(recien) {
     const hoy = st.porDia[diaKey(new Date())];
     document.getElementById('nbSub').textContent = hoy ? 'Ya respiraste hoy ✨ ¿Otro momento?' : '¿Respiramos un momento?';
     const min = Math.round(st.minSemana);
-    document.getElementById('nbCam').innerHTML = !st.sesiones ? 'Tu camino empieza con tu primera respiración'
-        : st.racha ? `<b>${st.racha} ${st.racha === 1 ? 'día' : 'días seguidos'}</b> · ${min} min esta semana`
-        : `<b>${min} min</b> esta semana`;
+    // Sin sesiones no hay camino que enseñar: la línea aparece tras la primera respiración (solo datos)
+    document.getElementById('nbCamBtn').style.display = st.sesiones ? '' : 'none';
+    document.getElementById('nbCam').innerHTML = st.racha ? `🌱 <b>${st.racha} ${st.racha === 1 ? 'día' : 'días seguidos'}</b> · ${min} min`
+        : `🌱 <b>${min} min</b> esta semana`;
 }
 function nubeGuardarNombre() {
     const v = (document.getElementById('nbNombre').value || '').trim().slice(0, 24);

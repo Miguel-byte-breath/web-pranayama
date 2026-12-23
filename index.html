@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.74">
+    <link rel="stylesheet" href="style.css?v=3.0.75">
 </head>
 <body>
 
@@ -907,9 +907,9 @@
         <div id="nbMain" class="nb-paso">
             <p class="nb-hi" id="nbSaludo">Hola 🌿</p>
             <p class="nb-sub" id="nbSub">¿Respiramos un momento?</p>
-            <button class="nb-cam" onclick="closeNube(); openCamino();"><span>🌱</span><span id="nbCam">Tu camino</span><span class="nb-ar">Tu camino →</span></button>
             <button class="nb-big" onclick="nubeRespirar()"><span class="nb-esf"></span><span><b>Respirar un momento</b><small>Coherencia · 5-5 · 2 minutos</small></span></button>
             <button class="nb-wr" onclick="closeNube(); openReframeOverlay(true);">✍️ Escribir lo que siento</button>
+            <button class="nb-cam" id="nbCamBtn" onclick="closeNube(); openCamino();"><span id="nbCam"></span> · <u>ver tu camino →</u></button>
         </div>
     </div>
 </div>
@@ -928,5 +928,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.74" defer></script>
+<script src="app.js?v=3.0.75" defer></script>
 
