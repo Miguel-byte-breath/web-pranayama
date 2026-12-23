@@ -1906,9 +1906,31 @@ function renderCielo() {
             <button type="button" class="cielo-it" onclick="cieloFrase('luna')" aria-label="${m.name}">${CIELO.moonSVG(m.p, 28)}<span class="cielo-nm">${m.name}</span></button>
             <button type="button" class="cielo-it" onclick="cieloFrase('sol')" aria-label="Salida y puesta de sol">${CIELO.sunSVG(28)}<span class="cielo-hr">${horas}</span></button>
         </div>
-        <div class="cielo-f">${fecha}${loc.label ? ' · <b>' + loc.label + '</b>' : ''}
+        <div class="cielo-f">${fecha}${loc.label ? ' · <b>' + loc.label + '</b>' : ''}${loc.exact ? '<span class="cielo-temp" id="cieloTemp" title="Temperatura · datos de Open-Meteo.com"></span>' : ''}
             <button type="button" class="cielo-pin" onclick="cieloUbicar()" title="${pinTitle}" aria-label="${pinTitle}">${CIELO.pinSVG(15)}</button></div>
         <div class="cielo-frase" id="cieloFrase" aria-live="polite"></div>`;
+    if (loc.exact) cieloTemperatura(loc);
+}
+
+// Temperatura (solo si la persona activó su ubicación): se pregunta a Open-Meteo con la posición
+// redondeada a ~10 km, como mucho cada 30 minutos. Sin conexión, simplemente no se muestra.
+const CIELO_TEMP_KEY = 'respira_cielo_temp';
+function cieloTemperatura(loc) {
+    const lat = Math.round(loc.lat * 10) / 10, lon = Math.round(loc.lon * 10) / 10;
+    const show = t => { const e = document.getElementById('cieloTemp'); if (e && isFinite(t)) e.textContent = ' · ' + Math.round(t) + '°'; };
+    let c = null; try { c = JSON.parse(localStorage.getItem(CIELO_TEMP_KEY) || 'null'); } catch (e) {}
+    const same = c && c.lat === lat && c.lon === lon;
+    if (same) show(c.t);                                           // la última conocida, al momento
+    if (same && Date.now() - c.at < 30 * 60 * 1000) return;
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m`, { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+            const t = d && d.current && d.current.temperature_2m;
+            if (!isFinite(t)) return;
+            try { localStorage.setItem(CIELO_TEMP_KEY, JSON.stringify({ t, at: Date.now(), lat, lon })); } catch (e) {}
+            show(t);
+        })
+        .catch(() => {});
 }
 
 function cieloUbicar() {
