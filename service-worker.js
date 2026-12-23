@@ -1,4 +1,4 @@
-const CACHE_NAME = 'respira-v3.0.61';
+const CACHE_NAME = 'respira-v3.0.62';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',

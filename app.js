@@ -2031,7 +2031,7 @@ const FOCUS_CONFIG = {
     brown: {
         type: 'RUIDO MARRÓN',
         name: 'Tierra y Liberación',
-        freq: '174 Hz · liberación de tensión',
+        freq: '174 Hz · tono grave para soltar tensión',
         hz: 174,
         orbFrom: 'radial-gradient(circle at 35% 35%, #a1887f, #6d4c41)',
         noiseType: 'brown'
@@ -2039,7 +2039,7 @@ const FOCUS_CONFIG = {
     pink: {
         type: 'RUIDO ROSA',
         name: 'Claridad',
-        freq: '528 Hz · reparación y claridad',
+        freq: '528 Hz · tono claro y luminoso',
         hz: 528,
         orbFrom: 'radial-gradient(circle at 35% 35%, #f48fb1, #c2185b)',
         noiseType: 'pink'
@@ -2047,7 +2047,7 @@ const FOCUS_CONFIG = {
     green: {
         type: 'RUIDO VERDE',
         name: 'Calma Activa',
-        freq: '396 Hz · liberación del miedo',
+        freq: '396 Hz · tono sereno y estable',
         hz: 396,
         orbFrom: 'radial-gradient(circle at 35% 35%, #a5d6a7, #388e3c)',
         noiseType: 'green'
@@ -2070,11 +2070,11 @@ let focusMode = 'both';     // 'both' | 'noise' | 'tone'
 // ── ENTORNO PERSONALIZADO — PAD ──
 const PAD_FREQ_DESCS = {
     0:   'Sin tono · solo ruido',
-    174: '174 Hz · alivio del dolor y la tensión',
-    396: '396 Hz · liberación del miedo y la culpa',
-    528: '528 Hz · reparación y transformación',
-    639: '639 Hz · conexión y relaciones',
-    741: '741 Hz · expresión y solución de problemas',
+    174: '174 Hz · grave y envolvente',
+    396: '396 Hz · sereno, como un suelo firme',
+    528: '528 Hz · claro y luminoso',
+    639: '639 Hz · cálido y abierto',
+    741: '741 Hz · brillante y despierto',
 };
 
 let padPosX = 0.5;   // 0=marrón, 0.5=rosa, 1=verde
