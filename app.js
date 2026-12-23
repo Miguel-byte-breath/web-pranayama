@@ -725,7 +725,7 @@
         const prev = keep ? { music: state.music, quotes: state.quotesEnabled, target: state.cycleTarget, cyc: state.cyc } : null;
         state.fromPill = (k === 'pill');
         const stopBtn = document.getElementById('stopBtn');
-        if (stopBtn) stopBtn.textContent = (state.fromPill || _fromReframe || (typeof _fromNiyama !== 'undefined' && _fromNiyama) || (typeof _fromCielo !== 'undefined' && _fromCielo) || (typeof _fromHome !== 'undefined' && _fromHome)) ? 'Terminar' : '← Volver';   // «Terminar» si al acabar hay algo más
+        if (stopBtn) stopBtn.textContent = (state.fromPill || _fromReframe || (typeof _fromNiyama !== 'undefined' && _fromNiyama) || (typeof _fromCielo !== 'undefined' && _fromCielo) || (typeof _fromHome !== 'undefined' && _fromHome) || (typeof _fromCamino !== 'undefined' && _fromCamino)) ? 'Terminar' : '← Volver';   // «Terminar» si al acabar hay algo más
         if(!prepareData(k)) {
             alert('Error: Patrón no encontrado');
             return;
@@ -800,6 +800,7 @@
         // --------------------------------------
         ambientAudio.pause();
         const pillCycles = state.cyc;
+        try { if (pillCycles >= 1) caminoRegistrar(state.pk, pillCycles * state.dur); } catch (e) {}   // Tu camino (solo en este móvil)
         state.run = false;
         clearTimeout(scheduleTimerID);
         els.sph.style.transform = 'scale(0.8)';
@@ -833,11 +834,14 @@
             restoreReframeOrigin();                       // lo que había debajo (menú o la pantalla donde se abrió la nube)
             // «Solo necesito calmarme» sin un ciclo completo: no hay nada que preguntar, volvemos sin más
             if (!(_lastReframeData && _lastReframeData.calm && pillCycles < 1)) reopenReframeOverlay(pillCycles);
+        } else if (typeof _fromCamino !== 'undefined' && _fromCamino) {
+            _fromCamino = false;
+            openCamino();                        // de vuelta a tu camino, ya con esta sesión sumada
         } else if (typeof _fromHome !== 'undefined' && _fromHome) {
             _fromHome = false;                   // desde «Respirar ahora»: de vuelta al inicio
             const menu = document.getElementById('selectionMenu');
             menu.style.display = 'flex'; menu.style.opacity = '1';
-            renderHome();
+            renderHome(); renderCaminoTile();
         } else if (typeof _fromCielo !== 'undefined' && _fromCielo) {
             _fromCielo = false;
             openCieloSemana();                   // de vuelta al cielo de la semana
@@ -1417,7 +1421,7 @@ function nubeCalm() {
 // La nube solo aparece cuando no hay una sesión ni una pantalla «de momento especial» encima
 const NUBE_HIDE_ON = ['reframeOverlay', 'pillOverlay', 'pillEndOverlay', 'psOverlay', 'loadingOverlay', 'guideOverlay',
     'nadiInfoOverlay', 'cycleTargetOverlay', 'focusSessionOverlay', 'focusPadOverlay', 'shareModal',
-    'shareConfigOverlay', 'customOverlay', 'moveNotice', 'pildoraOverlay', 'cieloSemanaOverlay'];
+    'shareConfigOverlay', 'customOverlay', 'moveNotice', 'pildoraOverlay', 'cieloSemanaOverlay', 'caminoOverlay'];
 function updateNube() {
     const fab = document.getElementById('nubeFab');
     if (!fab) return;
@@ -1602,6 +1606,7 @@ function reopenReframeOverlay(cycles) {
 
 // --- «¿Cómo te has quedado?»: respuestas escritas por nosotros (sin IA, sin enviar nada) ---
 function reframeCheckin(feel) {
+    try { caminoSentir(feel); } catch (e) {}
     document.querySelectorAll('#reframeCheckin .rf-feel button').forEach(b =>
         b.classList.toggle('chosen', b.dataset.feel === feel));
     if (_lastReframeData) _lastReframeData.checkin = feel;
@@ -1770,6 +1775,7 @@ async function reframeThought() {
             textEl.innerHTML = renderCrisis(data);
         } else if (data.structured) {
             _lastReframeData = Object.assign({}, data, { thought });
+            try { caminoReflexion(); } catch (e) {}
             textEl.innerHTML = renderStructuredReframe(data);
         } else {
             _lastReframeData = null;
@@ -2119,6 +2125,130 @@ function renderMusica() {
     const e = MUSICA_EMDR[((sem % 2) + 2) % 2], a = document.getElementById('musicaEmdr');
     if (a) { a.href = e.u; document.getElementById('musicaEmdrT').textContent = e.t; document.getElementById('musicaEmdrS').textContent = e.s; }
 }
+
+// ===================== TU CAMINO: sesiones, sensaciones e hitos (solo en este móvil) =====================
+const CAMINO_KEY = 'respira_camino';
+function caminoLeer() {
+    try { const d = JSON.parse(localStorage.getItem(CAMINO_KEY) || 'null'); if (d && Array.isArray(d.s)) return Object.assign({ f: { mejor: 0, igual: 0, peor: 0 }, r: 0, nombre: '' }, d); } catch (e) {}
+    return { v: 1, s: [], f: { mejor: 0, igual: 0, peor: 0 }, r: 0, nombre: '' };
+}
+function caminoEscribir(d) { try { d.s = d.s.slice(-600); localStorage.setItem(CAMINO_KEY, JSON.stringify(d)); } catch (e) {} }
+const diaKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+function caminoRegistrar(k, segundos) {
+    if (!k || !(segundos > 20)) return;                 // al menos un ciclo de verdad
+    const d = caminoLeer();
+    d.s.push({ d: diaKey(new Date()), k: String(k), m: Math.round(segundos / 6) / 10 });
+    caminoEscribir(d);
+}
+function caminoSentir(feel) { const d = caminoLeer(); if (d.f[feel] !== undefined) { d.f[feel]++; caminoEscribir(d); } }
+function caminoReflexion() { const d = caminoLeer(); d.r = (d.r || 0) + 1; caminoEscribir(d); }
+
+function caminoStats(now) {
+    now = now || new Date();
+    const d = caminoLeer(), porDia = {};
+    d.s.forEach(x => { porDia[x.d] = (porDia[x.d] || 0) + x.m; });
+    const lunes = new Date(now); lunes.setHours(12, 0, 0, 0); lunes.setDate(lunes.getDate() - ((lunes.getDay() + 6) % 7));
+    const semana = [...Array(7)].map((_, i) => { const x = new Date(lunes); x.setDate(lunes.getDate() + i); return { k: diaKey(x), futuro: x > now && diaKey(x) !== diaKey(now) }; });
+    const minSemana = semana.reduce((a, x) => a + (porDia[x.k] || 0), 0);
+    // racha: días seguidos hasta hoy (o hasta ayer, si hoy aún no has respirado)
+    let racha = 0; const c = new Date(now); c.setHours(12, 0, 0, 0);
+    if (!porDia[diaKey(c)]) c.setDate(c.getDate() - 1);
+    while (porDia[diaKey(c)]) { racha++; c.setDate(c.getDate() - 1); }
+    // mejor racha de siempre (para el hito de la semana completa)
+    const dias = Object.keys(porDia).sort(); let mejor = 0, run = 0, prev = null;
+    dias.forEach(k => { const t = new Date(k + 'T12:00:00'); run = prev && (t - prev) / 86400000 === 1 ? run + 1 : 1; mejor = Math.max(mejor, run); prev = t; });
+    const cuenta = {}; d.s.forEach(x => { cuenta[x.k] = (cuenta[x.k] || 0) + 1; });
+    const fav = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a])[0] || null;
+    const lunaLlena = dias.some(k => ['Luna llena'].includes(CIELO.moon(new Date(k + 'T21:00:00')).name));
+    const totalF = d.f.mejor + d.f.igual + d.f.peor;
+    return { d, porDia, semana, minSemana, racha, mejorRacha: mejor, fav, favN: fav ? cuenta[fav] : 0, cuenta, dias, lunaLlena, totalF, sesiones: d.s.length };
+}
+const CAMINO_NOMBRES = { 'box': ['Cuadrada · Enfoque', '4-4-4-4'], '4-7-8b': ['Pausa relajante', '4-7-8'], '4-4-6-2': ['Relax profundo', '4-4-6-2'], '5-5': ['Coherencia', '5-5'], 'nadi': ['Nadi Shodhana', '4-2-4'] };
+function caminoNombre(k) { return CAMINO_NOMBRES[k] || (k === 'pill' ? ['Una píldora', ''] : k === 'custom' ? ['Tu respiración personalizada', ''] : ['Paisaje sonoro', k]); }
+
+function renderCaminoTile() {
+    const st = caminoStats(), t = document.getElementById('hbCmT'), p = document.getElementById('hbCmP'); if (!t) return;
+    if (!st.sesiones) { t.textContent = 'Empieza hoy'; p.textContent = 'Tu primera respiración planta la semilla'; return; }
+    const min = Math.round(st.minSemana);
+    t.textContent = (st.racha ? st.racha + (st.racha === 1 ? ' día' : ' días seguidos') : 'Esta semana') + ' · ' + min + ' min';
+    p.textContent = st.totalF >= 3 ? 'Te has quedado mejor ' + Math.round(st.d.f.mejor / st.totalF * 10) + ' de cada 10 veces' : 'Mira cómo va creciendo tu camino';
+}
+function openCamino() {
+    const st = caminoStats(), now = new Date(), set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    const h = now.getHours(), saludo = h < 13 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches';
+    const hola = document.getElementById('cmHola');
+    hola.innerHTML = st.d.nombre ? `${saludo}, ${escAttr(st.d.nombre)} 🌿 <button class="cm-mini" onclick="caminoEditarNombre()">cambiar</button>`
+        : `${saludo} 🌿 <button class="cm-mini" onclick="caminoEditarNombre()">¿Cómo te llamas?</button>`;
+    // planta: crece con los minutos de la semana (0, 1, 2 o 3 hojas)
+    const min = Math.round(st.minSemana), hojas = min >= 30 ? 3 : min >= 10 ? 2 : min > 0 ? 1 : 0;
+    document.querySelectorAll('#caminoOverlay .cm-h1, #caminoOverlay .cm-h2, #caminoOverlay .cm-h3').forEach((e, i) => e.style.display = i < hojas ? '' : 'none');
+    set('cmMin', min + (min === 1 ? ' minuto' : ' minutos'));
+    set('cmMinS', hojas === 0 ? 'tu planta espera su primer aliento' : hojas === 3 ? 'respirando contigo · tu planta está preciosa' : 'respirando contigo · tu planta va creciendo');
+    document.getElementById('cmWeek').innerHTML = st.semana.map((x, i) => `<div class="cm-d"><div class="cm-dot ${st.porDia[x.k] ? 'f' : ''} ${x.k === diaKey(now) && !st.porDia[x.k] ? 'hoy' : ''}"></div>${'LMXJVSD'[i]}</div>`).join('');
+    set('cmRacha', st.racha + (st.racha === 1 ? ' día' : ' días'));
+    set('cmRachaS', st.racha ? 'seguidos. Sin prisa: cada día cuenta.' : st.sesiones ? 'Bienvenido de vuelta: hoy es buen día para retomarlo.' : 'Cada día que respires, sumará aquí.');
+    const f = st.d.f, T = st.totalF || 1;
+    document.getElementById('cmBar').innerHTML = st.totalF ? `<i style="width:${f.mejor / T * 100}%;background:#ffcc80"></i><i style="width:${f.igual / T * 100}%;background:#e0d6c8"></i><i style="width:${f.peor / T * 100}%;background:#90caf9"></i>` : '';
+    set('cmSent', st.totalF ? '☀️ Mejor ' + Math.round(f.mejor / T * 10) + ' de cada 10 veces' : 'Cuando respires desde Transforma, verás aquí cómo te quedas.');
+    const favBox = document.getElementById('cmFavBox');
+    if (st.fav) { const n = caminoNombre(st.fav); favBox.style.display = ''; set('cmFav', n[0] + (n[1] ? ' · ' + n[1] : '')); set('cmFavS', 'la has elegido ' + st.favN + (st.favN === 1 ? ' vez' : ' veces'));
+        const go = document.getElementById('cmFavGo'); go.style.display = patterns[st.fav] ? '' : 'none'; go.onclick = () => { closeCamino(); _fromCamino = true; start(st.fav); }; }
+    else favBox.style.display = 'none';
+    // calendario del mes
+    const y = now.getFullYear(), m = now.getMonth(), nd = new Date(y, m + 1, 0).getDate(), pad = (new Date(y, m, 1).getDay() + 6) % 7;
+    set('cmMes', now.toLocaleDateString('es-ES', { month: 'long' }).replace(/^./, c => c.toUpperCase()));
+    let cal = '<span class="x">L</span><span class="x">M</span><span class="x">X</span><span class="x">J</span><span class="x">V</span><span class="x">S</span><span class="x">D</span>' + '<span class="x"></span>'.repeat(pad);
+    for (let i = 1; i <= nd; i++) { const k = diaKey(new Date(y, m, i)); const llena = CIELO.moon(new Date(y, m, i, 21)).name === 'Luna llena';
+        cal += `<span class="${st.porDia[k] ? 'f' : ''} ${llena ? 'l' : ''}">${llena && !st.porDia[k] ? '🌕' : i}</span>`; }
+    document.getElementById('cmCal').innerHTML = cal;
+    const nadi = st.cuenta['nadi'] || 0;
+    const hitos = [
+        ['🌱 Primera respiración', st.sesiones >= 1, '#e8f5e9'],
+        ['🌕 Respiraste con la luna llena', st.lunaLlena, '#fff7dc'],
+        ['Primera semana completa', st.mejorRacha >= 7, '#e8f5e9'],
+        ['10 reflexiones', (st.d.r || 0) >= 10, '#fde4ea'],
+        ['Nadi × 10', nadi >= 10, '#e3f2fd'],
+        ['30 días respirando', st.dias.length >= 30, '#f3e5f5'],
+        ['100 minutos', st.d.s.reduce((a, x) => a + x.m, 0) >= 100, '#ffe0b2']
+    ];
+    document.getElementById('cmHitos').innerHTML = hitos.map(([t, ok, bg]) => `<span class="cm-st ${ok ? '' : 'off'}" style="${ok ? 'background:' + bg : ''}">${t}</span>`).join('');
+    set('cmAviso', '');
+    const ov = document.getElementById('caminoOverlay'); ov.style.display = 'flex'; ov.scrollTop = 0;
+}
+function closeCamino() { document.getElementById('caminoOverlay').style.display = 'none'; renderCaminoTile(); }
+let _fromCamino = false;
+function caminoEditarNombre() {
+    const hola = document.getElementById('cmHola'), d = caminoLeer();
+    hola.innerHTML = `<input class="cm-nombre" id="cmNombre" maxlength="24" placeholder="Tu nombre (opcional)" value="${escAttr(d.nombre || '')}"> <button class="cm-mini" onclick="caminoGuardarNombre()">Guardar</button>`;
+    setTimeout(() => document.getElementById('cmNombre').focus(), 50);
+}
+function caminoGuardarNombre() { const d = caminoLeer(); d.nombre = (document.getElementById('cmNombre').value || '').trim().slice(0, 24); caminoEscribir(d); openCamino(); }
+function caminoGuardar() {
+    const d = caminoLeer(), blob = new Blob([JSON.stringify({ app: 'Respira', tipo: 'camino', ...d }, null, 1)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'respira-mi-camino-' + diaKey(new Date()) + '.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    document.getElementById('cmAviso').textContent = '✓ Guardado como ' + a.download + '. Para recuperarlo en otro móvil, usa «📂 Abrir».';
+}
+function caminoAbrir(input) {
+    const file = input.files && input.files[0]; input.value = ''; if (!file) return;
+    const aviso = t => { document.getElementById('cmAviso').textContent = t; };
+    if (file.size > 300000) { aviso('Ese archivo es demasiado grande para ser tu camino de Respira.'); return; }
+    const r = new FileReader();
+    r.onload = () => {
+        try {
+            const j = JSON.parse(String(r.result || ''));
+            if (!j || j.app !== 'Respira' || !Array.isArray(j.s)) throw 0;
+            const d = caminoLeer(), vistos = new Set(d.s.map(x => x.d + x.k + x.m));
+            j.s.forEach(x => { if (x && x.d && x.k && isFinite(x.m) && !vistos.has(x.d + x.k + x.m)) d.s.push({ d: String(x.d).slice(0, 10), k: String(x.k).slice(0, 12), m: +x.m }); });
+            d.s.sort((a, b) => a.d.localeCompare(b.d));
+            ['mejor', 'igual', 'peor'].forEach(k => d.f[k] = Math.max(d.f[k] || 0, (j.f && +j.f[k]) || 0));
+            d.r = Math.max(d.r || 0, +j.r || 0); if (!d.nombre && j.nombre) d.nombre = String(j.nombre).slice(0, 24);
+            caminoEscribir(d); openCamino(); aviso('✓ Tu camino se ha recuperado.');
+        } catch (e) { aviso('Este archivo no parece un camino guardado con Respira.'); }
+    };
+    r.readAsText(file, 'utf-8');
+}
+document.addEventListener('DOMContentLoaded', renderCaminoTile);
 
 // ===================== NAVIDAD (del 20 de diciembre al 6 de enero, sola) =====================
 function esNavidad(d) { d = d || new Date(); const m = d.getMonth(), x = d.getDate(); return (m === 11 && x >= 20) || (m === 0 && x <= 6); }
