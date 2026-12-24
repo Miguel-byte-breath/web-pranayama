@@ -2380,6 +2380,27 @@ function empezarSugerida() {
     start(s.p);
     setTimeout(() => { try { setCycleTarget(s.c); } catch (e) {} }, 250);
 }
+// Las siete lunas de la semana (pantalla grande): cada día con su fase real (ciclo de ~29,5 días).
+// La de hoy respira con su luz, sin cambiar de forma: se ilumina al inhalar, se queda al retener y se apaga suave al exhalar.
+const lunaSVG = (p, size) => CIELO.moonSVG(p, size).replace('fill="#d9cdbd"', 'fill="#8d7b6e"');   // lado oscuro con más contraste
+function renderLunasSemana(pk) {
+    const box = document.getElementById('hbLunas'); if (!box) return;
+    const hoy = new Date(), lunes = new Date(hoy); lunes.setHours(21, 0, 0, 0); lunes.setDate(lunes.getDate() - ((lunes.getDay() + 6) % 7));
+    const iHoy = (hoy.getDay() + 6) % 7;
+    box.innerHTML = 'LMXJVSD'.split('').map((l, i) => {
+        const d = new Date(lunes); d.setDate(lunes.getDate() + i);
+        return `<span class="${i === iHoy ? 'hoy' : ''}"><i>${lunaSVG(CIELO.moon(d).p, i === iHoy ? 30 : 22)}</i><b>${l}</b></span>`;
+    }).join('');
+    const luna = box.querySelector('.hoy i'); if (!luna || !luna.animate) return;
+    try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+    const fases = (typeof patterns !== 'undefined' && patterns[pk]) || patterns['5-5'];
+    const total = fases.reduce((a, f) => a + f.b, 0);
+    const TENUE = { filter: 'brightness(0.86)', boxShadow: '0 0 0 4px rgba(255,247,220,.6), 0 0 6px 2px rgba(255,236,170,.25)' };
+    const LUZ   = { filter: 'brightness(1.12)', boxShadow: '0 0 0 6px rgba(255,247,220,.95), 0 0 22px 10px rgba(255,236,170,.7)' };
+    let t = 0, est = TENUE; const kf = [Object.assign({ offset: 0 }, TENUE)];
+    fases.forEach(f => { t += f.b; est = f.y === 'rise' ? LUZ : f.y === 'fall' ? TENUE : est; kf.push(Object.assign({ offset: t / total, easing: 'ease-in-out' }, est)); });
+    luna.animate(kf, { duration: total * 1000, iterations: Infinity });
+}
 let _homeLecturas = null;
 function renderHome() {
     const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
@@ -2390,6 +2411,7 @@ function renderHome() {
     try {
         const c = cieloSemana(new Date());
         set('hbCsT', c.titulo); set('hbCsP', c.plan.tema); set('hbCsB', BREATH_NOMBRE[c.plan.p][1] + ' · ' + c.plan.c + ' rondas');
+        renderLunasSemana(c.plan.p);
     } catch (e) {}
     try {
         const m = musicaMomentoAhora(), lista = MUSICA_MOMENTO[m], sem = musicaSemana();
