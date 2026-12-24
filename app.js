@@ -2141,6 +2141,8 @@ function openCieloSemana() {
     set('csTema', c.plan.tema); set('csMatiz', MATIZ[c.elemento]);
     set('csBreathName', b[0]); set('csBreathRitmo', b[1] + ' · ' + c.plan.c + ' rondas'); set('csFrase', c.plan.frase);
     document.getElementById('csMoon').innerHTML = CIELO.moonSVG(c.m.p, 96);
+    pintarArcoLunar(document.getElementById('csArco'), c.plan.p);
+    pintarEstacion();
     // Navidad: si este año hay luna llena en Nochebuena, el cielo lo cuenta (solo la semana del 24)
     const esp = document.getElementById('csEsp');
     if (esp) {
@@ -2151,6 +2153,40 @@ function openCieloSemana() {
         esp.textContent = '✨ Este año hay luna llena en Nochebuena. No pasa todos los años: asómate a la ventana.';
     }
     const ov = document.getElementById('cieloSemanaOverlay'); ov.style.display = 'flex'; ov.scrollTop = 0;
+}
+// La constelación de la estación (cielo del anochecer, hemisferio norte). Coordenadas a mano en un lienzo de 200×200.
+const ESTACIONES = {
+    invierno: { k: 'El cielo de invierno', t: 'Orión reina en el cielo de invierno',
+        p: 'Al anochecer, mira hacia el este: tres estrellas en fila forman su cinturón. Betelgeuse, rojiza, es su hombro; Rigel, azulada, su pie.',
+        s: [[62,42,6,'#ffb38a'],[98,24,2.5],[136,50,3.5],[86,106,3.2],[100,100,3.4],[114,94,3.2],[74,166,3.2],[142,160,6,'#cfe3ff']],
+        l: [[0,1],[1,2],[0,3],[2,5],[3,4],[4,5],[3,6],[5,7]] },
+    primavera: { k: 'El cielo de primavera', t: 'Leo, el león, ruge en primavera',
+        p: 'Busca hacia el sur una interrogación al revés: es su melena. Abajo brilla Regulus, su corazón.',
+        s: [[58,142,6,'#cfe3ff'],[60,112,3],[74,86,4],[96,70,3],[118,74,3],[122,98,3],[140,104,3.5],[180,118,4.5],[142,128,3]],
+        l: [[0,1],[1,2],[2,3],[3,4],[4,5],[2,6],[6,7],[7,8],[8,0]] },
+    verano: { k: 'El cielo de verano', t: 'El triángulo de verano',
+        p: 'Vega, Deneb y Altair: tres estrellas brillantes casi sobre tu cabeza al anochecer. Entre ellas pasa la Vía Láctea.',
+        s: [[56,46,6.5,'#cfe3ff'],[154,58,5.5],[112,168,6]],
+        l: [[0,1],[1,2],[2,0]] },
+    otono: { k: 'El cielo de otoño', t: 'Pegaso, el gran cuadrado de otoño',
+        p: 'Al anochecer, alto hacia el sureste, cuatro estrellas dibujan un gran cuadrado: el cuerpo del caballo alado.',
+        s: [[64,138,4.5],[62,66,4.5],[136,60,5],[138,136,4],[34,160,3],[14,182,4.5,'#ffb38a']],
+        l: [[0,1],[1,2],[2,3],[3,0],[0,4],[4,5]] }
+};
+function estacionAhora(d) {
+    const md = (d.getMonth() + 1) * 100 + d.getDate();
+    return md >= 1221 || md < 320 ? 'invierno' : md < 621 ? 'primavera' : md < 923 ? 'verano' : 'otono';
+}
+function pintarEstacion() {
+    const e = ESTACIONES[estacionAhora(new Date())], set = (id, v) => { const x = document.getElementById(id); if (x) x.textContent = v; };
+    set('csEstK', e.k); set('csEstT', e.t); set('csEstP', e.p);
+    const box = document.getElementById('csConst'); if (!box) return;
+    // estrellitas de fondo, siempre las mismas (semilla fija) para que el cielo no «baile» al abrir
+    let seed = 7, rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280, fondo = '';
+    for (let i = 0; i < 26; i++) fondo += `<circle cx="${(rnd() * 200).toFixed(1)}" cy="${(rnd() * 200).toFixed(1)}" r="${(0.5 + rnd() * 0.9).toFixed(2)}" fill="#fff7dc" opacity="${(0.3 + rnd() * 0.4).toFixed(2)}"/>`;
+    const lineas = e.l.map(([a, b]) => `<line x1="${e.s[a][0]}" y1="${e.s[a][1]}" x2="${e.s[b][0]}" y2="${e.s[b][1]}"/>`).join('');
+    const estrellas = e.s.map(([x, y, r, c], i) => `<g class="cs-star" style="animation-delay:${(i * 0.7) % 4}s"><circle cx="${x}" cy="${y}" r="${r * 2.4}" fill="${c || '#fff7dc'}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c || '#fff7dc'}"/></g>`).join('');
+    box.innerHTML = `<svg viewBox="0 0 200 200" width="100%">${fondo}<g stroke="#fff7dc" stroke-width="1.2" stroke-dasharray="3 4" stroke-linecap="round" opacity=".55">${lineas}</g>${estrellas}</svg>`;
 }
 function closeCieloSemana() { document.getElementById('cieloSemanaOverlay').style.display = 'none'; }
 let _fromCielo = false;
@@ -2383,8 +2419,9 @@ function empezarSugerida() {
 // El arco del mes lunar (pantalla grande): el ciclo entero (~29,5 días) en un arco, nueva en los extremos y llena arriba.
 // Los días ya vividos del ciclo, más tenues; la luna de hoy, grande, respira con su luz al ritmo de la semana.
 const lunaSVG = (p, size) => CIELO.moonSVG(p, size).replace('fill="#d9cdbd"', 'fill="#8d7b6e"');   // lado oscuro con más contraste
-function renderLunasSemana(pk) {
-    const box = document.getElementById('hbLunas'); if (!box) return;
+function renderLunasSemana(pk) { pintarArcoLunar(document.getElementById('hbLunas'), pk); }
+function pintarArcoLunar(box, pk) {
+    if (!box) return;
     const SIN = 29.530588853, pHoy = CIELO.moon(new Date()).p, dHoy = Math.floor(pHoy * SIN);
     const W = 214, H = 126, cx = W / 2, cy = 112, rx = 94, ry = 96, N = 30;
     const pos = p => { const a = Math.PI * (1 - p); return [cx + rx * Math.cos(a), cy - ry * Math.sin(a)]; };

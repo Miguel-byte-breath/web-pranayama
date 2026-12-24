@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.91">
+    <link rel="stylesheet" href="style.css?v=3.0.92">
 </head>
 <body>
 
@@ -282,6 +282,16 @@
             <div class="cs-breath"><b id="csBreathName"></b> <span class="cs-ritmo" id="csBreathRitmo"></span></div>
             <p class="cs-frase" id="csFrase"></p>
             <button class="cs-go" onclick="practicarCielo()">Respirar ahora →</button>
+        </div>
+        <div class="cs-mes">
+            <div class="cs-card-t">El mes lunar</div>
+            <div class="cs-arco" id="csArco" aria-hidden="true"></div>
+        </div>
+        <div class="cs-estacion" id="csEstacion">
+            <div class="cs-est-k" id="csEstK">El cielo de invierno</div>
+            <div class="cs-const" id="csConst" aria-hidden="true"></div>
+            <div class="cs-est-t" id="csEstT"></div>
+            <p class="cs-est-p" id="csEstP"></p>
         </div>
         <button class="cs-niyamas" onclick="closeCieloSemana(); openPildoraOverlay(0);">
             <span class="cs-niy-t">Profundiza · Los Niyamas</span>
@@ -930,5 +940,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.91" defer></script>
+<script src="app.js?v=3.0.92" defer></script>
 

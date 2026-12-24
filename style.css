@@ -1493,6 +1493,22 @@
         #cieloSemanaOverlay .cs-frase { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.3rem; color: #4e342e; margin: 8px 0 14px; }
         #cieloSemanaOverlay .cs-go { background: #00838f; color: #fff; border: 2px solid #4e342e; box-shadow: 3px 3px 0 #4e342e; border-radius: 30px; padding: 12px 26px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 0.95rem; cursor: pointer; }
         #cieloSemanaOverlay .cs-go:active, #cieloSemanaOverlay .cs-niyamas:active { transform: translate(3px,3px); box-shadow: 0 0 0 #4e342e; }
+        #cieloSemanaOverlay .cs-mes { width: 100%; box-sizing: border-box; background: #fff; border: 2px solid #4e342e; border-radius: 20px; box-shadow: 4px 4px 0 #4e342e; padding: 16px 18px 14px; margin-bottom: 22px; }
+        #cieloSemanaOverlay .cs-arco { max-width: 320px; margin: 6px auto 0; }
+        #cieloSemanaOverlay .cs-arco svg { display: block; overflow: visible; }
+        #cieloSemanaOverlay .hb-luna-halo { transform-box: fill-box; transform-origin: center; opacity: .5; }
+        #cieloSemanaOverlay .hb-arco-k { font-family: 'Caveat', cursive; font-weight: 700; font-size: 20px; fill: #4e342e; }
+        #cieloSemanaOverlay .hb-arco-f { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 11px; fill: #8d6e63; }
+        #cieloSemanaOverlay .hb-arco-l { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 9px; fill: #a1887f; }
+        #cieloSemanaOverlay .cs-estacion { width: 100%; box-sizing: border-box; background: radial-gradient(circle at 30% 20%, #4a5b82, #2c3654 70%); border: 2px solid #4e342e; border-radius: 20px; box-shadow: 4px 4px 0 #4e342e; padding: 16px 18px 18px; margin-bottom: 22px; color: #fff7dc; }
+        #cieloSemanaOverlay .cs-est-k { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.5rem; color: #fff7dc; }
+        #cieloSemanaOverlay .cs-const { max-width: 230px; margin: 4px auto 6px; }
+        #cieloSemanaOverlay .cs-const svg { display: block; }
+        #cieloSemanaOverlay .cs-est-t { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1rem; }
+        #cieloSemanaOverlay .cs-est-p { font-family: 'Manrope', sans-serif; font-size: 0.86rem; line-height: 1.5; color: #e8dfd0; margin: 6px 0 0; }
+        #cieloSemanaOverlay .cs-star { animation: csBrilla 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+        @keyframes csBrilla { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+        @media (prefers-reduced-motion: reduce) { #cieloSemanaOverlay .cs-star { animation: none; } }
         #cieloSemanaOverlay .cs-niyamas { width: 100%; background: color-mix(in srgb, #f4b6c2 30%, #fff); border: 2px solid #4e342e; border-radius: 18px; box-shadow: 3px 3px 0 #4e342e; padding: 14px 16px; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 2px; }
         #cieloSemanaOverlay .cs-niy-t { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 0.95rem; color: #4e342e; }
         #cieloSemanaOverlay .cs-niy-s { font-family: 'Manrope', sans-serif; font-size: 0.82rem; color: #6d4c41; }
