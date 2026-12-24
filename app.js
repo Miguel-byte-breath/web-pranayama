@@ -2380,26 +2380,39 @@ function empezarSugerida() {
     start(s.p);
     setTimeout(() => { try { setCycleTarget(s.c); } catch (e) {} }, 250);
 }
-// Las siete lunas de la semana (pantalla grande): cada día con su fase real (ciclo de ~29,5 días).
-// La de hoy respira con su luz, sin cambiar de forma: se ilumina al inhalar, se queda al retener y se apaga suave al exhalar.
+// El arco del mes lunar (pantalla grande): el ciclo entero (~29,5 días) en un arco, nueva en los extremos y llena arriba.
+// Los días ya vividos del ciclo, más tenues; la luna de hoy, grande, respira con su luz al ritmo de la semana.
 const lunaSVG = (p, size) => CIELO.moonSVG(p, size).replace('fill="#d9cdbd"', 'fill="#8d7b6e"');   // lado oscuro con más contraste
 function renderLunasSemana(pk) {
     const box = document.getElementById('hbLunas'); if (!box) return;
-    const hoy = new Date(), lunes = new Date(hoy); lunes.setHours(21, 0, 0, 0); lunes.setDate(lunes.getDate() - ((lunes.getDay() + 6) % 7));
-    const iHoy = (hoy.getDay() + 6) % 7;
-    box.innerHTML = 'LMXJVSD'.split('').map((l, i) => {
-        const d = new Date(lunes); d.setDate(lunes.getDate() + i);
-        return `<span class="${i === iHoy ? 'hoy' : ''}"><i>${lunaSVG(CIELO.moon(d).p, i === iHoy ? 30 : 22)}</i><b>${l}</b></span>`;
-    }).join('');
-    const luna = box.querySelector('.hoy i'); if (!luna || !luna.animate) return;
+    const SIN = 29.530588853, pHoy = CIELO.moon(new Date()).p, dHoy = Math.floor(pHoy * SIN);
+    const W = 214, H = 126, cx = W / 2, cy = 112, rx = 94, ry = 96, N = 30;
+    const pos = p => { const a = Math.PI * (1 - p); return [cx + rx * Math.cos(a), cy - ry * Math.sin(a)]; };
+    let g = '';
+    for (let k = 0; k < N; k++) {
+        const p = Math.min((k + 0.5) / SIN, 0.999); if (k === dHoy) continue;
+        const [x, y] = pos(p), sz = 12.5;
+        g += lunaSVG(p, sz).replace('<svg ', `<svg x="${(x - sz / 2).toFixed(1)}" y="${(y - sz / 2).toFixed(1)}" opacity="${k < dHoy ? 0.45 : 1}" `);
+    }
+    const [hx, hy] = pos(pHoy), hs = 28;
+    g += `<circle class="hb-luna-halo" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="17" fill="#fff3c4"/>`
+       + `<g class="hb-luna-hoy">` + lunaSVG(pHoy, hs).replace('<svg ', `<svg x="${(hx - hs / 2).toFixed(1)}" y="${(hy - hs / 2).toFixed(1)}" `) + '</g>';
+    const fase = CIELO.moon(new Date()).name;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" aria-hidden="true">${g}`
+        + `<text x="${cx}" y="${cy - 26}" text-anchor="middle" class="hb-arco-k">día ${dHoy + 1} de 29</text>`
+        + `<text x="${cx}" y="${cy - 8}" text-anchor="middle" class="hb-arco-f">${fase.toLowerCase()}</text>`
+        + `<text x="${cx - rx}" y="${H - 1}" text-anchor="middle" class="hb-arco-l">nueva</text>`
+        + `<text x="${cx + rx}" y="${H - 1}" text-anchor="middle" class="hb-arco-l">nueva</text></svg>`;
+    const halo = box.querySelector('.hb-luna-halo'), luna = box.querySelector('.hb-luna-hoy');
+    if (!halo || !halo.animate) return;
     try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
     const fases = (typeof patterns !== 'undefined' && patterns[pk]) || patterns['5-5'];
     const total = fases.reduce((a, f) => a + f.b, 0);
-    const TENUE = { filter: 'brightness(0.86)', boxShadow: '0 0 0 4px rgba(255,247,220,.6), 0 0 6px 2px rgba(255,236,170,.25)' };
-    const LUZ   = { filter: 'brightness(1.12)', boxShadow: '0 0 0 6px rgba(255,247,220,.95), 0 0 22px 10px rgba(255,236,170,.7)' };
-    let t = 0, est = TENUE; const kf = [Object.assign({ offset: 0 }, TENUE)];
-    fases.forEach(f => { t += f.b; est = f.y === 'rise' ? LUZ : f.y === 'fall' ? TENUE : est; kf.push(Object.assign({ offset: t / total, easing: 'ease-in-out' }, est)); });
-    luna.animate(kf, { duration: total * 1000, iterations: Infinity });
+    const mk = (on, off) => { let t = 0, e = off; const kf = [Object.assign({ offset: 0 }, off)];
+        fases.forEach(f => { t += f.b; e = f.y === 'rise' ? on : f.y === 'fall' ? off : e; kf.push(Object.assign({ offset: t / total, easing: 'ease-in-out' }, e)); }); return kf; };
+    const opt = { duration: total * 1000, iterations: Infinity };
+    halo.animate(mk({ opacity: 0.95, transform: 'scale(1.25)' }, { opacity: 0.25, transform: 'scale(0.85)' }), opt);
+    luna.animate(mk({ filter: 'brightness(1.12)' }, { filter: 'brightness(0.86)' }), opt);
 }
 let _homeLecturas = null;
 function renderHome() {

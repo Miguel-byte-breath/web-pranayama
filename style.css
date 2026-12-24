@@ -3466,14 +3466,14 @@
           /* el paisaje solo ocupa el margen libre a cada lado del mosaico (si no hay sitio, se hace pequeño o desaparece) */
           #selectionMenu { justify-content: center !important; padding-top: 32px !important; padding-bottom: 112px !important; --pg-deco: clamp(0px, calc((100vw - 940px) / 2 + 40px), 300px); }
           #selectionMenu .menu-title { font-size: 2.9rem !important; margin: 4px 0 6px !important; }
-          /* las siete lunas de la semana, abajo en la tarjeta del cielo; la de hoy respira */
+          /* el arco del mes lunar, abajo en la tarjeta del cielo; la luna de hoy respira con su luz */
           #selectionMenu .hb-cs { display: flex; flex-direction: column; }
-          #selectionMenu .hb-lunas { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding-top: 14px; }
-          #selectionMenu .hb-lunas span { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-          #selectionMenu .hb-lunas i { display: block; line-height: 0; transform-origin: 50% 50%; }
-          #selectionMenu .hb-lunas b { font-size: 0.62rem; font-weight: 800; color: #8d6e63; }
-          #selectionMenu .hb-lunas .hoy i { border-radius: 50%; box-shadow: 0 0 0 5px rgba(255,247,220,.8), 0 0 12px 5px rgba(255,236,170,.45); }
-          #selectionMenu .hb-lunas .hoy b { color: #4e342e; }
+          #selectionMenu .hb-lunas { display: block; margin-top: auto; padding-top: 10px; }
+          #selectionMenu .hb-lunas svg { display: block; overflow: visible; }
+          #selectionMenu .hb-luna-halo { transform-box: fill-box; transform-origin: center; opacity: .5; }
+          #selectionMenu .hb-arco-k { font-family: 'Caveat', cursive; font-weight: 700; font-size: 20px; fill: #4e342e; }
+          #selectionMenu .hb-arco-f { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 11px; fill: #8d6e63; }
+          #selectionMenu .hb-arco-l { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 9px; fill: #a1887f; }
           /* cielo de hoy en una sola línea, al ancho del mosaico: luna a la izquierda, fecha en el centro, sol a la derecha */
           #selectionMenu .cielo { max-width: 940px; width: calc(100% - 80px); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: 6px auto 10px; }
           #selectionMenu .cielo-row { display: contents; }
