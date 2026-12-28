@@ -2436,7 +2436,7 @@ function pintarArcoLunar(box, pk) {
        + `<g class="hb-luna-hoy">` + lunaSVG(pHoy, hs).replace('<svg ', `<svg x="${(hx - hs / 2).toFixed(1)}" y="${(hy - hs / 2).toFixed(1)}" `) + '</g>';
     const fase = CIELO.moon(new Date()).name;
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" aria-hidden="true">${g}`
-        + `<text x="${cx}" y="${cy - 26}" text-anchor="middle" class="hb-arco-k">día ${dHoy + 1} de 29</text>`
+        + `<text x="${cx}" y="${cy - 26}" text-anchor="middle" class="hb-arco-k">día ${dHoy + 1} de 29½</text>`
         + `<text x="${cx}" y="${cy - 8}" text-anchor="middle" class="hb-arco-f">${fase.toLowerCase()}</text>`
         + `<text x="${cx - rx}" y="${H - 1}" text-anchor="middle" class="hb-arco-l">nueva</text>`
         + `<text x="${cx + rx}" y="${H - 1}" text-anchor="middle" class="hb-arco-l">nueva</text></svg>`;
