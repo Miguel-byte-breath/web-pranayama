@@ -1092,6 +1092,10 @@
         #breathingOverlay .breathing-hero p { color: #6d4c41; opacity: 0.85; }
         #breathingOverlay .breathing-cards { gap: 12px; padding: 8px 18px 110px; }   /* al final, sitio para la nube */
         #breathingOverlay .br-specials { display: flex; gap: 10px; }
+        /* Especial invierno (enero y febrero) */
+        #breathingOverlay .br-invierno { background: color-mix(in srgb, #90caf9 18%, #fff); border: 2px dashed rgba(78,52,46,.45); border-radius: 20px; padding: 12px 12px 10px; display: flex; flex-direction: column; gap: 10px; }
+        #breathingOverlay .br-inv-k { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.35rem; color: #4e342e; padding-left: 4px; }
+        #breathingOverlay .br-inv-nota { font-family: 'Manrope', sans-serif; font-size: 0.74rem; line-height: 1.45; color: #6d4c41; margin: 2px 4px 0; }
         #breathingOverlay .breathing-card {
             background: #fff !important; backdrop-filter: none; border: 2.5px solid #4e342e !important; border-radius: 18px;
             box-shadow: 3px 3px 0 #4e342e; transition: transform 0.15s ease, box-shadow 0.15s ease; color: #4e342e;

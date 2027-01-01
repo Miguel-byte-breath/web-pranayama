@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0.94">
+    <link rel="stylesheet" href="style.css?v=3.0.95">
 </head>
 <body>
 
@@ -369,6 +369,25 @@
             <div class="breathing-card br-special" style="--tint:#90caf9" onclick="closeBreathingOverlay(); openSoundscapeSettings(true);"><span>❄️</span>Paisaje sonoro</div>
             <div class="breathing-card br-special" style="--tint:#c5b3e6" onclick="closeBreathingOverlay(); openCustomModal();"><span>🎨</span>Personalizado</div>
             <div class="breathing-card br-special" style="--tint:#a5d6a7" onclick="closeBreathingOverlay(); start('nadi');"><span>🫁</span>Nadi Shodhana</div>
+        </div>
+        <div class="br-invierno" id="brInvierno" style="display:none;">
+            <div class="br-inv-k">❄ Especial invierno · días de catarro</div>
+            <div class="breathing-card br-pattern" onclick="empezarInvierno('suave')">
+                <h3>Respira suave</h3>
+                <div class="br-phases"><span style="background:#a5d6a7">Inhala 3</span><span style="background:#90caf9">Exhala 5</span></div>
+                <p>Sin retener, sin forzar · labios entornados al soltar</p>
+            </div>
+            <div class="breathing-card br-pattern" onclick="empezarInvierno('abeja', 8)">
+                <h3>Zumbido de abeja</h3>
+                <div class="br-phases"><span style="background:#a5d6a7">Inhala 4</span><span style="background:#90caf9">Zumba 6</span></div>
+                <p>Bhramari · un mmm suave con la boca cerrada</p>
+            </div>
+            <div class="breathing-card br-pattern" onclick="empezarInvierno('tos', 4)">
+                <h3>Cuando llega la tos</h3>
+                <div class="br-phases"><span style="background:#a5d6a7">Inhala 2</span><span style="background:#90caf9">Exhala 4</span></div>
+                <p>Cierra la boca, traga y respira lento · 4 rondas</p>
+            </div>
+            <p class="br-inv-nota">Te acompañan, no curan. Si tienes fiebre alta, te falta el aire o la tos dura más de tres semanas, consulta con tu médico.</p>
         </div>
         <div class="breathing-card br-pattern" onclick="closeBreathingOverlay(); start('4-4-6-2');">
             <h3>Relax profundo</h3>
@@ -940,5 +959,5 @@
     </div>
 </div>
 
-<script src="app.js?v=3.0.94" defer></script>
+<script src="app.js?v=3.0.95" defer></script>
 

@@ -32,6 +32,19 @@
             {t:'INHALA', b:5, y:'rise', c:C_INHALE, m:'nose'},
             {t:'EXHALA', b:5, y:'fall', c:C_EXHALE, m:'nose'}
         ],
+        // Especial invierno (días de catarro): suaves, sin retenciones
+        'suave': [
+            {t:'INHALA', b:3, y:'rise', c:C_INHALE, m:'nose'},
+            {t:'EXHALA', b:5, y:'fall', c:C_EXHALE, m:'mouth'}
+        ],
+        'abeja': [
+            {t:'INHALA', b:4, y:'rise', c:C_INHALE, m:'nose'},
+            {t:'ZUMBA mmm', b:6, y:'fall', c:C_EXHALE, m:'nose'}
+        ],
+        'tos': [
+            {t:'INHALA', b:2, y:'rise', c:C_INHALE, m:'nose'},
+            {t:'EXHALA', b:4, y:'fall', c:C_EXHALE, m:'mouth'}
+        ],
         'nadi': [
             {t:'INHALA', b:4, y:'rise',     c:C_INHALE, m:'nose', nostril:'left'},
             {t:'MANTÉN', b:2, y:'holdhigh', c:C_HOLD,   m:'nose', nostril:'both'},
@@ -755,6 +768,7 @@
         els.qt.style.opacity = '1'; // Frase visible
         // Si venimos de Transforma, la frase elegida para esa reflexión abre la sesión (y vuelve cada 3 ciclos)
         state.mantra = (typeof _fromReframe !== 'undefined' && _fromReframe && _lastReframeData && _lastReframeData.frase) ? _lastReframeData.frase : null;
+        if (INVIERNO_GUIA[k]) state.mantra = INVIERNO_GUIA[k];   // especial invierno: la guía abre y vuelve cada 3 ciclos
         els.qt.innerHTML = (state.mantra || pickFrase('inicio')).replace('. ', '.<br>'); // Frase inicial
         }
 
@@ -1872,7 +1886,7 @@ async function reframeThought() {
 // --- ABRIR UNA REFLEXIÓN GUARDADA (.txt de «⬇ Guardar») ---
 // Se lee en el propio dispositivo: no se sube a ningún sitio ni se usa la IA.
 const RHYTHM_TO_KEY = { '4-4-4-4': 'box', '4-7-8': '4-7-8b', '4-7-8b': '4-7-8b', '4-4-6-2': '4-4-6-2', '5-5': '5-5', '4-2-4': 'nadi', '4-4-4': 'nadi' };
-const KEY_TO_NAME = { 'box': ['Cuadrada · Enfoque', '4-4-4-4'], '4-7-8b': ['Pausa relajante', '4-7-8'], '4-4-6-2': ['Relax profundo', '4-4-6-2'], '5-5': ['Coherencia', '5-5'], 'nadi': ['Nadi Shodhana', '4-2-4'] };
+const KEY_TO_NAME = { 'suave': ['Respira suave', '3-5'], 'abeja': ['Zumbido de abeja', '4-6'], 'tos': ['Cuando llega la tos', '2-4'], 'box': ['Cuadrada · Enfoque', '4-4-4-4'], '4-7-8b': ['Pausa relajante', '4-7-8'], '4-4-6-2': ['Relax profundo', '4-4-6-2'], '5-5': ['Coherencia', '5-5'], 'nadi': ['Nadi Shodhana', '4-2-4'] };
 
 function parseSavedReframe(text) {
     const L = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
@@ -2094,7 +2108,7 @@ const CIELO_SEMANA = {
 };
 CIELO_SEMANA['Casi llena'] = CIELO_SEMANA['Creciente gibosa'];
 CIELO_SEMANA['Casi nueva'] = CIELO_SEMANA['Luna menguante'];
-const BREATH_NOMBRE = { '5-5': ['Coherencia', '5-5'], 'box': ['Cuadrada · Enfoque', '4-4-4-4'], '4-4-6-2': ['Relax profundo', '4-4-6-2'], '4-7-8b': ['Pausa relajante', '4-7-8'] };
+const BREATH_NOMBRE = { 'suave': ['Respira suave', '3-5'], 'abeja': ['Zumbido de abeja', '4-6'], 'tos': ['Cuando llega la tos', '2-4'], '5-5': ['Coherencia', '5-5'], 'box': ['Cuadrada · Enfoque', '4-4-4-4'], '4-4-6-2': ['Relax profundo', '4-4-6-2'], '4-7-8b': ['Pausa relajante', '4-7-8'] };
 
 function eclipticas(date) {
     const rad = Math.PI / 180, d = (date.valueOf() - 946728000000) / 86400000;   // días desde J2000
@@ -2285,7 +2299,7 @@ function caminoStats(now) {
     const totalF = d.f.mejor + d.f.igual + d.f.peor;
     return { d, porDia, semana, minSemana, racha, mejorRacha: mejor, fav, favN: fav ? cuenta[fav] : 0, cuenta, dias, lunaLlena, totalF, sesiones: d.s.length };
 }
-const CAMINO_NOMBRES = { 'box': ['Cuadrada · Enfoque', '4-4-4-4'], '4-7-8b': ['Pausa relajante', '4-7-8'], '4-4-6-2': ['Relax profundo', '4-4-6-2'], '5-5': ['Coherencia', '5-5'], 'nadi': ['Nadi Shodhana', '4-2-4'] };
+const CAMINO_NOMBRES = { 'suave': ['Respira suave', '3-5'], 'abeja': ['Zumbido de abeja', '4-6'], 'tos': ['Cuando llega la tos', '2-4'], 'box': ['Cuadrada · Enfoque', '4-4-4-4'], '4-7-8b': ['Pausa relajante', '4-7-8'], '4-4-6-2': ['Relax profundo', '4-4-6-2'], '5-5': ['Coherencia', '5-5'], 'nadi': ['Nadi Shodhana', '4-2-4'] };
 function caminoNombre(k) { return CAMINO_NOMBRES[k] || (k === 'pill' ? ['Una píldora', ''] : k === 'custom' ? ['Tu respiración personalizada', ''] : ['Paisaje sonoro', k]); }
 
 function renderCaminoTile() {
@@ -2378,6 +2392,20 @@ function caminoAbrir(input) {
     r.readAsText(file, 'utf-8');
 }
 document.addEventListener('DOMContentLoaded', renderCaminoTile);
+
+// ===================== ESPECIAL INVIERNO (enero y febrero: pico de gripes y catarros) =====================
+// Respiraciones para acompañar los días de catarro. Sin promesas de salud: acompañan, no curan.
+const INVIERNO_GUIA = {
+    suave: 'Sin forzar nada. Inhala suave por la nariz. Suelta despacio con los labios entornados.',
+    abeja: 'Boca cerrada. Al exhalar, un mmm suave, como una abeja. Nota cómo vibra.',
+    tos: 'Si notas el cosquilleo: cierra la boca y traga. Aire suave por la nariz, sale lento por los labios.'
+};
+const esInvierno = (d = new Date()) => d.getMonth() <= 1;
+function empezarInvierno(k, rondas) {
+    closeBreathingOverlay(); start(k);
+    if (rondas) setTimeout(() => { try { setCycleTarget(rondas); } catch (e) {} }, 250);
+}
+document.addEventListener('DOMContentLoaded', () => { const b = document.getElementById('brInvierno'); if (b) b.style.display = esInvierno() ? '' : 'none'; });
 
 // ===================== NAVIDAD (del 20 de diciembre al 6 de enero, sola) =====================
 function esNavidad(d) { d = d || new Date(); const m = d.getMonth(), x = d.getDate(); return (m === 11 && x >= 20) || (m === 0 && x <= 6); }
